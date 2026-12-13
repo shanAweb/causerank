@@ -4,10 +4,10 @@ import json
 
 import pytest
 
-from tracehound.bench.detection import Outcome, Setup, main, run_all, summarize
-from tracehound.bench.scenarios import make_scenarios
-from tracehound.bench.stats import summary, wilson
-from tracehound.sim import Fault
+from causerank.bench.detection import Outcome, Setup, main, run_all, summarize
+from causerank.bench.scenarios import make_scenarios
+from causerank.bench.stats import summary, wilson
+from causerank.sim import Fault
 
 
 def test_scenarios_are_deterministic_and_splits_do_not_overlap() -> None:

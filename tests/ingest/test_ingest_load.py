@@ -5,10 +5,10 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-import tracehound
+import causerank
+from causerank.ingest import ROOT, Incident, PlantedFault, load
 from tests.ingest.conftest import MakeIncident
 from tests.ingest.sample import META, METRICS_HEADER, START_MS, START_NS, S
-from tracehound.ingest import ROOT, Incident, PlantedFault, load
 
 
 @pytest.fixture
@@ -118,4 +118,4 @@ def test_repr_is_a_short_summary(incident: Incident) -> None:
 
 
 def test_load_is_exposed_at_the_top_level() -> None:
-    assert tracehound.load is load
+    assert causerank.load is load

@@ -1,6 +1,6 @@
 # User guide
 
-How to use each part of Tracehound. Each guide shows a complete, working example with its real
+How to use each part of CauseRank. Each guide shows a complete, working example with its real
 output.
 
 | Guide | What it covers |

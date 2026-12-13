@@ -1,6 +1,6 @@
 # How it works
 
-Why Tracehound gives the answers it gives: the methods behind each stage, the experiments that
+Why CauseRank gives the answers it gives: the methods behind each stage, the experiments that
 chose them, how accuracy is measured, and where it falls short.
 
 ```text

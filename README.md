@@ -1,33 +1,36 @@
-# Tracehound
+# CauseRank
 
 **Find the root cause of an incident in recorded metrics and traces, and catch performance
 regressions before they ship.** Pure Python, offline, no model download, no API key.
 
-[![PyPI](https://img.shields.io/pypi/v/tracehound)](https://pypi.org/project/tracehound/)
-[![Python](https://img.shields.io/pypi/pyversions/tracehound)](https://pypi.org/project/tracehound/)
-[![CI](https://github.com/shanAweb/tracehound/actions/workflows/ci.yml/badge.svg)](https://github.com/shanAweb/tracehound/actions/workflows/ci.yml)
-[![Docs](https://img.shields.io/badge/docs-shanaweb.github.io-blue)](https://shanaweb.github.io/tracehound/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/shanAweb/tracehound/blob/main/LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/causerank)](https://pypi.org/project/causerank/)
+[![Python](https://img.shields.io/pypi/pyversions/causerank)](https://pypi.org/project/causerank/)
+[![CI](https://github.com/shanAweb/causerank/actions/workflows/ci.yml/badge.svg)](https://github.com/shanAweb/causerank/actions/workflows/ci.yml)
+[![Docs](https://img.shields.io/badge/docs-shanaweb.github.io-blue)](https://shanaweb.github.io/causerank/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/shanAweb/causerank/blob/main/LICENSE)
 
 <!-- results: badges -->
 
-[![Explain top-1: 0.975](https://img.shields.io/badge/Explain_top--1-0.975-brightgreen)](https://shanaweb.github.io/tracehound/explanation/accuracy.html)
-[![Guard recall: 0.990](https://img.shields.io/badge/Guard_recall-0.990-brightgreen)](https://shanaweb.github.io/tracehound/explanation/accuracy.html)
-[![Guard false positives: 0.000](https://img.shields.io/badge/Guard_false_positives-0.000-brightgreen)](https://shanaweb.github.io/tracehound/explanation/accuracy.html)
+[![Explain top-1: 0.975](https://img.shields.io/badge/Explain_top--1-0.975-brightgreen)](https://shanaweb.github.io/causerank/explanation/accuracy.html)
+[![Guard recall: 0.990](https://img.shields.io/badge/Guard_recall-0.990-brightgreen)](https://shanaweb.github.io/causerank/explanation/accuracy.html)
+[![Guard false positives: 0.000](https://img.shields.io/badge/Guard_false_positives-0.000-brightgreen)](https://shanaweb.github.io/causerank/explanation/accuracy.html)
 
 <!-- /results -->
 
-**[Documentation](https://shanaweb.github.io/tracehound/)** ·
-**[Getting started](https://shanaweb.github.io/tracehound/getting-started/index.html)** ·
-**[Tutorial](https://shanaweb.github.io/tracehound/getting-started/tutorial.html)** ·
-**[User guide](https://shanaweb.github.io/tracehound/user-guide/index.html)** ·
-**[How-to guides](https://shanaweb.github.io/tracehound/how-to/index.html)** ·
-**[API reference](https://shanaweb.github.io/tracehound/reference/api/index.html)** ·
-**[Release notes](https://shanaweb.github.io/tracehound/release-notes/index.html)**
+**[Documentation](https://shanaweb.github.io/causerank/)** ·
+**[Getting started](https://shanaweb.github.io/causerank/getting-started/index.html)** ·
+**[Tutorial](https://shanaweb.github.io/causerank/getting-started/tutorial.html)** ·
+**[User guide](https://shanaweb.github.io/causerank/user-guide/index.html)** ·
+**[How-to guides](https://shanaweb.github.io/causerank/how-to/index.html)** ·
+**[API reference](https://shanaweb.github.io/causerank/reference/api/index.html)** ·
+**[Release notes](https://shanaweb.github.io/causerank/release-notes/index.html)**
 
 > **Status.** Explain and Guard pass every v0
 > target<!--= claim(all(r["status"] in ("passed", "report only") for r in board.values())) --><!--/=--> on held-out simulated incidents, but have not yet been measured on telemetry
-> from real systems. Known limits are listed under [known limitations](https://shanaweb.github.io/tracehound/explanation/limitations.html).
+> from real systems. Known limits are listed under [known limitations](https://shanaweb.github.io/causerank/explanation/limitations.html).
+
+> **Formerly `tracehound`.** Up to 0.1.0 CauseRank was published as `tracehound`. Install
+> `causerank` and write `import causerank`; nothing else changed.
 
 ## Why
 
@@ -40,19 +43,19 @@ cart         error rate   0.00 -> 0.29    from 14:02:09   victim
 payments-db  latency      40ms -> 900ms   from 14:02:03   ROOT CAUSE: earliest, and the others call into it
 ```
 
-Tracehound rebuilds the service dependency graph from traces and ranks which anomalous service
+CauseRank rebuilds the service dependency graph from traces and ranks which anomalous service
 best explains all the others, with the evidence for each verdict. It works on telemetry recorded
 in a folder: no agents, no infrastructure, deterministic output.
 
 ## Install and try it
 
 ```bash
-pip install tracehound
-tracehound demo
+pip install causerank
+causerank demo
 ```
 
 The demo simulates 10 minutes of an 8-service web shop, plants a slow database without telling
-Tracehound where, and checks its answer:
+CauseRank where, and checks its answer:
 
 ```text
 #1 payments-db  score 0.81  <- ROOT CAUSE
@@ -60,27 +63,27 @@ Tracehound where, and checks its answer:
    explains 4 of 4 other anomalous services: cart, checkout, frontend, payments
    479 of 486 failed requests began here
 ...
-Planted cause: latency in payments-db. Tracehound: ranked #1.
+Planted cause: latency in payments-db. CauseRank: ranked #1.
 ```
 
 ## Explain: what caused this incident?
 
 ```python
-import tracehound as th
+import causerank as cr
 
-report = th.explain("incidents/payments_latency/")  # metrics + traces in a folder
+report = cr.explain("incidents/payments_latency/")  # metrics + traces in a folder
 print(report.top(3))  # the most likely causes, with their evidence
 report.to_json("report.json")  # everything, byte-identical on every run
 ```
 
 Every report also says whether the recording shows an incident at all, or only the brief,
 borderline blips a healthy system shows by chance. [The Explain
-report](https://shanaweb.github.io/tracehound/user-guide/explain.html) shows how to read it.
+report](https://shanaweb.github.io/causerank/user-guide/explain.html) shows how to read it.
 
 ## Guard: is the new version worse?
 
 ```python
-result = th.guard("runs/pr_241/", "runs/main/")  # a load test vs >= 3 baseline load tests
+result = cr.guard("runs/pr_241/", "runs/main/")  # a load test vs >= 3 baseline load tests
 assert result.ok, result.regressions
 ```
 
@@ -93,8 +96,8 @@ MOST LIKELY CAUSE  payments-db (share 0.84)
 ...
 ```
 
-In CI, `tracehound guard runs/pr_241/ runs/main/` exits with status 1 on a regression. [How
-Guard decides](https://shanaweb.github.io/tracehound/explanation/guard-statistics.html) explains the statistics.
+In CI, `causerank guard runs/pr_241/ runs/main/` exits with status 1 on a regression. [How
+Guard decides](https://shanaweb.github.io/causerank/explanation/guard-statistics.html) explains the statistics.
 
 ## How accurate is it?
 
@@ -102,7 +105,7 @@ Measured on simulated incidents with known causes, on held-out runs never used t
 with 95% intervals. The headline numbers include clock skew, parallel calls, an untraced service,
 queueing and unrelated glitches all at once. Every number here and in the documentation is
 filled in from
-[`results.json`](https://github.com/shanAweb/tracehound/blob/main/results.json), which the
+[`results.json`](https://github.com/shanAweb/causerank/blob/main/results.json), which the
 benchmark suite writes; none is typed by hand.
 
 <!-- results: readme -->
@@ -117,9 +120,9 @@ benchmark suite writes; none is typed by hand.
 <!-- /results -->
 
 Known limits, such as small regressions hidden by queueing or by an untraced service, are listed
-under [known limitations](https://shanaweb.github.io/tracehound/explanation/limitations.html). Once
+under [known limitations](https://shanaweb.github.io/causerank/explanation/limitations.html). Once
 loaded, an incident of about <!--= engine.spans -->16,000<!--/=--> spans
-takes <!--= engine.total -->87 ms<!--/=--> to analyse, on one core of a cloud server.
+takes <!--= engine.total -->89 ms<!--/=--> to analyse, on one core of a cloud server.
 
 ## How it works
 
@@ -127,30 +130,30 @@ Detect finds when each signal (metrics, and each service's own time from traces)
 its baseline; Correlate groups anomalies that overlap in time; Localize walks the call graph
 from anomalous callers to anomalous callees, because faults travel the other way, so blame
 collects at the service that explains the others. [How it
-works](https://shanaweb.github.io/tracehound/explanation/index.html) has the details and the
+works](https://shanaweb.github.io/causerank/explanation/index.html) has the details and the
 experiments behind every choice.
 
 ## Documentation
 
-- [Getting started](https://shanaweb.github.io/tracehound/getting-started/index.html): install, run the demo, first incident;
-  then [10 minutes to Tracehound](https://shanaweb.github.io/tracehound/getting-started/tutorial.html)
-- [User guide](https://shanaweb.github.io/tracehound/user-guide/index.html): [Explain an incident](https://shanaweb.github.io/tracehound/user-guide/explain.html) ·
-  [Guard a release](https://shanaweb.github.io/tracehound/user-guide/guard.html) · [Simulator](https://shanaweb.github.io/tracehound/user-guide/simulator.html)
-- [How-to guides](https://shanaweb.github.io/tracehound/how-to/index.html):
-  [OpenTelemetry + Prometheus](https://shanaweb.github.io/tracehound/how-to/convert-otel-prometheus.html) ·
-  [Investigate an incident](https://shanaweb.github.io/tracehound/how-to/investigate-incident.html) ·
-  [Guard in GitHub Actions](https://shanaweb.github.io/tracehound/how-to/guard-github-actions.html) ·
-  [FAQ](https://shanaweb.github.io/tracehound/how-to/faq.html)
-- [Reference](https://shanaweb.github.io/tracehound/reference/index.html): [Python API](https://shanaweb.github.io/tracehound/reference/api/index.html) ·
-  [Command line](https://shanaweb.github.io/tracehound/reference/cli.html) ·
-  [Incident folder format](https://shanaweb.github.io/tracehound/reference/incident-format.html) ·
-  [Settings](https://shanaweb.github.io/tracehound/reference/settings.html)
-- [How it works](https://shanaweb.github.io/tracehound/explanation/index.html): [Accuracy](https://shanaweb.github.io/tracehound/explanation/accuracy.html) ·
-  [Known limitations](https://shanaweb.github.io/tracehound/explanation/limitations.html)
-- [Release notes](https://shanaweb.github.io/tracehound/release-notes/index.html) · [Roadmap](https://shanaweb.github.io/tracehound/release-notes/roadmap.html)
+- [Getting started](https://shanaweb.github.io/causerank/getting-started/index.html): install, run the demo, first incident;
+  then [10 minutes to CauseRank](https://shanaweb.github.io/causerank/getting-started/tutorial.html)
+- [User guide](https://shanaweb.github.io/causerank/user-guide/index.html): [Explain an incident](https://shanaweb.github.io/causerank/user-guide/explain.html) ·
+  [Guard a release](https://shanaweb.github.io/causerank/user-guide/guard.html) · [Simulator](https://shanaweb.github.io/causerank/user-guide/simulator.html)
+- [How-to guides](https://shanaweb.github.io/causerank/how-to/index.html):
+  [OpenTelemetry + Prometheus](https://shanaweb.github.io/causerank/how-to/convert-otel-prometheus.html) ·
+  [Investigate an incident](https://shanaweb.github.io/causerank/how-to/investigate-incident.html) ·
+  [Guard in GitHub Actions](https://shanaweb.github.io/causerank/how-to/guard-github-actions.html) ·
+  [FAQ](https://shanaweb.github.io/causerank/how-to/faq.html)
+- [Reference](https://shanaweb.github.io/causerank/reference/index.html): [Python API](https://shanaweb.github.io/causerank/reference/api/index.html) ·
+  [Command line](https://shanaweb.github.io/causerank/reference/cli.html) ·
+  [Incident folder format](https://shanaweb.github.io/causerank/reference/incident-format.html) ·
+  [Settings](https://shanaweb.github.io/causerank/reference/settings.html)
+- [How it works](https://shanaweb.github.io/causerank/explanation/index.html): [Accuracy](https://shanaweb.github.io/causerank/explanation/accuracy.html) ·
+  [Known limitations](https://shanaweb.github.io/causerank/explanation/limitations.html)
+- [Release notes](https://shanaweb.github.io/causerank/release-notes/index.html) · [Roadmap](https://shanaweb.github.io/causerank/release-notes/roadmap.html)
 
 ## Contributing and license
 
-See [CONTRIBUTING.md](https://github.com/shanAweb/tracehound/blob/main/CONTRIBUTING.md) for the
+See [CONTRIBUTING.md](https://github.com/shanAweb/causerank/blob/main/CONTRIBUTING.md) for the
 development setup. MIT licensed; see
-[LICENSE](https://github.com/shanAweb/tracehound/blob/main/LICENSE).
+[LICENSE](https://github.com/shanAweb/causerank/blob/main/LICENSE).

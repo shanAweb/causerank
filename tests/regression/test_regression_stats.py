@@ -5,7 +5,7 @@ import math
 import pytest
 from scipy import special
 
-from tracehound.regression.stats import _trigamma_inverse, holm, moderate, prior
+from causerank.regression.stats import _trigamma_inverse, holm, moderate, prior
 
 
 def test_variances_that_agree_give_an_infinitely_strong_prior() -> None:

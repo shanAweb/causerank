@@ -3,9 +3,9 @@
 import numpy as np
 import pytest
 
+from causerank.graph import NO_SPAN, Failure, SpanTree, failure_roots, link_parents, span_tree
+from causerank.ingest import Spans
 from tests.graph.spans import Row, make_spans, row_of
-from tracehound.graph import NO_SPAN, Failure, SpanTree, failure_roots, link_parents, span_tree
-from tracehound.ingest import Spans
 
 ROWS: list[Row] = [
     # Parallel calls: b and c overlap; d seems to outlive a, which succeeded (so it waited).

@@ -6,7 +6,7 @@ never change them.
 
 ## Detection
 
-`tracehound.detect.DetectConfig`, passed as `th.explain(incident, config)`:
+`causerank.detect.DetectConfig`, passed as `cr.explain(incident, config)`:
 
 | Setting | Default | Meaning |
 |---|---|---|
@@ -17,14 +17,14 @@ never change them.
 | `trace_signals` | `True` | also check each service's self time from traces; `False` uses metrics only |
 
 ```python
-import tracehound as th
-from tracehound.detect import DetectConfig
+import causerank as cr
+from causerank.detect import DetectConfig
 
 metrics_only = DetectConfig(trace_signals=False)
-report = th.explain("incidents/payments_latency/", metrics_only)
+report = cr.explain("incidents/payments_latency/", metrics_only)
 ```
 
-**Minimum effects** (`tracehound.detect.signals.MIN_EFFECT`): a change must also be big enough to
+**Minimum effects** (`causerank.detect.signals.MIN_EFFECT`): a change must also be big enough to
 matter, whatever its evidence.
 
 | Signal | Smallest change reported |
@@ -40,7 +40,7 @@ How these were chosen: [How Detect finds an anomaly](../explanation/detection.md
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `MIN_CALLS` (`tracehound.graph.siblings`) | `10` | parent spans that made both calls before the relation between two sibling calls is used to align their clocks. *Not tuned:* simulated calls follow each other with no gap at all, so the relation is exact from the first call; on real traces, 10 keeps a relation seen only a few times from counting |
+| `MIN_CALLS` (`causerank.graph.siblings`) | `10` | parent spans that made both calls before the relation between two sibling calls is used to align their clocks. *Not tuned:* simulated calls follow each other with no gap at all, so the relation is exact from the first call; on real traces, 10 keeps a relation seen only a few times from counting |
 
 How clocks are aligned: [clock skew](../explanation/traces.md#clock-skew).
 
@@ -48,8 +48,8 @@ How clocks are aligned: [clock skew](../explanation/traces.md#clock-skew).
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `alpha` (`th.explain(..., alpha=...)`) | `0.85` | the blame walk's chance of moving on to a callee that explains the caller (PageRank's usual damping); 0.5 or 0.99 changed the measured ranking by at most 1 incident in 160 |
-| `MIN_ORPHANS` (`tracehound.localize`) | `10` | spans with an unrecorded parent before an untraced service counts as their caller |
+| `alpha` (`cr.explain(..., alpha=...)`) | `0.85` | the blame walk's chance of moving on to a callee that explains the caller (PageRank's usual damping); 0.5 or 0.99 changed the measured ranking by at most 1 incident in 160 |
+| `MIN_ORPHANS` (`causerank.localize`) | `10` | spans with an unrecorded parent before an untraced service counts as their caller |
 
 How the walk works: [How a root cause is ranked](../explanation/ranking.md).
 
@@ -57,8 +57,8 @@ How the walk works: [How a root cause is ranked](../explanation/ranking.md).
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `CHANCE_EVIDENCE` (`tracehound.report`) | `8.5` | an episode whose strongest evidence is below this... |
-| `CHANCE_SECONDS` (`tracehound.report`) | `30` | ...and none of whose anomalies lasts this long, could be chance |
+| `CHANCE_EVIDENCE` (`causerank.report`) | `8.5` | an episode whose strongest evidence is below this... |
+| `CHANCE_SECONDS` (`causerank.report`) | `30` | ...and none of whose anomalies lasts this long, could be chance |
 
 The rule and its measured results: [Is it an incident at all?](../explanation/verdict.md).
 
@@ -66,9 +66,9 @@ The rule and its measured results: [Is it an incident at all?](../explanation/ve
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `alpha` (`th.guard(..., alpha=...)`) | `0.05` | the chance that a run no worse than its baseline fails any check |
+| `alpha` (`cr.guard(..., alpha=...)`) | `0.05` | the chance that a run no worse than its baseline fails any check |
 | `MIN_BASELINE_RUNS` | `3` | fewer baseline runs is an error; 5 did no better than 3 on the benchmark ([baseline runs](../how-to/baseline-runs.md)) |
-| `MIN_CHANGE` (`tracehound.regression`) | latency, self time `+5%`; error rate `+1` point; utilization `+5` points; throughput `-20%` | the smallest change that fails a build |
+| `MIN_CHANGE` (`causerank.regression`) | latency, self time `+5%`; error rate `+1` point; utilization `+5` points; throughput `-20%` | the smallest change that fails a build |
 | error-rate window | 60 s | error rates are pooled per minute before taking the median |
 
 How Guard decides: [How Guard decides](../explanation/guard-statistics.md).

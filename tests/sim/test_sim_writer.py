@@ -10,10 +10,10 @@ from pathlib import Path
 
 import pytest
 
-from tracehound import _format as fmt
-from tracehound.sim import SimRun, System
-from tracehound.sim.request import SpanRecord
-from tracehound.sim.writer import write_incident
+from causerank import _format as fmt
+from causerank.sim import SimRun, System
+from causerank.sim.request import SpanRecord
+from causerank.sim.writer import write_incident
 
 FILES = [fmt.META_FILE, fmt.METRICS_FILE, fmt.TRACES_FILE, fmt.GROUND_TRUTH_FILE]
 
@@ -69,7 +69,7 @@ def test_same_seed_is_byte_identical(folder: Path, tmp_path: Path) -> None:
 def test_byte_identical_across_processes_with_different_hash_seeds(tmp_path: Path) -> None:
     # String hashing (and so set/dict-of-set order) is randomized per process.
     script = (
-        "import sys; from tracehound.sim import System; "
+        "import sys; from causerank.sim import System; "
         "System.example('shop').run(duration='20s', rps=20, seed=5).save(sys.argv[1])"
     )
     outputs = []

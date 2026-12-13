@@ -4,10 +4,10 @@ from pathlib import Path
 
 import pytest
 
+from causerank import load
+from causerank.graph import CallGraph, call_graph, span_tree
+from causerank.sim import System
 from tests.graph.spans import make_spans
-from tracehound import load
-from tracehound.graph import CallGraph, call_graph, span_tree
-from tracehound.sim import System
 
 
 @pytest.fixture(scope="module")

@@ -1,6 +1,6 @@
 # Roadmap
 
-Tracehound is built in small, tested steps. This is what exists today and what comes next.
+CauseRank is built in small, tested steps. This is what exists today and what comes next.
 
 | Step | What | Done when | Status |
 |---|---|---|---|
@@ -24,5 +24,5 @@ Left out on purpose, so the core ships first:
 
 - **Watch mode**: live alerting needs careful false-alarm work. It comes in v1, once the core is proven.
 - **Log parsing**: metrics and traces are enough to prove the approach.
-- **Live agents, collectors and storage backends**: Tracehound stays offline, working on recorded data.
+- **Live agents, collectors and storage backends**: CauseRank stays offline, working on recorded data.
 - **A UI**: the text and JSON report is the interface.

@@ -1,13 +1,13 @@
 # Explain an incident
 
 Explain answers *"across everything that looks broken, what is the most likely root cause?"*
-`th.explain` runs every stage on an [incident folder](../reference/incident-format.md) (or an
-`Incident` from `th.load`) and returns a `Report`:
+`cr.explain` runs every stage on an [incident folder](../reference/incident-format.md) (or an
+`Incident` from `cr.load`) and returns a `Report`:
 
 ```python
-import tracehound as th
+import causerank as cr
 
-report = th.explain("incidents/payments_latency/")
+report = cr.explain("incidents/payments_latency/")
 print(report.top(3))  # the first 3 causes; report.to_text() shows them all
 report.to_json("report.json")  # every cause and every anomaly, as JSON
 ```
@@ -62,14 +62,14 @@ How to read it:
 The same report, with the JSON written next to it:
 
 ```bash
-tracehound explain incidents/payments_latency/ --top 3 --json report.json
+causerank explain incidents/payments_latency/ --top 3 --json report.json
 ```
 
-`tracehound demo` simulates an incident, explains it and checks the answer against the planted
-cause; `python -m tracehound` is the same command as `tracehound`. All options are in the
+`causerank demo` simulates an incident, explains it and checks the answer against the planted
+cause; `python -m causerank` is the same command as `causerank`. All options are in the
 [command-line reference](../reference/cli.md).
 
-`tracehound demo` takes about 3 seconds. It runs the 8-service shop for 10 simulated minutes
+`causerank demo` takes about 3 seconds. It runs the 8-service shop for 10 simulated minutes
 with a latency fault planted in payments-db (`--kind` and `--service` pick another fault,
 `--save DIR` keeps the folder), prints the report, then the planted cause and its rank. It
 exits with status 1 if the planted cause is not ranked first.

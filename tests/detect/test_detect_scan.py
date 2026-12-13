@@ -5,8 +5,8 @@ import math
 import numpy as np
 import pytest
 
-from tracehound.detect import baseline
-from tracehound.detect.scan import evidence, strongest_segment
+from causerank.detect import baseline
+from causerank.detect.scan import evidence, strongest_segment
 
 
 def test_evidence_accounts_for_the_noise_of_the_baseline() -> None:

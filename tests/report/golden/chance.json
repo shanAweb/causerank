@@ -80,7 +80,7 @@
       ]
     }
   ],
-  "format": "tracehound.report",
+  "format": "causerank.report",
   "graph": {
     "edges": [
       [

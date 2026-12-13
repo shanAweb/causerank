@@ -1,11 +1,11 @@
-# Tracehound
+# CauseRank
 
 **Find the root cause of an incident in recorded metrics and traces, and catch performance
 regressions before they ship.** Pure Python, offline, no model download, no API key.
 
 ```bash
-pip install tracehound
-tracehound demo
+pip install causerank
+causerank demo
 ```
 
 :::{note}
@@ -21,14 +21,14 @@ yet been measured on telemetry from real systems; see the
 :link: getting-started/index
 :link-type: doc
 
-Install Tracehound, run the demo, and try both modes in a few minutes.
+Install CauseRank, run the demo, and try both modes in a few minutes.
 :::
 
 :::{grid-item-card} Tutorial
 :link: getting-started/tutorial
 :link-type: doc
 
-10 minutes to Tracehound: make an incident, explain it, check a release.
+10 minutes to CauseRank: make an incident, explain it, check a release.
 :::
 
 :::{grid-item-card} User guide
@@ -60,7 +60,7 @@ The methods behind each answer, the experiments that chose them, and measured ac
 :::
 ::::
 
-## Why Tracehound
+## Why CauseRank
 
 When a distributed system misbehaves, a dozen services report errors and high latency within
 seconds. Which one is the **cause**, and which are just **victims** of it?
@@ -72,7 +72,7 @@ payments-db  latency      40ms -> 900ms   from 14:02:03   ROOT CAUSE: earliest, 
 ```
 
 Noticing that a number looks wrong is anomaly detection, a solved and crowded problem.
-Tracehound does the step after it: it rebuilds the service dependency graph from traces and ranks
+CauseRank does the step after it: it rebuilds the service dependency graph from traces and ranks
 which anomalous service best explains all the others, with the evidence for every verdict.
 
 | | |

@@ -2,7 +2,7 @@
 
 import pytest
 
-from tracehound.sim.units import parse_duration, parse_offset, seconds_to_ns
+from causerank.sim.units import parse_duration, parse_offset, seconds_to_ns
 
 
 @pytest.mark.parametrize(

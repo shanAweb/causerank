@@ -5,9 +5,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from tracehound import _format as fmt
-from tracehound.ingest import ROOT, Incident, load
-from tracehound.sim import Fault, SimRun, System
+from causerank import _format as fmt
+from causerank.ingest import ROOT, Incident, load
+from causerank.sim import Fault, SimRun, System
 
 
 @pytest.fixture(scope="module")

@@ -2,6 +2,21 @@
 
 What changed in each release. What comes next is on the [roadmap](roadmap.md).
 
+## 0.2.0
+
+**Tracehound is now CauseRank:** `pip install causerank`, `import causerank as cr`, and the
+`causerank` command. The new name says what the library does, ranks the likely cause of an
+incident, and avoids confusion with an unrelated project called tracehound. Nothing else
+changed: the engine, Explain, Guard and the simulator are the same code, and every benchmark
+number is the same on a fresh run of the held-out seeds.
+
+- The report and Guard JSON say `"format": "causerank.report"` and `"causerank.guard"`, and
+  incident folders written by the simulator say `"source": "causerank.sim"` in `meta.json`.
+  Files with the old names still load.
+- The docs moved to <https://shanaweb.github.io/causerank/> and the code to
+  <https://github.com/shanAweb/causerank>.
+- Earlier entries below use the old name, as released.
+
 ## 0.1.0
 
 The first stable release. On held-out simulated incidents with every realism effect on,

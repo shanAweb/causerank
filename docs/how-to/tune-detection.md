@@ -4,14 +4,14 @@ The defaults were chosen by measurement, and every accuracy number in these docs
 Change them only for a reason you can name, and check the effect on your own past incidents
 ([settings](../reference/settings.md#detection) lists them all).
 
-Settings go in a `DetectConfig`, passed to `th.explain` (or to `tracehound.detect.detect`):
+Settings go in a `DetectConfig`, passed to `cr.explain` (or to `causerank.detect.detect`):
 
 ```python
-import tracehound as th
-from tracehound.detect import DetectConfig
+import causerank as cr
+from causerank.detect import DetectConfig
 
 strict = DetectConfig(threshold=10)
-report = th.explain("incidents/payments_latency/", strict)
+report = cr.explain("incidents/payments_latency/", strict)
 print(report.verdict.summary)
 ```
 
@@ -28,13 +28,13 @@ changes, such as the 4-second error burst from [investigate an incident](investi
 and keeps large ones like the incident above:
 
 ```python
-from tracehound.sim import Fault, System
+from causerank.sim import Fault, System
 
 burst = Fault("error", service="catalog", at="+5m", duration="4s", strength=0.3)
 run = System.example("shop").run(duration="10m", rps=50, seed=3, faults=[burst])
 folder = run.save("incidents/catalog_burst/")
 for threshold in (7, 8.5, 10):
-    report = th.explain(folder, DetectConfig(threshold=threshold))
+    report = cr.explain(folder, DetectConfig(threshold=threshold))
     print(threshold, report.verdict.status, len(report.detection.anomalies), "anomalies")
 ```
 
@@ -54,8 +54,8 @@ the threshold.
 
 `DetectConfig(trace_signals=False)` checks metrics only, without each service's self time from
 traces. Spans are still used for the call graph. It is faster
-(<!--= engine.detect_metrics_only -->23 ms<!--/=-->
-against <!--= engine.detect_alone -->77 ms<!--/=--> per incident) but misses slowdowns in a service's own
+(<!--= engine.detect_metrics_only -->24 ms<!--/=-->
+against <!--= engine.detect_alone -->79 ms<!--/=--> per incident) but misses slowdowns in a service's own
 work: on the benchmark, regressions of x1.3 were found
 in <!--= dt.clean_metrics_only.kind("regression").words -->25 of 46<!--/=--> runs instead
 of <!--= dt.clean.kind("regression") -->44<!--/=--> ([detection](../explanation/detection.md)).
@@ -71,6 +71,6 @@ Only the default was measured.
 ## What cannot be tuned yet
 
 The minimum change per signal (+10% latency, +1 point error rate, +5 points utilization, -20%
-throughput) is fixed in this version. The ranking's `alpha` can be passed to `th.explain`, but
+throughput) is fixed in this version. The ranking's `alpha` can be passed to `cr.explain`, but
 values from 0.5 to 0.99 changed the measured ranking by at most 1 incident in 160, so there is
 little to gain.

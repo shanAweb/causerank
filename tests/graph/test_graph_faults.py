@@ -3,10 +3,10 @@
 import numpy as np
 import pytest
 
-from tracehound import load
-from tracehound.graph import NO_SPAN, Failure, SpanTree, span_tree
-from tracehound.ingest import Incident
-from tracehound.sim import Fault, System
+from causerank import load
+from causerank.graph import NO_SPAN, Failure, SpanTree, span_tree
+from causerank.ingest import Incident
+from causerank.sim import Fault, System
 
 FAULT_AT_S = 60.0
 

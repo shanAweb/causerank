@@ -3,9 +3,9 @@
 import numpy as np
 import pytest
 
-from tracehound.detect import BAD_DIRECTION, Direction
-from tracehound.detect.baseline import MAD_TO_SIGMA, estimate
-from tracehound.detect.signals import bad_directions, is_material
+from causerank.detect import BAD_DIRECTION, Direction
+from causerank.detect.baseline import MAD_TO_SIGMA, estimate
+from causerank.detect.signals import bad_directions, is_material
 
 
 def test_baseline_is_median_and_mad_and_ignores_outliers() -> None:

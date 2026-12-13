@@ -4,10 +4,10 @@ from pathlib import Path
 
 import pytest
 
-from tracehound import load
-from tracehound.detect import DetectConfig, Detection, detect
-from tracehound.ingest import Incident
-from tracehound.sim import Fault, System
+from causerank import load
+from causerank.detect import DetectConfig, Detection, detect
+from causerank.ingest import Incident
+from causerank.sim import Fault, System
 
 S = 1_000_000_000
 FAULT_AT_S = 100.3  # not on a metric-interval boundary

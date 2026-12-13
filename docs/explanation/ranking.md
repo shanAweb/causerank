@@ -46,7 +46,7 @@ These seeds were never used to choose or tune anything. Each
 run is a 10 min `shop` run at 50 rps with one random fault: 100 faults that last to the end and
 60 that end. A cause counts as ranked at the position of the first hypothesis naming it; if
 Detect never flagged it, it is a miss (reciprocal rank 0). Every number comes from the
-`explain/` runs in `results.json` (`python -m tracehound.bench.localization` runs one), which
+`explain/` runs in `results.json` (`python -m causerank.bench.localization` runs one), which
 score the blame walk and two baselines on the same anomalies, and from `engine/time`. Brackets
 are 95% Wilson intervals.
 
@@ -89,13 +89,13 @@ What these numbers say, and their limits:
   began and its end. Naming the right service for an unrelated burst at another time is a miss.
   On these clean runs the rule changes nothing (it matters once unrelated faults are added).
 - **Time:** the whole engine (span tree, detect and localize)
-  takes <!--= engine.total -->87 ms<!--/=--> per incident of
-  about <!--= engine.spans -->16,000<!--/=--> spans, or <!--= engine.per_10k -->54 ms<!--/=--> per
+  takes <!--= engine.total -->89 ms<!--/=--> per incident of
+  about <!--= engine.spans -->16,000<!--/=--> spans, or <!--= engine.per_10k -->55 ms<!--/=--> per
   10,000 spans, in one process (median of <!--= engine.incidents -->30<!--/=--> test incidents,
   fastest of <!--= engine.repeats -->3<!--/=--> each, on a cloud
   container: <!--= engine.machine -->Linux x86_64, AMD CPU at 3.1 GHz<!--/=-->). Localize itself
-  takes <!--= engine.localize -->10 ms<!--/=--> of that, and building the span
-  tree <!--= engine.tree -->41 ms<!--/=-->.
+  takes <!--= engine.localize -->9.9 ms<!--/=--> of that, and building the span
+  tree <!--= engine.tree -->42 ms<!--/=-->.
 
 ## Chosen by measurement on dev seeds
 

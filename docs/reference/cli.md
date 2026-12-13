@@ -1,9 +1,9 @@
 # Command line
 
-Installing Tracehound adds a `tracehound` command; `python -m tracehound` is the same command.
+Installing CauseRank adds a `causerank` command; `python -m causerank` is the same command.
 
 ```text
-usage: tracehound [-h] [--version] {explain,guard,demo} ...
+usage: causerank [-h] [--version] {explain,guard,demo} ...
 
 Find the root cause of an incident in recorded telemetry.
 
@@ -14,10 +14,10 @@ positional arguments:
     demo                simulate an incident and explain it
 ```
 
-## `tracehound explain`
+## `causerank explain`
 
 ```text
-usage: tracehound explain [-h] [--top TOP] [--json FILE] folder
+usage: causerank explain [-h] [--top TOP] [--json FILE] folder
 
   --top TOP    causes to show (default 3)
   --json FILE  also write the full report
@@ -26,10 +26,10 @@ usage: tracehound explain [-h] [--top TOP] [--json FILE] folder
 Prints the [Explain report](../user-guide/explain.md) for an [incident folder](incident-format.md). The text
 shows the first `--top` causes; `--json` writes every cause and every anomaly. Exit status 0.
 
-## `tracehound guard`
+## `causerank guard`
 
 ```text
-usage: tracehound guard [-h] [--json FILE] candidate baseline [baseline ...]
+usage: causerank guard [-h] [--json FILE] candidate baseline [baseline ...]
 
   baseline     a folder of runs, or the runs
   --json FILE  also write the full result
@@ -44,10 +44,10 @@ folder whose subfolders are the runs, or the run folders themselves.
 | 1 | failed: at least one regression (the text lists them, cause first) |
 | 2 | fewer than 3 baseline runs |
 
-## `tracehound demo`
+## `causerank demo`
 
 ```text
-usage: tracehound demo [-h] [--kind {latency,error,saturation,regression}]
+usage: causerank demo [-h] [--kind {latency,error,saturation,regression}]
                        [--service SERVICE] [--seed SEED] [--save DIR]
 
   --service SERVICE     where to plant the fault

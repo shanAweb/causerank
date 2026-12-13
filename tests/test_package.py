@@ -7,7 +7,7 @@ from importlib import metadata, resources
 
 import pytest
 
-import tracehound
+import causerank
 
 STAGE_PACKAGES = [
     "ingest",
@@ -27,23 +27,23 @@ OPTIONAL_HEAVY_MODULES = ["sklearn", "pandas"]
 
 
 def test_version_matches_installed_metadata() -> None:
-    assert tracehound.__version__ == metadata.version("tracehound")
+    assert causerank.__version__ == metadata.version("causerank")
 
 
 def test_py_typed_marker_is_shipped() -> None:
-    assert resources.files("tracehound").joinpath("py.typed").is_file()
+    assert resources.files("causerank").joinpath("py.typed").is_file()
 
 
 @pytest.mark.parametrize("name", STAGE_PACKAGES)
 def test_stage_package_is_importable_and_documented(name: str) -> None:
-    module = importlib.import_module(f"tracehound.{name}")
-    assert module.__doc__, f"tracehound.{name} needs a docstring explaining its stage"
+    module = importlib.import_module(f"causerank.{name}")
+    assert module.__doc__, f"causerank.{name} needs a docstring explaining its stage"
 
 
 def test_core_import_does_not_pull_optional_heavy_deps() -> None:
     # A fresh interpreter, so modules imported by pytest itself cannot leak in.
-    imports = "; ".join(f"import tracehound.{name}" for name in STAGE_PACKAGES)
-    probe = f"import sys, tracehound; {imports}; print(','.join(sorted(sys.modules)))"
+    imports = "; ".join(f"import causerank.{name}" for name in STAGE_PACKAGES)
+    probe = f"import sys, causerank; {imports}; print(','.join(sorted(sys.modules)))"
     loaded = (
         subprocess.run([sys.executable, "-c", probe], capture_output=True, text=True, check=True)
         .stdout.strip()
@@ -53,8 +53,8 @@ def test_core_import_does_not_pull_optional_heavy_deps() -> None:
     assert leaked == [], f"core import pulled optional deps: {leaked}"
 
 
-def test_importing_tracehound_loads_the_pipeline_only_when_explain_is_called() -> None:
-    probe = "import sys, tracehound; print('networkx' in sys.modules, 'scipy' in sys.modules)"
+def test_importing_causerank_loads_the_pipeline_only_when_explain_is_called() -> None:
+    probe = "import sys, causerank; print('networkx' in sys.modules, 'scipy' in sys.modules)"
     done = subprocess.run([sys.executable, "-c", probe], capture_output=True, text=True, check=True)
     assert done.stdout.split() == ["False", "False"]
 
@@ -62,10 +62,10 @@ def test_importing_tracehound_loads_the_pipeline_only_when_explain_is_called() -
 def test_explain_at_the_top_level_uses_the_measured_defaults() -> None:
     import inspect
 
-    from tracehound.localize import ALPHA
-    from tracehound.report import explain
+    from causerank.localize import ALPHA
+    from causerank.report import explain
 
-    top, inner = inspect.signature(tracehound.explain), inspect.signature(explain)
+    top, inner = inspect.signature(causerank.explain), inspect.signature(explain)
     assert top.parameters["alpha"].default == inner.parameters["alpha"].default == ALPHA
 
 
@@ -77,4 +77,4 @@ def test_the_source_archive_lists_what_it_may_contain() -> None:
 
     config = tomllib.loads((Path(__file__).parents[1] / "pyproject.toml").read_text())
     listed = config["tool"]["hatch"]["build"]["targets"]["sdist"]["only-include"]
-    assert sorted(listed) == ["LICENSE", "README.md", "pyproject.toml", "src/tracehound", "tests"]
+    assert sorted(listed) == ["LICENSE", "README.md", "pyproject.toml", "src/causerank", "tests"]

@@ -5,9 +5,9 @@ from collections.abc import Callable
 
 import pytest
 
-from tracehound.sim import Fault, Topology, example
-from tracehound.sim.faults import NO_EFFECT, Effect, FaultPlan
-from tracehound.sim.request import RequestSimulator, SpanRecord, ms_to_ns
+from causerank.sim import Fault, Topology, example
+from causerank.sim.faults import NO_EFFECT, Effect, FaultPlan
+from causerank.sim.request import RequestSimulator, SpanRecord, ms_to_ns
 
 S = 1_000_000_000
 TopologyFactory = Callable[..., Topology]

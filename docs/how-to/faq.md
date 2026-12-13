@@ -2,12 +2,12 @@
 
 ## Installing and running
 
-**pip cannot find Tracehound.** It needs Python 3.12 or newer; on an older Python, pip finds no
+**pip cannot find CauseRank.** It needs Python 3.12 or newer; on an older Python, pip finds no
 version it can install. Check with `python --version`, or create the environment with
 `python3.12 -m venv .venv`.
 
-**`tracehound: command not found`.** The command is installed into the environment's `bin`
-folder. Activate the virtual environment, or run `python -m tracehound`, which is the same
+**`causerank: command not found`.** The command is installed into the environment's `bin`
+folder. Activate the virtual environment, or run `python -m causerank`, which is the same
 command.
 
 **`IncidentFormatError`.** The folder breaks a rule of the format; the message names the file,
@@ -39,7 +39,7 @@ ranked](../explanation/ranking.md)).
 ## Data
 
 **Do I need traces?** Yes, for the ranking. The call graph comes from spans; without them,
-Tracehound sees anomalies but cannot tell a cause from its victims. On the incident in these
+CauseRank sees anomalies but cannot tell a cause from its victims. On the incident in these
 docs with its spans removed, it ranks cart first instead of payments-db. With traces and no
 metrics at all, it still ranks payments-db first.
 
@@ -56,20 +56,20 @@ measure each service's own time and fewer failed requests to trace back.
 loads in about 0.2 s and is explained in under 0.1 s on a laptop. Much larger inputs have not
 been measured; the memory needed grows with the number of spans.
 
-**Does it send data anywhere?** No. Tracehound runs in your Python process, offline, with no
+**Does it send data anywhere?** No. CauseRank runs in your Python process, offline, with no
 model download, no API key and no network access. Its only dependencies are numpy, scipy and
 networkx.
 
 ## Guard
 
-**`tracehound guard` exits with status 2.** There are fewer than 3 baseline runs. Pass a folder
+**`causerank guard` exits with status 2.** There are fewer than 3 baseline runs. Pass a folder
 whose subfolders are the runs, or the run folders themselves.
 
 **Clean pull requests fail.** The baseline and candidate were probably recorded under different
 conditions: another machine, another time, other data. Record them in the same job
 ([record good baseline runs](baseline-runs.md)).
 
-**Can I make Guard more or less strict?** `th.guard(candidate, baseline, alpha=0.01)` lowers the
+**Can I make Guard more or less strict?** `cr.guard(candidate, baseline, alpha=0.01)` lowers the
 chance of failing a run that is no worse than its baseline. The minimum changes (+5% latency,
 +1 point error rate, ...) are fixed in this version.
 
@@ -77,12 +77,12 @@ chance of failing a run that is no worse than its baseline. The minimum changes 
 
 **Is it ready for production use?** Both modes pass their targets on simulated incidents but
 have not yet been measured on telemetry from real systems, so check what a report points to
-before acting on it. Tracehound only reads recorded files and changes nothing, so trying it on
+before acting on it. CauseRank only reads recorded files and changes nothing, so trying it on
 your own incidents is safe; read the [known limitations](../explanation/limitations.md) first.
 
 **Can it alert on live data?** Not yet. A watch mode for live telemetry is planned for a later
 version ([roadmap](../release-notes/roadmap.md)).
 
-**Where do I report a problem?** On [GitHub issues](https://github.com/shanAweb/tracehound/issues).
-Include the Tracehound version (`tracehound --version`) and, if you can share it, the incident
+**Where do I report a problem?** On [GitHub issues](https://github.com/shanAweb/causerank/issues).
+Include the CauseRank version (`causerank --version`) and, if you can share it, the incident
 folder or the JSON report.

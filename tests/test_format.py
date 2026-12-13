@@ -2,7 +2,7 @@
 
 import pytest
 
-from tracehound import _format as fmt
+from causerank import _format as fmt
 
 
 @pytest.mark.parametrize(

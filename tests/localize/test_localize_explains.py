@@ -5,12 +5,11 @@ from dataclasses import replace
 
 import pytest
 
-from tests.graph.spans import make_spans
-from tracehound import load
-from tracehound.correlate import Episode
-from tracehound.detect import Anomaly
-from tracehound.graph import CallGraph, call_graph, span_tree
-from tracehound.localize import (
+from causerank import load
+from causerank.correlate import Episode
+from causerank.detect import Anomaly
+from causerank.graph import CallGraph, call_graph, span_tree
+from causerank.localize import (
     active_periods,
     failures_by_origin,
     is_starvation,
@@ -18,7 +17,8 @@ from tracehound.localize import (
     strengths,
     victims,
 )
-from tracehound.sim import System
+from causerank.sim import System
+from tests.graph.spans import make_spans
 
 S = 1_000_000_000
 

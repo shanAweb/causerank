@@ -1,13 +1,13 @@
 # The pipeline step by step
 
-`tracehound.explain` and `tracehound.guard` run everything for you. This page runs the stages
+`causerank.explain` and `causerank.guard` run everything for you. This page runs the stages
 one at a time on a simulated incident, to show what each one produces: the simulator, `load`,
 Detect, the call graph and Localize. Every output below is real, and checked in CI.
 
 ## Simulate a system, plant a fault, save the telemetry
 
 ```python
-from tracehound.sim import Fault, System
+from causerank.sim import Fault, System
 
 system = System.example("shop")
 
@@ -34,9 +34,9 @@ and returns an `Incident`. Metrics and spans are held as read-only numpy arrays,
 folder always loads the same way whatever the order of its lines.
 
 ```python
-import tracehound as th
+import causerank as cr
 
-incident = th.load("incidents/payments_latency/")
+incident = cr.load("incidents/payments_latency/")
 print(incident)
 ```
 
@@ -80,13 +80,13 @@ A folder that breaks the format fails with an `IncidentFormatError` naming the f
 the reason, for example:
 
 ```text
-tracehound.IncidentFormatError: incidents/bad/metrics.csv:17: value must be a number, got 'fast'
+causerank.IncidentFormatError: incidents/bad/metrics.csv:17: value must be a number, got 'fast'
 ```
 
 ## Detect anomalies and when they began
 
 ```python
-from tracehound.detect import detect
+from causerank.detect import detect
 
 detection = detect(incident)  # the incident loaded above
 print(len(detection.anomalies), detection.services)
@@ -134,7 +134,7 @@ fraction, threshold or 4-sigma cap; `DetectConfig(trace_signals=False)` checks m
 ## The call graph, and where each failure began
 
 ```python
-from tracehound.graph import call_graph, span_tree
+from causerank.graph import call_graph, span_tree
 
 tree = span_tree(incident.spans)  # parent links, self time, why each span failed
 graph = call_graph(incident.spans, tree)
@@ -155,7 +155,7 @@ did the timeouts come from?
 ```python
 from collections import Counter
 
-from tracehound.graph import Failure
+from causerank.graph import Failure
 
 spans = incident.spans
 cart_failed = (spans.service == "cart") & spans.error
@@ -177,7 +177,7 @@ the failure began in the span itself.
 ## Rank the root cause
 
 ```python
-from tracehound.localize import localize
+from causerank.localize import localize
 
 found = localize(incident, detection)  # the incident and detection from above
 print(len(found.episodes), found.episodes[0].services)
@@ -216,7 +216,7 @@ four anomalous services that call it, and 479 of the 486 failed requests in the 
 began there. Every hypothesis also carries its own `anomalies`, the services it `starved` of
 traffic, and its `episode`. `localize(incident, detection, tree=tree)` reuses a span tree you
 already built (`detect` takes `tree=` too), which saves building it again: on the benchmark,
-that takes <!--= engine.tree -->41 ms<!--/=--> for an incident of about <!--= engine.spans -->16,000<!--/=--> spans.
+that takes <!--= engine.tree -->42 ms<!--/=--> for an incident of about <!--= engine.spans -->16,000<!--/=--> spans.
 
 ## The same incident in messier telemetry
 
@@ -224,10 +224,10 @@ Clocks 10 ms apart, parallel calls, auth untraced, and worker pools that queue
 ([realism knobs](simulator.md#realism-knobs)):
 
 ```python
-import tracehound as th
-from tracehound.detect import detect
-from tracehound.localize import localize
-from tracehound.sim import Fault, Realism, System
+import causerank as cr
+from causerank.detect import detect
+from causerank.localize import localize
+from causerank.sim import Fault, Realism, System
 
 messy = Realism(
     clock_skew_ms=10,
@@ -243,7 +243,7 @@ run = System.example("shop").run(
     faults=[latency],
     realism=messy,
 )
-incident = th.load(run.save("incidents/payments_latency_messy/"))
+incident = cr.load(run.save("incidents/payments_latency_messy/"))
 found = localize(incident, detect(incident))
 for rank, h in enumerate(found.hypotheses[:3], 1):
     print(

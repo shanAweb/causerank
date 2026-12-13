@@ -5,9 +5,9 @@ same relative path on every machine."""
 from collections.abc import Callable
 from pathlib import Path
 
-from tracehound import load
-from tracehound.ingest import Incident
-from tracehound.sim import Fault, Realism, System
+from causerank import load
+from causerank.ingest import Incident
+from causerank.sim import Fault, Realism, System
 
 SHOP = System.example("shop")
 MESSY = Realism(clock_skew_ms=10, parallel_calls=True, untraced=("payments-db",), queueing=True)

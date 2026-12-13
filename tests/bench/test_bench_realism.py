@@ -2,12 +2,12 @@
 
 import pytest
 
-from tracehound.bench.baselines import timely_rank
-from tracehound.bench.realism import QUEUE_LIMIT_MS, SETTINGS, SKEW_MS, realism_for
-from tracehound.bench.scenarios import make_scenarios, planted_cause, simulate
-from tracehound.detect import Anomaly, Direction
-from tracehound.ingest import GroundTruth, PlantedFault
-from tracehound.sim import Realism, example
+from causerank.bench.baselines import timely_rank
+from causerank.bench.realism import QUEUE_LIMIT_MS, SETTINGS, SKEW_MS, realism_for
+from causerank.bench.scenarios import make_scenarios, planted_cause, simulate
+from causerank.detect import Anomaly, Direction
+from causerank.ingest import GroundTruth, PlantedFault
+from causerank.sim import Realism, example
 
 SHOP = example("shop")
 

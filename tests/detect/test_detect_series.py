@@ -3,8 +3,8 @@
 import numpy as np
 import pytest
 
-from tracehound.detect import Anomaly, DetectConfig, detect_series
-from tracehound.detect.baseline import estimate
+from causerank.detect import Anomaly, DetectConfig, detect_series
+from causerank.detect.baseline import estimate
 
 S = 1_000_000_000
 N = 300  # one point per second; the first 100 are the baseline
