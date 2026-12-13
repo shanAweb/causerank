@@ -70,7 +70,7 @@ def test_scoring_a_small_mixed_set() -> None:
         assert outcome.onset_error_s is not None and abs(outcome.onset_error_s) <= 1.0
     report = summarize(outcomes)
     assert report["healthy"] == {
-        "runs": 2, "flagged": 0, "flagged_ci95": [0.0, 0.658], "false_signals": {},
+        "runs": 2, "flagged": 0, "flagged_ci95": [0.0, 0.658], "false_signals": {}, "alarms": [],
     }  # fmt: skip
 
 

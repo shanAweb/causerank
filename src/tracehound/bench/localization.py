@@ -39,7 +39,7 @@ from tracehound.bench.scenarios import (
     planted_cause,
     simulate,
 )
-from tracehound.bench.summary import Outcome, ranking_quality, summarize
+from tracehound.bench.summary import Outcome, describe, ranking_quality, summarize
 from tracehound.detect import DetectConfig, detect
 from tracehound.graph import span_tree
 from tracehound.localize import localize
@@ -72,9 +72,12 @@ def run_scenario(scenario: Scenario, setup: Setup) -> Outcome:
     kind, service = (cause.kind, cause.service) if cause else (None, None)
     top = hypotheses[0].service if hypotheses else None
     traced = service not in scenario.realism.untraced
+    alarm = None
+    if hypotheses and cause is None:
+        alarm = describe(max(hypotheses[0].anomalies, key=lambda a: a.evidence))
     return Outcome(
         scenario.seed, scenario.group, kind, service, ranks, top, engine_s, len(incident.spans),
-        traced, verdict,
+        traced, verdict, alarm,
     )  # fmt: skip
 
 
@@ -91,6 +94,26 @@ def run_all(scenarios: Sequence[Scenario], setup: Setup, workers: int = 1) -> li
         return list(pool.map(_run, jobs, chunksize=4))
 
 
+def benchmark(
+    split: Split,
+    realism: Setting = "clean",
+    *,
+    counts: dict[Group, int] | None = None,
+    duration_s: float = 600.0,
+    interval_s: float = 1.0,
+    metrics_only: bool = False,
+    workers: int = 1,
+) -> dict[str, object]:
+    """Score one realism setting: 100 healthy runs, 100 lasting and 60 ending faults by default."""
+    scenarios: list[Scenario] = []
+    for group, count in (counts or {"healthy": 100, "faulted": 100, "ending": 60}).items():
+        scenarios += make_scenarios(split, group, count, duration_s=duration_s, realism=realism)
+    config = DetectConfig(trace_signals=not metrics_only)
+    setup = Setup(metric_interval_s=interval_s, config=config)
+    outcomes = run_all(scenarios, setup, workers)
+    return {"split": split, "realism": realism, "setup": asdict(setup), **summarize(outcomes)}
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m tracehound.bench.localization")
     parser.add_argument("--split", choices=["dev", "test"], default="test")
@@ -103,17 +126,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--metrics-only", action="store_true", help="no signals from traces")
     parser.add_argument("--realism", choices=SETTINGS, default="clean")
     args = parser.parse_args(argv)
-    split: Split = args.split
-    realism: Setting = args.realism
     counts: dict[Group, int] = {"healthy": args.healthy, "faulted": args.faulted}
     counts["ending"] = args.ending
-    scenarios: list[Scenario] = []
-    for group, count in counts.items():
-        scenarios += make_scenarios(split, group, count, duration_s=args.duration, realism=realism)
-    config = DetectConfig(trace_signals=not args.metrics_only)
-    setup = Setup(metric_interval_s=args.interval, config=config)
-    outcomes = run_all(scenarios, setup, args.workers)
-    report = {"split": split, "realism": realism, "setup": asdict(setup), **summarize(outcomes)}
+    report = benchmark(
+        args.split, args.realism, counts=counts, duration_s=args.duration,
+        interval_s=args.interval, metrics_only=args.metrics_only, workers=args.workers,
+    )  # fmt: skip
     print(json.dumps(report, indent=2, sort_keys=True))
     return 0
 
@@ -122,4 +140,13 @@ if __name__ == "__main__":
     sys.exit(main())
 
 
-__all__ = ["Outcome", "Setup", "main", "ranking_quality", "run_all", "run_scenario", "summarize"]
+__all__ = [
+    "Outcome",
+    "Setup",
+    "benchmark",
+    "main",
+    "ranking_quality",
+    "run_all",
+    "run_scenario",
+    "summarize",
+]

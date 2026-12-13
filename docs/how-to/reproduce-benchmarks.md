@@ -2,12 +2,14 @@
 
 Every accuracy number in these docs comes from the benchmarks in `tracehound.bench`, which ship
 with the package. They simulate incidents whose cause is known, run Tracehound on them, and
-print the results as JSON.
+print the results as JSON. The *suite* runs all of them on the held-out test seeds and writes
+one `results.json`, from which every benchmark number in the README and these docs is filled in
+([the published file](https://github.com/shanAweb/tracehound/blob/main/results.json)).
 
 ## Before you start: they are heavy
 
-A full run simulates hundreds of 10-minute load tests and keeps several CPU cores busy for
-minutes. Run one benchmark at a time, at low priority, with at most 4 worker processes:
+A full run simulates thousands of 10-minute load tests and keeps several CPU cores busy for
+hours. Run at low priority, with at most 4 worker processes, one benchmark at a time:
 
 ```bash
 nice -n 19 python -m tracehound.bench.localization --split test --workers 4 > explain.json
@@ -28,8 +30,10 @@ nice -n 19 python -m tracehound.bench.localization --split dev --healthy 4 --fau
 | Detect: causes flagged, false alarms, onset error | `python -m tracehound.bench.detection --split test` | about 5 min |
 | Explain: Top-1, Top-3, MRR, verdicts | `python -m tracehound.bench.localization --split test` | about 5 min per setting |
 | Guard: regressions caught, false positives | `python -m tracehound.bench.guard --split test` | about 10 min per setting |
+| Engine time, stage by stage, in one process | `python -m tracehound.bench.timing` (no `--workers`; run it on an idle machine) | about 2 min |
+| All of the above, as published | `python -m tracehound.bench.suite` (writes `results.json`) | hours |
 
-Options shared by all three:
+Options shared by Detect, Explain and Guard:
 
 | Option | Meaning |
 |---|---|
@@ -41,6 +45,10 @@ Options shared by all three:
 Detect and Explain also take `--healthy`, `--faulted` and `--ending` (how many healthy runs,
 runs with a fault that lasts, and runs with a fault that ends: 100, 100 and 60 by default) and
 `--metrics-only`. Guard takes `--groups` (200) and `--baseline-runs` (3).
+
+The suite takes `--workers`, `--only` (some of its runs, by name: `--list` prints them, such as
+`explain/all` or `guard/all-15s`), `--out` (the file to write) and `--merge` (join the files of
+runs made separately, for example on different machines).
 
 ## Read the results
 
@@ -58,8 +66,18 @@ The output is one JSON document. The numbers the docs quote:
 jq '.rankers.walk | {top1, top1_ci95, top3, mrr}' explain.json
 ```
 
+In `results.json`, each run's output sits under `runs`, by name, and `scoreboard` compares the
+headline numbers with the targets:
+
+```bash
+jq '.runs["explain/all"].rankers.walk | {top1, top3, mrr}' results.json
+jq '.scoreboard[] | {metric, value, status}' results.json
+```
+
 Intervals (`_ci95`) are 95% Wilson intervals. The seeds are fixed, so a run gives the same
-results every time, apart from the timings (`*_ms_*`), which depend on the machine.
+results every time, on any machine, apart from the timings (`*_ms*` and `engine/time`), which
+depend on the machine. `python -m tracehound.bench.suite --check results.json` says whether a
+`results.json` was written by the code you have.
 
 ## How to read them fairly
 

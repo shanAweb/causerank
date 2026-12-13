@@ -9,6 +9,14 @@ regressions before they ship.** Pure Python, offline, no model download, no API 
 [![Docs](https://img.shields.io/badge/docs-shanaweb.github.io-blue)](https://shanaweb.github.io/tracehound/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/shanAweb/tracehound/blob/main/LICENSE)
 
+<!-- results: badges -->
+
+[![Explain top-1: 0.975](https://img.shields.io/badge/Explain_top--1-0.975-brightgreen)](https://shanaweb.github.io/tracehound/explanation/accuracy.html)
+[![Guard recall: 0.990](https://img.shields.io/badge/Guard_recall-0.990-brightgreen)](https://shanaweb.github.io/tracehound/explanation/accuracy.html)
+[![Guard false positives: 0.000](https://img.shields.io/badge/Guard_false_positives-0.000-brightgreen)](https://shanaweb.github.io/tracehound/explanation/accuracy.html)
+
+<!-- /results -->
+
 **[Documentation](https://shanaweb.github.io/tracehound/)** ·
 **[Getting started](https://shanaweb.github.io/tracehound/getting-started/index.html)** ·
 **[Tutorial](https://shanaweb.github.io/tracehound/getting-started/tutorial.html)** ·
@@ -91,18 +99,26 @@ Guard decides](https://shanaweb.github.io/tracehound/explanation/guard-statistic
 
 Measured on simulated incidents with known causes, on held-out runs never used to tune anything,
 with 95% intervals. The headline numbers include clock skew, parallel calls, an untraced service,
-queueing and unrelated glitches all at once.
+queueing and unrelated glitches all at once. Every number here and in the documentation is
+filled in from
+[`results.json`](https://github.com/shanAweb/tracehound/blob/main/results.json), which the
+benchmark suite writes; none is typed by hand.
 
-| | Target | Result |
+<!-- results: readme -->
+
+|  | Target | Result |
 |---|---|---|
 | Explain: true cause ranked first | >= 0.75 | **0.975** [0.937, 0.990], every realism effect on |
 | Explain: true cause in the top 3 | >= 0.90 | **0.981** [0.946, 0.994] |
 | Guard: regressions caught | >= 0.90 | **0.990** [0.964, 0.997], every realism effect on; 1.000 clean |
-| Guard: clean runs failed | <= 0.05 | **0.000** [0, 0.019], every realism effect on, and clean |
+| Guard: clean runs failed | <= 0.05 | **0.000** [0, 0.019], every realism effect on; 0.000 clean |
+
+<!-- /results -->
 
 Known limits, such as small regressions hidden by queueing or by an untraced service, are listed
 under [known limitations](https://shanaweb.github.io/tracehound/explanation/limitations.html). Once
-loaded, an incident of about 16,000 spans takes about 70 ms to analyse.
+loaded, an incident of about <!--= engine.spans -->16,000<!--/=--> spans
+takes <!--= engine.total -->87 ms<!--/=--> to analyse, on one core of a cloud server.
 
 ## How it works
 

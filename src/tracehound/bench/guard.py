@@ -112,6 +112,15 @@ def summarize(outcomes: Sequence[GuardOutcome]) -> dict[str, object]:
     }
 
 
+def benchmark(split: Split, realism: Setting = "clean", *, groups: int = 200,
+              baseline_runs: int = 3, interval_s: float = 1.0,
+              workers: int = 1) -> dict[str, object]:  # fmt: skip
+    """Score ``groups`` groups of one setting: false positives, recall and naming."""
+    found = cases(split, groups, realism, baseline_runs, interval_s)
+    settings = {k: v for k, v in asdict(found[0]).items() if k not in ("group", "service")}
+    return {**settings, **summarize(run_all(found, workers))}
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m tracehound.bench.guard")
     parser.add_argument("--split", choices=["dev", "test"], default="test")
@@ -121,9 +130,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--realism", choices=SETTINGS, default="clean")
     parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args(argv)
-    found = cases(args.split, args.groups, args.realism, args.baseline_runs, args.interval)
-    settings = {k: v for k, v in asdict(found[0]).items() if k not in ("group", "service")}
-    report = {**settings, **summarize(run_all(found, args.workers))}
+    report = benchmark(args.split, args.realism, groups=args.groups, workers=args.workers,
+                       baseline_runs=args.baseline_runs, interval_s=args.interval)  # fmt: skip
     print(json.dumps(report, indent=2, sort_keys=True))
     return 0
 

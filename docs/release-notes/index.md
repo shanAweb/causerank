@@ -17,6 +17,27 @@ What changed in each release. What comes next is on the [roadmap](roadmap.md).
 - **Where failures began** is now counted the same with clock skew as without it (one test
   incident: 238 of 315 failed requests began at the cause, as without skew; before, 234).
 - New setting: `MIN_CALLS` in `tracehound.graph.siblings` (see [settings](../reference/settings.md)).
+- **Every benchmark number in the README and the docs is now generated.** The benchmark suite
+  (`python -m tracehound.bench.suite`) runs the 26 benchmark runs behind them on held-out test
+  seeds and writes `results.json`; the pages are filled in from it, and CI fails if a page and
+  the file disagree. Sentences that interpret the numbers are checked against them too. The
+  file records a fingerprint of the code that wrote it: CI warns when the code has changed
+  since, and a release fails. A scoreboard compares the headline numbers with the targets, and
+  README badges show three of them. Rerunning the test seeds on the same code reproduced every
+  published Explain, Detect and Guard number exactly.
+- **Corrections found while generating them:** the realism page said 4 incidents were never
+  flagged with every effect on (3 are, plus 1 ranked third) and still listed a clock-skew
+  limitation that sibling alignment fixed; 200 clean Guard runs show a false-positive rate
+  under 0.05 with up to 3 false positives, not 2; with one untraced service checkout had the
+  most Guard misses (4 of 18), not cart (3 of 21); and Explain uses 160 incidents per setting,
+  not about 300.
+- **Engine time is now measured on a cloud server** (one core of a Linux x86-64 container) by a
+  new benchmark, `python -m tracehound.bench.timing`: 87 ms per incident of about 16,000 spans,
+  54 ms per 10,000. The earlier 68 ms and 42 ms were measured on a laptop with a faster core. On
+  that laptop, sibling alignment left the engine's time within run-to-run noise.
+- **Benchmark output:** Explain runs list the healthy runs that got a hypothesis and every miss;
+  Detect runs list their false alarms and misses. Each benchmark module has a `benchmark()`
+  function that the suite calls.
 
 ## 0.1.0a3 (pre-release)
 

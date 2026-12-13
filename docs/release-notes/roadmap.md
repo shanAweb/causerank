@@ -15,7 +15,7 @@ Tracehound is built in small, tested steps. This is what exists today and what c
 | 4d | Engine hardening | Fixes chosen on dev seeds for skew, transients, untraced causes and queueing; accuracy per knob re-measured on held-out seeds | ✅ done |
 | 5 | Explain report | Golden-file tests; identical bytes across processes | ✅ done |
 | 6 | Guard | Recall >= 0.90 and FPR <= 0.05 on held-out seeds | ✅ done |
-| 7 | Benchmark + scoreboard | `results.json` generates every number in these docs | ⏳ next |
+| 7 | Benchmark + scoreboard | `results.json` generates every benchmark number in these docs; CI checks they agree | ✅ done |
 | v1 | Watch mode | Lead time reported alongside false-alarm rate | later |
 
 ## Out of scope for v0

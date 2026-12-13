@@ -22,8 +22,10 @@ evidence alone, mistakes the fewer points of 15 s metrics for chance (with every
 15 s, a strength threshold just above the healthy maximum turned 5 missed incidents into 12; with
 clean 15 s metrics, 39 of 160 real incidents have their strongest evidence under 10).
 
-**Measured on held-out test seeds** (run once, on the final code; 100 healthy runs and 160
-incidents per setting, 1 s metrics unless noted):
+**Measured on held-out test seeds** (<!--= ex.clean.healthy.n -->100<!--/=--> healthy runs
+and <!--= ex.clean.top1.n -->160<!--/=--> incidents per setting, 1 s metrics unless noted):
+
+<!-- results: verdict -->
 
 | Setting | Healthy runs with a hypothesis | ... called an incident | Incidents called an incident | Incidents whose cause was ranked, not called one |
 |---|---|---|---|---|
@@ -33,16 +35,36 @@ incidents per setting, 1 s metrics unless noted):
 | untraced | 2 | 0 | 157 (3 with nothing found) | 0 |
 | queueing | 7 | 1 | 157 (3 with nothing found) | 0 |
 | unrelated | 2 | 0 | 160 | 0 |
-| all | 9 | 2 [0.006, 0.07] | 159 (1 with nothing found) | 0 |
+| all | 9 | 2 | 159 (1 with nothing found) | 0 |
 | clean, 15 s | 0 | 0 | 160 | 0 |
 | all, 15 s | 0 | 0 | 157 (3 with nothing found) | 0 |
 
-So 24 of the 28 healthy test runs with a hypothesis are rightly called `weak evidence`, and no
-incident whose cause was found is called anything but an incident. The verdict is not perfect:
-**4 healthy test runs are still called an incident** (none of 900 on dev). One is a 9 s burst of
-catalog errors (0.1% -> 2.1%) at evidence 8.74, just over the 8.5 limit; it is the same healthy
-run with parallel calls and with every knob on. The other two are slight tail-latency rises
-under queueing (+10% and +11% in p95 or p99) that lasted 44 and 47 s at evidence 7.1 and 7.2:
+<!-- /results -->
+
+So <!--= sum(r.healthy.k - r.false_incidents.k for r in judged) -->24<!--/=--> of
+the <!--= sum(r.healthy.k for r in judged) -->28<!--/=--> healthy test runs with a hypothesis are
+rightly called `weak evidence`, and no incident whose cause was found is called anything but an
+incident<!--= claim(all(r.ranked_not_called == 0 for r in judged)) --><!--/=-->. The verdict is
+not perfect: **<!--= sum(r.false_incidents.k for r in judged) -->4<!--/=--> healthy test runs are
+still called an incident** (none of 900 on dev),
+from <!--= len({a["seed"] for r in judged for a in r.alarms if a["verdict"] == "incident"}) -->3<!--/=-->
+recordings:
+
+<!-- results: false-incidents -->
+
+| Healthy run (seed) | Settings | Signal | Change | Lasted | Evidence |
+|---|---|---|---|---|---|
+| 1000000 | all | payments latency_p95_ms | 79.8 -> 88.1 ms (+10%) | 47 s | 7.07 |
+| 1000014 | parallel, all | catalog error_rate | 0.1% -> 2.1% | 9 s | 8.74 |
+| 1000084 | queueing | catalog latency_p99_ms | 28.6 -> 31.7 ms (+11%) | 44 s | 7.18 |
+
+<!-- /results -->
+
+The error burst is just over the 8.5
+limit<!--= claim(all(a["evidence"] > 8.5 for r in judged for a in r.alarms if a["verdict"] == "incident" and a["signal"] == "error_rate")) --><!--/=-->,
+in the same healthy run with parallel calls and with every knob on. The others are slight
+tail-latency rises under queueing that lasted longer than the 30 s
+limit<!--= claim(all(a["seconds"] >= 30 for r in judged for a in r.alarms if a["verdict"] == "incident" and a["signal"] != "error_rate")) --><!--/=-->:
 the heavy upper tail described in [accuracy per realism setting](../explanation/realism.md), now
 producing longer streaks than any seen on dev. They were not tuned away on test seeds. The fix
 belongs in Detect's handling of tail percentiles under queueing, and is still open.

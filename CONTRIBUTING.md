@@ -44,27 +44,50 @@ TRACEHOUND_UPDATE_GOLDEN=1 pytest tests/report/test_report_golden.py
 
 ## Reproducing the benchmarks
 
-Every number in the docs comes from these commands, on held-out test seeds. They are heavy (they
-simulate thousands of 10-minute load tests), so run one at a time, with at most 4 workers, at low
-priority.
+Every benchmark number in the README and the docs is filled in from `results.json`, which the
+benchmark suite writes; none is typed by hand. The suite is 26 runs on held-out test seeds
+(`python -m tracehound.bench.suite --list`). It is heavy: it simulates thousands of 10-minute
+load tests, which takes hours on 4 cores, so run it at low priority, or one run at a time with
+`--only`, or on a machine with many cores.
 
-| What | Command | Time on 4 cores |
-|---|---|---|
-| Detect | `nice -n 19 python -m tracehound.bench.detection --split test --workers 4` | about 5 min |
-| Detect, 15 s metrics | add `--interval 15` | |
-| Detect, metrics only | add `--metrics-only` | |
-| Explain ranking and verdict | `nice -n 19 python -m tracehound.bench.localization --split test --workers 4` | about 5 min per setting |
-| ... with realism | add `--realism skew`, `parallel`, `untraced`, `queueing`, `unrelated` or `all` | |
-| Guard | `nice -n 19 python -m tracehound.bench.guard --split test --workers 4 --realism all` | about 10 min per setting |
-| Guard, 5 baseline runs | add `--baseline-runs 5` | |
+| What | Command |
+|---|---|
+| Every run, then write `results.json` | `nice -n 19 python -m tracehound.bench.suite --workers 4` |
+| Some runs | `... --only explain/all guard/all --out part.json` |
+| Join the files of separate runs | `python -m tracehound.bench.suite --merge part1.json part2.json` |
+| Is `results.json` from this code? | `python -m tracehound.bench.suite --check results.json` |
+| Fill the README and the docs from it | `python docs/scoreboard.py` |
+| Check they agree with it (CI does this) | `python docs/scoreboard.py --check` |
+
+The same code gives the same results on every run and machine, except `engine/time`, which
+measures the machine. `results.json` records a fingerprint of the code the suite runs (its
+syntax trees, so comments, docstrings and layout do not count). When that code changes, CI warns
+that `results.json` is stale, and a release fails until the suite has been run again.
+
+In the docs, a table is a block between `<!-- results: NAME -->` and `<!-- /results -->` lines
+(`docs/scoreboard_tables.py`), and a single number is a value, `<!--= EXPR -->text<!--/=-->`,
+written after other text on its line (`docs/scoreboard_views.py` lists the names). A
+`claim(condition)` value shows nothing and fails the check when a sentence no longer matches the
+results. Numbers about earlier versions and experiments on dev seeds are records, not results:
+write them as text and say so.
+
+The single benchmarks still run on their own, with options the suite does not use:
+
+| What | Command |
+|---|---|
+| Detect | `nice -n 19 python -m tracehound.bench.detection --split test --workers 4` |
+| Explain ranking and verdict | `nice -n 19 python -m tracehound.bench.localization --split test --workers 4` |
+| Guard | `nice -n 19 python -m tracehound.bench.guard --split test --workers 4 --realism all` |
+| Engine time (on an idle machine) | `python -m tracehound.bench.timing` |
 
 ## Releases
 
 Creating a GitHub release runs `.github/workflows/publish.yml`. It checks that the release tag
 matches the package version, builds the source archive and the wheel, checks that no local-only
 file is inside, runs `twine check`, installs the wheel in a clean environment and runs
-`tracehound demo`, and only then uploads to PyPI through Trusted Publishing (no API token is
-stored anywhere).
+`tracehound demo`, checks that `results.json` was written by the code being released and that
+the docs agree with it, and only then uploads to PyPI through Trusted Publishing (no API token
+is stored anywhere).
 
 ## Documentation
 
@@ -153,8 +176,14 @@ tracehound/
 │       ├── summary.py     Outcome and its summary: ranking quality, healthy runs, verdicts
 │       ├── guard.py       scores Guard: false-positive rate, recall, the right service named
 │       ├── baselines.py   rankers to compare against (onset only, reversed walk); timely_rank
-│       └── stats.py       Wilson intervals and summaries
+│       ├── stats.py       Wilson intervals and summaries
+│       ├── timing.py      engine time per stage in one process, and the simulator's
+│       ├── suite.py       the runs behind every published number -> results.json
+│       ├── fingerprint.py which code produced results.json
+│       ├── scoreboard.py  headline numbers against the specification's targets
+│       └── render.py      fills numbers from results.json into Markdown
 ├── tests/               unit tests per stage + end-to-end scenarios (one folder per subpackage)
-├── docs/                the documentation site (Sphinx + MyST Markdown)
+├── docs/                the documentation site (Sphinx + MyST Markdown); scoreboard*.py fill it
+├── results.json         every benchmark result the README and the docs show
 └── pyproject.toml       packaging + tool configuration
 ```

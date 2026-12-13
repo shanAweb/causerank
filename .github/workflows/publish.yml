@@ -48,6 +48,9 @@ jobs:
           /tmp/clean/bin/pip install dist/*.whl
           cd /tmp && /tmp/clean/bin/tracehound demo
 
+      - name: Every benchmark number in the docs comes from results.json, written by this code
+        run: /tmp/clean/bin/python docs/scoreboard.py --check --fresh
+
       - uses: actions/upload-artifact@v7
         with:
           name: dist

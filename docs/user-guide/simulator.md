@@ -32,14 +32,18 @@ frontend ─┬─> auth
 | Window | The run records spans that *start* inside `[start, start + duration)`, like an export cut at end time. |
 | Determinism | One seeded generator (`random.Random(seed)`) drives everything. The same seed gives byte-identical files. |
 
-**Measured** (macOS x86_64, Python 3.12, `duration="10m", rps=50, seed=7`):
+<!-- results: simulation -->
+
+**Measured** (Linux x86_64, AMD CPU at 3.1 GHz, Python 3.12.10, `duration="10m", rps=50, seed=7`):
 
 | Quantity | Value |
 |---|---|
 | Requests simulated | 29,721 (Poisson mean 30,000) |
 | Traces kept | 2,927 (9.85%) with 15,679 spans, 5.36 spans per trace |
-| Simulation time | 0.98 s (best of 3), plus 0.16 s to write the files |
+| Simulation time | 1.17 s (best of 3), plus 0.15 s to write the files |
 | Folder size | 5.0 MB (3.8 MB traces, 1.2 MB metrics) |
+
+<!-- /results -->
 
 ## Realism knobs
 

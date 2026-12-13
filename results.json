@@ -1,0 +1,3337 @@
+{
+  "engine_fingerprint": "f8a3d2dcd2dfdd55423d82bacad44eee9943c2202321e4f5c0beba967f5c5ef5",
+  "environment": {
+    "networkx": "3.7",
+    "numpy": "2.5.5",
+    "python": "3.12.10",
+    "scipy": "1.18.1"
+  },
+  "format_version": 1,
+  "runs": {
+    "detect/clean": {
+      "ending": {
+        "by_kind": {
+          "error": "15/15",
+          "latency": "16/16",
+          "regression": "17/18",
+          "saturation": "11/11"
+        },
+        "cause_found": 59,
+        "cause_found_ci95": [
+          0.911,
+          0.997
+        ],
+        "early_anomalies": 1,
+        "found_by": {
+          "metrics": 51,
+          "traces": 44,
+          "traces_only": 8
+        },
+        "incidents": 60,
+        "missed": {
+          "regression cart": 1
+        },
+        "missed_runs": [
+          {
+            "kind": "regression",
+            "seed": 1200019,
+            "service": "cart",
+            "too_early_s": -7.3
+          }
+        ],
+        "onset_error_s": {
+          "ramp": {
+            "max_abs": 75.09,
+            "median": 43.421,
+            "n": 11,
+            "p90_abs": 66.726
+          },
+          "step": {
+            "max_abs": 5.005,
+            "median": -0.472,
+            "n": 48,
+            "p90_abs": 1.212
+          }
+        }
+      },
+      "faulted": {
+        "by_kind": {
+          "error": "22/22",
+          "latency": "18/18",
+          "regression": "27/28",
+          "saturation": "32/32"
+        },
+        "cause_found": 99,
+        "cause_found_ci95": [
+          0.946,
+          0.998
+        ],
+        "early_anomalies": 2,
+        "found_by": {
+          "metrics": 88,
+          "traces": 76,
+          "traces_only": 11
+        },
+        "incidents": 100,
+        "missed": {
+          "regression checkout": 1
+        },
+        "missed_runs": [
+          {
+            "kind": "regression",
+            "seed": 1100010,
+            "service": "checkout",
+            "too_early_s": -7.0
+          }
+        ],
+        "onset_error_s": {
+          "ramp": {
+            "max_abs": 84.537,
+            "median": 34.419,
+            "n": 32,
+            "p90_abs": 68.362
+          },
+          "step": {
+            "max_abs": 3.855,
+            "median": -0.35,
+            "n": 67,
+            "p90_abs": 1.191
+          }
+        }
+      },
+      "healthy": {
+        "alarms": [
+          {
+            "baseline": 0.00109,
+            "evidence": 7.95,
+            "observed": 0.02,
+            "seconds": 8.0,
+            "seed": 1000014,
+            "service": "catalog",
+            "signal": "error_rate"
+          },
+          {
+            "baseline": 0.00349,
+            "evidence": 7.88,
+            "observed": 0.0667,
+            "seconds": 4.0,
+            "seed": 1000077,
+            "service": "checkout",
+            "signal": "error_rate"
+          }
+        ],
+        "false_signals": {
+          "catalog error_rate": 1,
+          "checkout error_rate": 1
+        },
+        "flagged": 2,
+        "flagged_ci95": [
+          0.006,
+          0.07
+        ],
+        "runs": 100
+      },
+      "realism": "clean",
+      "setup": {
+        "config": {
+          "baseline_fraction": 0.3333333333333333,
+          "clip": 4.0,
+          "min_baseline_points": 10,
+          "threshold": 7.0,
+          "trace_signals": true
+        },
+        "metric_interval_s": 1.0,
+        "rps": 50.0
+      },
+      "split": "test"
+    },
+    "detect/clean-15s": {
+      "ending": {
+        "by_kind": {
+          "error": "15/15",
+          "latency": "16/16",
+          "regression": "18/18",
+          "saturation": "11/11"
+        },
+        "cause_found": 60,
+        "cause_found_ci95": [
+          0.94,
+          1.0
+        ],
+        "early_anomalies": 2,
+        "found_by": {
+          "metrics": 50,
+          "traces": 45,
+          "traces_only": 10
+        },
+        "incidents": 60,
+        "missed": {},
+        "missed_runs": [],
+        "onset_error_s": {
+          "ramp": {
+            "max_abs": 34.607,
+            "median": 12.3,
+            "n": 11,
+            "p90_abs": 21.015
+          },
+          "step": {
+            "max_abs": 14.225,
+            "median": -6.844,
+            "n": 49,
+            "p90_abs": 13.063
+          }
+        }
+      },
+      "faulted": {
+        "by_kind": {
+          "error": "21/22",
+          "latency": "18/18",
+          "regression": "28/28",
+          "saturation": "32/32"
+        },
+        "cause_found": 99,
+        "cause_found_ci95": [
+          0.946,
+          0.998
+        ],
+        "early_anomalies": 11,
+        "found_by": {
+          "metrics": 88,
+          "traces": 78,
+          "traces_only": 11
+        },
+        "incidents": 100,
+        "missed": {
+          "error payments-db": 1
+        },
+        "missed_runs": [
+          {
+            "kind": "error",
+            "seed": 1100072,
+            "service": "payments-db",
+            "too_early_s": -20.1
+          }
+        ],
+        "onset_error_s": {
+          "ramp": {
+            "max_abs": 34.709,
+            "median": 8.724,
+            "n": 32,
+            "p90_abs": 25.641
+          },
+          "step": {
+            "max_abs": 14.978,
+            "median": -5.373,
+            "n": 67,
+            "p90_abs": 12.715
+          }
+        }
+      },
+      "healthy": {
+        "alarms": [],
+        "false_signals": {},
+        "flagged": 0,
+        "flagged_ci95": [
+          0.0,
+          0.037
+        ],
+        "runs": 100
+      },
+      "realism": "clean",
+      "setup": {
+        "config": {
+          "baseline_fraction": 0.3333333333333333,
+          "clip": 4.0,
+          "min_baseline_points": 10,
+          "threshold": 7.0,
+          "trace_signals": true
+        },
+        "metric_interval_s": 15.0,
+        "rps": 50.0
+      },
+      "split": "test"
+    },
+    "detect/clean-metrics-only": {
+      "ending": {
+        "by_kind": {
+          "error": "15/15",
+          "latency": "16/16",
+          "regression": "9/18",
+          "saturation": "11/11"
+        },
+        "cause_found": 51,
+        "cause_found_ci95": [
+          0.739,
+          0.919
+        ],
+        "early_anomalies": 0,
+        "found_by": {
+          "metrics": 51,
+          "traces": 0,
+          "traces_only": 0
+        },
+        "incidents": 60,
+        "missed": {
+          "regression cart": 4,
+          "regression checkout": 4,
+          "regression frontend": 1
+        },
+        "missed_runs": [
+          {
+            "kind": "regression",
+            "seed": 1200002,
+            "service": "checkout",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1200011,
+            "service": "checkout",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1200019,
+            "service": "cart",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1200026,
+            "service": "cart",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1200027,
+            "service": "checkout",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1200030,
+            "service": "checkout",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1200036,
+            "service": "cart",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1200037,
+            "service": "cart",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1200049,
+            "service": "frontend",
+            "too_early_s": null
+          }
+        ],
+        "onset_error_s": {
+          "ramp": {
+            "max_abs": 75.619,
+            "median": 43.421,
+            "n": 11,
+            "p90_abs": 68.607
+          },
+          "step": {
+            "max_abs": 0.978,
+            "median": -0.416,
+            "n": 40,
+            "p90_abs": 0.847
+          }
+        }
+      },
+      "faulted": {
+        "by_kind": {
+          "error": "22/22",
+          "latency": "18/18",
+          "regression": "16/28",
+          "saturation": "32/32"
+        },
+        "cause_found": 88,
+        "cause_found_ci95": [
+          0.802,
+          0.93
+        ],
+        "early_anomalies": 0,
+        "found_by": {
+          "metrics": 88,
+          "traces": 0,
+          "traces_only": 0
+        },
+        "incidents": 100,
+        "missed": {
+          "regression cart": 2,
+          "regression checkout": 5,
+          "regression frontend": 4,
+          "regression payments": 1
+        },
+        "missed_runs": [
+          {
+            "kind": "regression",
+            "seed": 1100010,
+            "service": "checkout",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1100017,
+            "service": "checkout",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1100024,
+            "service": "checkout",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1100026,
+            "service": "checkout",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1100034,
+            "service": "payments",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1100046,
+            "service": "frontend",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1100050,
+            "service": "frontend",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1100059,
+            "service": "frontend",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1100078,
+            "service": "cart",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1100092,
+            "service": "cart",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1100095,
+            "service": "frontend",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1100096,
+            "service": "checkout",
+            "too_early_s": null
+          }
+        ],
+        "onset_error_s": {
+          "ramp": {
+            "max_abs": 84.537,
+            "median": 34.419,
+            "n": 32,
+            "p90_abs": 72.464
+          },
+          "step": {
+            "max_abs": 1.114,
+            "median": -0.313,
+            "n": 56,
+            "p90_abs": 0.919
+          }
+        }
+      },
+      "healthy": {
+        "alarms": [
+          {
+            "baseline": 0.00109,
+            "evidence": 7.95,
+            "observed": 0.02,
+            "seconds": 8.0,
+            "seed": 1000014,
+            "service": "catalog",
+            "signal": "error_rate"
+          },
+          {
+            "baseline": 0.00349,
+            "evidence": 7.88,
+            "observed": 0.0667,
+            "seconds": 4.0,
+            "seed": 1000077,
+            "service": "checkout",
+            "signal": "error_rate"
+          }
+        ],
+        "false_signals": {
+          "catalog error_rate": 1,
+          "checkout error_rate": 1
+        },
+        "flagged": 2,
+        "flagged_ci95": [
+          0.006,
+          0.07
+        ],
+        "runs": 100
+      },
+      "realism": "clean",
+      "setup": {
+        "config": {
+          "baseline_fraction": 0.3333333333333333,
+          "clip": 4.0,
+          "min_baseline_points": 10,
+          "threshold": 7.0,
+          "trace_signals": false
+        },
+        "metric_interval_s": 1.0,
+        "rps": 50.0
+      },
+      "split": "test"
+    },
+    "detect/clean-metrics-only-15s": {
+      "ending": {
+        "by_kind": {
+          "error": "15/15",
+          "latency": "16/16",
+          "regression": "8/18",
+          "saturation": "11/11"
+        },
+        "cause_found": 50,
+        "cause_found_ci95": [
+          0.72,
+          0.907
+        ],
+        "early_anomalies": 2,
+        "found_by": {
+          "metrics": 50,
+          "traces": 0,
+          "traces_only": 0
+        },
+        "incidents": 60,
+        "missed": {
+          "regression cart": 4,
+          "regression checkout": 4,
+          "regression frontend": 1,
+          "regression payments": 1
+        },
+        "missed_runs": [
+          {
+            "kind": "regression",
+            "seed": 1200002,
+            "service": "checkout",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1200008,
+            "service": "payments",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1200011,
+            "service": "checkout",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1200019,
+            "service": "cart",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1200026,
+            "service": "cart",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1200027,
+            "service": "checkout",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1200030,
+            "service": "checkout",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1200036,
+            "service": "cart",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1200037,
+            "service": "cart",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1200049,
+            "service": "frontend",
+            "too_early_s": null
+          }
+        ],
+        "onset_error_s": {
+          "ramp": {
+            "max_abs": 34.607,
+            "median": 12.3,
+            "n": 11,
+            "p90_abs": 21.015
+          },
+          "step": {
+            "max_abs": 14.225,
+            "median": -7.613,
+            "n": 39,
+            "p90_abs": 13.444
+          }
+        }
+      },
+      "faulted": {
+        "by_kind": {
+          "error": "21/22",
+          "latency": "18/18",
+          "regression": "17/28",
+          "saturation": "32/32"
+        },
+        "cause_found": 88,
+        "cause_found_ci95": [
+          0.802,
+          0.93
+        ],
+        "early_anomalies": 11,
+        "found_by": {
+          "metrics": 88,
+          "traces": 0,
+          "traces_only": 0
+        },
+        "incidents": 100,
+        "missed": {
+          "error payments-db": 1,
+          "regression cart": 2,
+          "regression checkout": 5,
+          "regression frontend": 4
+        },
+        "missed_runs": [
+          {
+            "kind": "regression",
+            "seed": 1100010,
+            "service": "checkout",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1100017,
+            "service": "checkout",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1100024,
+            "service": "checkout",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1100026,
+            "service": "checkout",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1100046,
+            "service": "frontend",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1100050,
+            "service": "frontend",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1100059,
+            "service": "frontend",
+            "too_early_s": null
+          },
+          {
+            "kind": "error",
+            "seed": 1100072,
+            "service": "payments-db",
+            "too_early_s": -20.1
+          },
+          {
+            "kind": "regression",
+            "seed": 1100078,
+            "service": "cart",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1100092,
+            "service": "cart",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1100095,
+            "service": "frontend",
+            "too_early_s": null
+          },
+          {
+            "kind": "regression",
+            "seed": 1100096,
+            "service": "checkout",
+            "too_early_s": null
+          }
+        ],
+        "onset_error_s": {
+          "ramp": {
+            "max_abs": 34.709,
+            "median": 8.724,
+            "n": 32,
+            "p90_abs": 25.641
+          },
+          "step": {
+            "max_abs": 14.978,
+            "median": -7.305,
+            "n": 56,
+            "p90_abs": 12.835
+          }
+        }
+      },
+      "healthy": {
+        "alarms": [],
+        "false_signals": {},
+        "flagged": 0,
+        "flagged_ci95": [
+          0.0,
+          0.037
+        ],
+        "runs": 100
+      },
+      "realism": "clean",
+      "setup": {
+        "config": {
+          "baseline_fraction": 0.3333333333333333,
+          "clip": 4.0,
+          "min_baseline_points": 10,
+          "threshold": 7.0,
+          "trace_signals": false
+        },
+        "metric_interval_s": 15.0,
+        "rps": 50.0
+      },
+      "split": "test"
+    },
+    "engine/time": {
+      "detect_alone_ms": 77.2,
+      "detect_metrics_only_ms": 23.1,
+      "detect_ms": 35.3,
+      "deterministic": true,
+      "engine_ms": 86.8,
+      "engine_ms_per_10k_spans": 53.7,
+      "incidents": 30,
+      "localize_ms": 10.1,
+      "machine": {
+        "machine": "x86_64",
+        "processor": "AMD CPU at 3.1 GHz",
+        "python": "3.12.10",
+        "system": "Linux"
+      },
+      "repeats": 3,
+      "simulation": {
+        "bytes": {
+          "ground_truth.json": 32,
+          "meta.json": 180,
+          "metrics.csv": 1218369,
+          "traces.jsonl": 3785270
+        },
+        "requests": 29721,
+        "save_s": 0.15,
+        "simulate_s": 1.17,
+        "spans": 15679,
+        "traces": 2927
+      },
+      "spans_median": 16274,
+      "tree_ms": 41.0
+    },
+    "explain/all": {
+      "healthy": {
+        "alarms": [
+          {
+            "baseline": 79.8,
+            "evidence": 7.07,
+            "observed": 88.1,
+            "seconds": 47.0,
+            "seed": 1000000,
+            "service": "payments",
+            "signal": "latency_p95_ms",
+            "verdict": "incident"
+          },
+          {
+            "baseline": 80.8,
+            "evidence": 7.08,
+            "observed": 102.0,
+            "seconds": 9.0,
+            "seed": 1000002,
+            "service": "payments",
+            "signal": "latency_p95_ms",
+            "verdict": "weak"
+          },
+          {
+            "baseline": 0.00101,
+            "evidence": 8.74,
+            "observed": 0.0208,
+            "seconds": 9.0,
+            "seed": 1000014,
+            "service": "catalog",
+            "signal": "error_rate",
+            "verdict": "incident"
+          },
+          {
+            "baseline": 87.2,
+            "evidence": 7.55,
+            "observed": 135.0,
+            "seconds": 4.0,
+            "seed": 1000020,
+            "service": "payments",
+            "signal": "latency_p99_ms",
+            "verdict": "weak"
+          },
+          {
+            "baseline": 29.5,
+            "evidence": 7.07,
+            "observed": 38.3,
+            "seconds": 5.0,
+            "seed": 1000030,
+            "service": "catalog",
+            "signal": "latency_p99_ms",
+            "verdict": "weak"
+          },
+          {
+            "baseline": 81.9,
+            "evidence": 7.27,
+            "observed": 111.0,
+            "seconds": 5.0,
+            "seed": 1000037,
+            "service": "payments",
+            "signal": "latency_p95_ms",
+            "verdict": "weak"
+          },
+          {
+            "baseline": 0.00348,
+            "evidence": 7.88,
+            "observed": 0.0774,
+            "seconds": 4.0,
+            "seed": 1000050,
+            "service": "payments",
+            "signal": "error_rate",
+            "verdict": "weak"
+          },
+          {
+            "baseline": 0.00241,
+            "evidence": 7.5,
+            "observed": 0.0625,
+            "seconds": 6.0,
+            "seed": 1000054,
+            "service": "cart",
+            "signal": "error_rate",
+            "verdict": "weak"
+          },
+          {
+            "baseline": 26.5,
+            "evidence": 7.23,
+            "observed": 31.6,
+            "seconds": 9.0,
+            "seed": 1000091,
+            "service": "catalog",
+            "signal": "latency_p95_ms",
+            "verdict": "weak"
+          }
+        ],
+        "runs": 100,
+        "with_hypothesis": 9,
+        "with_hypothesis_ci95": [
+          0.048,
+          0.162
+        ]
+      },
+      "rankers": {
+        "onset": {
+          "absent": 3,
+          "incidents": 160,
+          "mrr": 0.647,
+          "top1": 72,
+          "top1_ci95": [
+            0.375,
+            0.527
+          ],
+          "top3": 139,
+          "top3_ci95": [
+            0.808,
+            0.913
+          ]
+        },
+        "reversed": {
+          "absent": 3,
+          "incidents": 160,
+          "mrr": 0.549,
+          "top1": 48,
+          "top1_ci95": [
+            0.234,
+            0.375
+          ],
+          "top3": 135,
+          "top3_ci95": [
+            0.78,
+            0.892
+          ]
+        },
+        "walk": {
+          "absent": 3,
+          "incidents": 160,
+          "mrr": 0.977,
+          "top1": 156,
+          "top1_ci95": [
+            0.937,
+            0.99
+          ],
+          "top3": 157,
+          "top3_ci95": [
+            0.946,
+            0.994
+          ]
+        }
+      },
+      "realism": "all",
+      "setup": {
+        "config": {
+          "baseline_fraction": 0.3333333333333333,
+          "clip": 4.0,
+          "min_baseline_points": 10,
+          "threshold": 7.0,
+          "trace_signals": true
+        },
+        "metric_interval_s": 1.0,
+        "rps": 50.0
+      },
+      "split": "test",
+      "verdict": {
+        "cause_ranked_but_not_incident": 0,
+        "healthy": {
+          "incident": 2,
+          "incident_ci95": [
+            0.006,
+            0.07
+          ],
+          "none": 91,
+          "weak": 7
+        },
+        "incidents": {
+          "incident": 159,
+          "incident_ci95": [
+            0.965,
+            0.999
+          ],
+          "none": 1,
+          "weak": 0
+        }
+      },
+      "walk_missed": {
+        "regression cart -> catalog": 1,
+        "regression cart -> payments-db": 1,
+        "regression checkout -> payments-db": 1,
+        "regression frontend -> nothing": 1
+      },
+      "walk_missed_runs": [
+        {
+          "kind": "regression",
+          "rank": 3,
+          "seed": 1100010,
+          "service": "checkout",
+          "top": "payments-db"
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100046,
+          "service": "frontend",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200036,
+          "service": "cart",
+          "top": "payments-db"
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200037,
+          "service": "cart",
+          "top": "catalog"
+        }
+      ],
+      "walk_top1_by": {
+        "cause traced": "141/144",
+        "cause untraced": "15/16",
+        "ending": "58/60",
+        "error": "37/37",
+        "faulted": "98/100",
+        "latency": "34/34",
+        "regression": "42/46",
+        "saturation": "43/43"
+      }
+    },
+    "explain/all-15s": {
+      "healthy": {
+        "alarms": [],
+        "runs": 100,
+        "with_hypothesis": 0,
+        "with_hypothesis_ci95": [
+          0.0,
+          0.037
+        ]
+      },
+      "rankers": {
+        "onset": {
+          "absent": 3,
+          "incidents": 160,
+          "mrr": 0.742,
+          "top1": 92,
+          "top1_ci95": [
+            0.498,
+            0.649
+          ],
+          "top3": 149,
+          "top3_ci95": [
+            0.881,
+            0.961
+          ]
+        },
+        "reversed": {
+          "absent": 3,
+          "incidents": 160,
+          "mrr": 0.557,
+          "top1": 47,
+          "top1_ci95": [
+            0.229,
+            0.368
+          ],
+          "top3": 136,
+          "top3_ci95": [
+            0.787,
+            0.897
+          ]
+        },
+        "walk": {
+          "absent": 3,
+          "incidents": 160,
+          "mrr": 0.977,
+          "top1": 156,
+          "top1_ci95": [
+            0.937,
+            0.99
+          ],
+          "top3": 157,
+          "top3_ci95": [
+            0.946,
+            0.994
+          ]
+        }
+      },
+      "realism": "all",
+      "setup": {
+        "config": {
+          "baseline_fraction": 0.3333333333333333,
+          "clip": 4.0,
+          "min_baseline_points": 10,
+          "threshold": 7.0,
+          "trace_signals": true
+        },
+        "metric_interval_s": 15.0,
+        "rps": 50.0
+      },
+      "split": "test",
+      "verdict": {
+        "cause_ranked_but_not_incident": 0,
+        "healthy": {
+          "incident": 0,
+          "incident_ci95": [
+            0.0,
+            0.037
+          ],
+          "none": 100,
+          "weak": 0
+        },
+        "incidents": {
+          "incident": 157,
+          "incident_ci95": [
+            0.946,
+            0.994
+          ],
+          "none": 3,
+          "weak": 0
+        }
+      },
+      "walk_missed": {
+        "regression cart -> nothing": 2,
+        "regression checkout -> payments-db": 1,
+        "regression frontend -> nothing": 1
+      },
+      "walk_missed_runs": [
+        {
+          "kind": "regression",
+          "rank": 3,
+          "seed": 1100010,
+          "service": "checkout",
+          "top": "payments-db"
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100046,
+          "service": "frontend",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200036,
+          "service": "cart",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200037,
+          "service": "cart",
+          "top": null
+        }
+      ],
+      "walk_top1_by": {
+        "cause traced": "141/144",
+        "cause untraced": "15/16",
+        "ending": "58/60",
+        "error": "37/37",
+        "faulted": "98/100",
+        "latency": "34/34",
+        "regression": "42/46",
+        "saturation": "43/43"
+      }
+    },
+    "explain/all-metrics-only": {
+      "healthy": {
+        "alarms": [
+          {
+            "baseline": 79.8,
+            "evidence": 7.07,
+            "observed": 88.1,
+            "seconds": 47.0,
+            "seed": 1000000,
+            "service": "payments",
+            "signal": "latency_p95_ms",
+            "verdict": "incident"
+          },
+          {
+            "baseline": 80.8,
+            "evidence": 7.08,
+            "observed": 102.0,
+            "seconds": 9.0,
+            "seed": 1000002,
+            "service": "payments",
+            "signal": "latency_p95_ms",
+            "verdict": "weak"
+          },
+          {
+            "baseline": 0.00101,
+            "evidence": 8.74,
+            "observed": 0.0208,
+            "seconds": 9.0,
+            "seed": 1000014,
+            "service": "catalog",
+            "signal": "error_rate",
+            "verdict": "incident"
+          },
+          {
+            "baseline": 87.2,
+            "evidence": 7.55,
+            "observed": 135.0,
+            "seconds": 4.0,
+            "seed": 1000020,
+            "service": "payments",
+            "signal": "latency_p99_ms",
+            "verdict": "weak"
+          },
+          {
+            "baseline": 29.5,
+            "evidence": 7.07,
+            "observed": 38.3,
+            "seconds": 5.0,
+            "seed": 1000030,
+            "service": "catalog",
+            "signal": "latency_p99_ms",
+            "verdict": "weak"
+          },
+          {
+            "baseline": 81.9,
+            "evidence": 7.27,
+            "observed": 111.0,
+            "seconds": 5.0,
+            "seed": 1000037,
+            "service": "payments",
+            "signal": "latency_p95_ms",
+            "verdict": "weak"
+          },
+          {
+            "baseline": 0.00348,
+            "evidence": 7.88,
+            "observed": 0.0774,
+            "seconds": 4.0,
+            "seed": 1000050,
+            "service": "payments",
+            "signal": "error_rate",
+            "verdict": "weak"
+          },
+          {
+            "baseline": 0.00241,
+            "evidence": 7.5,
+            "observed": 0.0625,
+            "seconds": 6.0,
+            "seed": 1000054,
+            "service": "cart",
+            "signal": "error_rate",
+            "verdict": "weak"
+          },
+          {
+            "baseline": 26.5,
+            "evidence": 7.23,
+            "observed": 31.6,
+            "seconds": 9.0,
+            "seed": 1000091,
+            "service": "catalog",
+            "signal": "latency_p95_ms",
+            "verdict": "weak"
+          }
+        ],
+        "runs": 100,
+        "with_hypothesis": 9,
+        "with_hypothesis_ci95": [
+          0.048,
+          0.162
+        ]
+      },
+      "rankers": {
+        "onset": {
+          "absent": 15,
+          "incidents": 160,
+          "mrr": 0.573,
+          "top1": 60,
+          "top1_ci95": [
+            0.304,
+            0.452
+          ],
+          "top3": 124,
+          "top3_ci95": [
+            0.704,
+            0.833
+          ]
+        },
+        "reversed": {
+          "absent": 15,
+          "incidents": 160,
+          "mrr": 0.473,
+          "top1": 36,
+          "top1_ci95": [
+            0.167,
+            0.296
+          ],
+          "top3": 123,
+          "top3_ci95": [
+            0.698,
+            0.827
+          ]
+        },
+        "walk": {
+          "absent": 15,
+          "incidents": 160,
+          "mrr": 0.894,
+          "top1": 142,
+          "top1_ci95": [
+            0.829,
+            0.928
+          ],
+          "top3": 144,
+          "top3_ci95": [
+            0.844,
+            0.938
+          ]
+        }
+      },
+      "realism": "all",
+      "setup": {
+        "config": {
+          "baseline_fraction": 0.3333333333333333,
+          "clip": 4.0,
+          "min_baseline_points": 10,
+          "threshold": 7.0,
+          "trace_signals": false
+        },
+        "metric_interval_s": 1.0,
+        "rps": 50.0
+      },
+      "split": "test",
+      "verdict": {
+        "cause_ranked_but_not_incident": 1,
+        "healthy": {
+          "incident": 2,
+          "incident_ci95": [
+            0.006,
+            0.07
+          ],
+          "none": 91,
+          "weak": 7
+        },
+        "incidents": {
+          "incident": 156,
+          "incident_ci95": [
+            0.937,
+            0.99
+          ],
+          "none": 2,
+          "weak": 2
+        }
+      },
+      "walk_missed": {
+        "regression cart -> auth": 2,
+        "regression cart -> catalog": 2,
+        "regression cart -> payments-db": 1,
+        "regression checkout -> cart": 2,
+        "regression checkout -> catalog": 1,
+        "regression checkout -> catalog-db": 1,
+        "regression checkout -> frontend": 2,
+        "regression checkout -> nothing": 1,
+        "regression checkout -> payments-db": 2,
+        "regression frontend -> auth": 1,
+        "regression frontend -> catalog-db": 1,
+        "regression frontend -> nothing": 1,
+        "regression frontend -> payments-db": 1
+      },
+      "walk_missed_runs": [
+        {
+          "kind": "regression",
+          "rank": 3,
+          "seed": 1100010,
+          "service": "checkout",
+          "top": "payments-db"
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100017,
+          "service": "checkout",
+          "top": "catalog"
+        },
+        {
+          "kind": "regression",
+          "rank": 6,
+          "seed": 1100024,
+          "service": "checkout",
+          "top": "payments-db"
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100026,
+          "service": "checkout",
+          "top": "cart"
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100046,
+          "service": "frontend",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100050,
+          "service": "frontend",
+          "top": "payments-db"
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100092,
+          "service": "cart",
+          "top": "auth"
+        },
+        {
+          "kind": "regression",
+          "rank": 2,
+          "seed": 1100095,
+          "service": "frontend",
+          "top": "auth"
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100096,
+          "service": "checkout",
+          "top": "frontend"
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200002,
+          "service": "checkout",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200011,
+          "service": "checkout",
+          "top": "cart"
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200019,
+          "service": "cart",
+          "top": "catalog"
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200026,
+          "service": "cart",
+          "top": "auth"
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200027,
+          "service": "checkout",
+          "top": "catalog-db"
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200030,
+          "service": "checkout",
+          "top": "frontend"
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200036,
+          "service": "cart",
+          "top": "payments-db"
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200037,
+          "service": "cart",
+          "top": "catalog"
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200049,
+          "service": "frontend",
+          "top": "catalog-db"
+        }
+      ],
+      "walk_top1_by": {
+        "cause traced": "127/144",
+        "cause untraced": "15/16",
+        "ending": "51/60",
+        "error": "37/37",
+        "faulted": "91/100",
+        "latency": "34/34",
+        "regression": "28/46",
+        "saturation": "43/43"
+      }
+    },
+    "explain/clean": {
+      "healthy": {
+        "alarms": [
+          {
+            "baseline": 0.00109,
+            "evidence": 7.95,
+            "observed": 0.02,
+            "seconds": 8.0,
+            "seed": 1000014,
+            "service": "catalog",
+            "signal": "error_rate",
+            "verdict": "weak"
+          },
+          {
+            "baseline": 0.00349,
+            "evidence": 7.88,
+            "observed": 0.0667,
+            "seconds": 4.0,
+            "seed": 1000077,
+            "service": "checkout",
+            "signal": "error_rate",
+            "verdict": "weak"
+          }
+        ],
+        "runs": 100,
+        "with_hypothesis": 2,
+        "with_hypothesis_ci95": [
+          0.006,
+          0.07
+        ]
+      },
+      "rankers": {
+        "onset": {
+          "absent": 0,
+          "incidents": 160,
+          "mrr": 0.925,
+          "top1": 138,
+          "top1_ci95": [
+            0.801,
+            0.907
+          ],
+          "top3": 160,
+          "top3_ci95": [
+            0.977,
+            1.0
+          ]
+        },
+        "reversed": {
+          "absent": 0,
+          "incidents": 160,
+          "mrr": 0.571,
+          "top1": 47,
+          "top1_ci95": [
+            0.229,
+            0.368
+          ],
+          "top3": 145,
+          "top3_ci95": [
+            0.851,
+            0.942
+          ]
+        },
+        "walk": {
+          "absent": 0,
+          "incidents": 160,
+          "mrr": 1.0,
+          "top1": 160,
+          "top1_ci95": [
+            0.977,
+            1.0
+          ],
+          "top3": 160,
+          "top3_ci95": [
+            0.977,
+            1.0
+          ]
+        }
+      },
+      "realism": "clean",
+      "setup": {
+        "config": {
+          "baseline_fraction": 0.3333333333333333,
+          "clip": 4.0,
+          "min_baseline_points": 10,
+          "threshold": 7.0,
+          "trace_signals": true
+        },
+        "metric_interval_s": 1.0,
+        "rps": 50.0
+      },
+      "split": "test",
+      "verdict": {
+        "cause_ranked_but_not_incident": 0,
+        "healthy": {
+          "incident": 0,
+          "incident_ci95": [
+            0.0,
+            0.037
+          ],
+          "none": 98,
+          "weak": 2
+        },
+        "incidents": {
+          "incident": 160,
+          "incident_ci95": [
+            0.977,
+            1.0
+          ],
+          "none": 0,
+          "weak": 0
+        }
+      },
+      "walk_missed": {},
+      "walk_missed_runs": [],
+      "walk_top1_by": {
+        "ending": "60/60",
+        "error": "37/37",
+        "faulted": "100/100",
+        "latency": "34/34",
+        "regression": "46/46",
+        "saturation": "43/43"
+      }
+    },
+    "explain/clean-15s": {
+      "healthy": {
+        "alarms": [],
+        "runs": 100,
+        "with_hypothesis": 0,
+        "with_hypothesis_ci95": [
+          0.0,
+          0.037
+        ]
+      },
+      "rankers": {
+        "onset": {
+          "absent": 0,
+          "incidents": 160,
+          "mrr": 0.921,
+          "top1": 139,
+          "top1_ci95": [
+            0.808,
+            0.913
+          ],
+          "top3": 157,
+          "top3_ci95": [
+            0.946,
+            0.994
+          ]
+        },
+        "reversed": {
+          "absent": 0,
+          "incidents": 160,
+          "mrr": 0.601,
+          "top1": 51,
+          "top1_ci95": [
+            0.252,
+            0.394
+          ],
+          "top3": 150,
+          "top3_ci95": [
+            0.889,
+            0.966
+          ]
+        },
+        "walk": {
+          "absent": 0,
+          "incidents": 160,
+          "mrr": 1.0,
+          "top1": 160,
+          "top1_ci95": [
+            0.977,
+            1.0
+          ],
+          "top3": 160,
+          "top3_ci95": [
+            0.977,
+            1.0
+          ]
+        }
+      },
+      "realism": "clean",
+      "setup": {
+        "config": {
+          "baseline_fraction": 0.3333333333333333,
+          "clip": 4.0,
+          "min_baseline_points": 10,
+          "threshold": 7.0,
+          "trace_signals": true
+        },
+        "metric_interval_s": 15.0,
+        "rps": 50.0
+      },
+      "split": "test",
+      "verdict": {
+        "cause_ranked_but_not_incident": 0,
+        "healthy": {
+          "incident": 0,
+          "incident_ci95": [
+            0.0,
+            0.037
+          ],
+          "none": 100,
+          "weak": 0
+        },
+        "incidents": {
+          "incident": 160,
+          "incident_ci95": [
+            0.977,
+            1.0
+          ],
+          "none": 0,
+          "weak": 0
+        }
+      },
+      "walk_missed": {},
+      "walk_missed_runs": [],
+      "walk_top1_by": {
+        "ending": "60/60",
+        "error": "37/37",
+        "faulted": "100/100",
+        "latency": "34/34",
+        "regression": "46/46",
+        "saturation": "43/43"
+      }
+    },
+    "explain/clean-metrics-only": {
+      "healthy": {
+        "alarms": [
+          {
+            "baseline": 0.00109,
+            "evidence": 7.95,
+            "observed": 0.02,
+            "seconds": 8.0,
+            "seed": 1000014,
+            "service": "catalog",
+            "signal": "error_rate",
+            "verdict": "weak"
+          },
+          {
+            "baseline": 0.00349,
+            "evidence": 7.88,
+            "observed": 0.0667,
+            "seconds": 4.0,
+            "seed": 1000077,
+            "service": "checkout",
+            "signal": "error_rate",
+            "verdict": "weak"
+          }
+        ],
+        "runs": 100,
+        "with_hypothesis": 2,
+        "with_hypothesis_ci95": [
+          0.006,
+          0.07
+        ]
+      },
+      "rankers": {
+        "onset": {
+          "absent": 21,
+          "incidents": 160,
+          "mrr": 0.748,
+          "top1": 105,
+          "top1_ci95": [
+            0.58,
+            0.725
+          ],
+          "top3": 136,
+          "top3_ci95": [
+            0.787,
+            0.897
+          ]
+        },
+        "reversed": {
+          "absent": 21,
+          "incidents": 160,
+          "mrr": 0.439,
+          "top1": 26,
+          "top1_ci95": [
+            0.113,
+            0.227
+          ],
+          "top3": 124,
+          "top3_ci95": [
+            0.704,
+            0.833
+          ]
+        },
+        "walk": {
+          "absent": 21,
+          "incidents": 160,
+          "mrr": 0.869,
+          "top1": 139,
+          "top1_ci95": [
+            0.808,
+            0.913
+          ],
+          "top3": 139,
+          "top3_ci95": [
+            0.808,
+            0.913
+          ]
+        }
+      },
+      "realism": "clean",
+      "setup": {
+        "config": {
+          "baseline_fraction": 0.3333333333333333,
+          "clip": 4.0,
+          "min_baseline_points": 10,
+          "threshold": 7.0,
+          "trace_signals": false
+        },
+        "metric_interval_s": 1.0,
+        "rps": 50.0
+      },
+      "split": "test",
+      "verdict": {
+        "cause_ranked_but_not_incident": 0,
+        "healthy": {
+          "incident": 0,
+          "incident_ci95": [
+            0.0,
+            0.037
+          ],
+          "none": 98,
+          "weak": 2
+        },
+        "incidents": {
+          "incident": 139,
+          "incident_ci95": [
+            0.808,
+            0.913
+          ],
+          "none": 21,
+          "weak": 0
+        }
+      },
+      "walk_missed": {
+        "regression cart -> nothing": 6,
+        "regression checkout -> nothing": 9,
+        "regression frontend -> nothing": 5,
+        "regression payments -> nothing": 1
+      },
+      "walk_missed_runs": [
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100010,
+          "service": "checkout",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100017,
+          "service": "checkout",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100024,
+          "service": "checkout",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100026,
+          "service": "checkout",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100034,
+          "service": "payments",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100046,
+          "service": "frontend",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100050,
+          "service": "frontend",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100059,
+          "service": "frontend",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100078,
+          "service": "cart",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100092,
+          "service": "cart",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100095,
+          "service": "frontend",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100096,
+          "service": "checkout",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200002,
+          "service": "checkout",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200011,
+          "service": "checkout",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200019,
+          "service": "cart",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200026,
+          "service": "cart",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200027,
+          "service": "checkout",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200030,
+          "service": "checkout",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200036,
+          "service": "cart",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200037,
+          "service": "cart",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200049,
+          "service": "frontend",
+          "top": null
+        }
+      ],
+      "walk_top1_by": {
+        "ending": "51/60",
+        "error": "37/37",
+        "faulted": "88/100",
+        "latency": "34/34",
+        "regression": "25/46",
+        "saturation": "43/43"
+      }
+    },
+    "explain/clean-metrics-only-15s": {
+      "healthy": {
+        "alarms": [],
+        "runs": 100,
+        "with_hypothesis": 0,
+        "with_hypothesis_ci95": [
+          0.0,
+          0.037
+        ]
+      },
+      "rankers": {
+        "onset": {
+          "absent": 21,
+          "incidents": 160,
+          "mrr": 0.711,
+          "top1": 98,
+          "top1_ci95": [
+            0.535,
+            0.685
+          ],
+          "top3": 131,
+          "top3_ci95": [
+            0.752,
+            0.871
+          ]
+        },
+        "reversed": {
+          "absent": 21,
+          "incidents": 160,
+          "mrr": 0.451,
+          "top1": 30,
+          "top1_ci95": [
+            0.135,
+            0.255
+          ],
+          "top3": 122,
+          "top3_ci95": [
+            0.691,
+            0.822
+          ]
+        },
+        "walk": {
+          "absent": 21,
+          "incidents": 160,
+          "mrr": 0.869,
+          "top1": 139,
+          "top1_ci95": [
+            0.808,
+            0.913
+          ],
+          "top3": 139,
+          "top3_ci95": [
+            0.808,
+            0.913
+          ]
+        }
+      },
+      "realism": "clean",
+      "setup": {
+        "config": {
+          "baseline_fraction": 0.3333333333333333,
+          "clip": 4.0,
+          "min_baseline_points": 10,
+          "threshold": 7.0,
+          "trace_signals": false
+        },
+        "metric_interval_s": 15.0,
+        "rps": 50.0
+      },
+      "split": "test",
+      "verdict": {
+        "cause_ranked_but_not_incident": 0,
+        "healthy": {
+          "incident": 0,
+          "incident_ci95": [
+            0.0,
+            0.037
+          ],
+          "none": 100,
+          "weak": 0
+        },
+        "incidents": {
+          "incident": 139,
+          "incident_ci95": [
+            0.808,
+            0.913
+          ],
+          "none": 21,
+          "weak": 0
+        }
+      },
+      "walk_missed": {
+        "regression cart -> nothing": 6,
+        "regression checkout -> nothing": 9,
+        "regression frontend -> nothing": 5,
+        "regression payments -> nothing": 1
+      },
+      "walk_missed_runs": [
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100010,
+          "service": "checkout",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100017,
+          "service": "checkout",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100024,
+          "service": "checkout",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100026,
+          "service": "checkout",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100046,
+          "service": "frontend",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100050,
+          "service": "frontend",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100059,
+          "service": "frontend",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100078,
+          "service": "cart",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100092,
+          "service": "cart",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100095,
+          "service": "frontend",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100096,
+          "service": "checkout",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200002,
+          "service": "checkout",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200008,
+          "service": "payments",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200011,
+          "service": "checkout",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200019,
+          "service": "cart",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200026,
+          "service": "cart",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200027,
+          "service": "checkout",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200030,
+          "service": "checkout",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200036,
+          "service": "cart",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200037,
+          "service": "cart",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200049,
+          "service": "frontend",
+          "top": null
+        }
+      ],
+      "walk_top1_by": {
+        "ending": "50/60",
+        "error": "37/37",
+        "faulted": "89/100",
+        "latency": "34/34",
+        "regression": "25/46",
+        "saturation": "43/43"
+      }
+    },
+    "explain/parallel": {
+      "healthy": {
+        "alarms": [
+          {
+            "baseline": 0.00101,
+            "evidence": 8.74,
+            "observed": 0.0208,
+            "seconds": 9.0,
+            "seed": 1000014,
+            "service": "catalog",
+            "signal": "error_rate",
+            "verdict": "incident"
+          },
+          {
+            "baseline": 24.2,
+            "evidence": 7.14,
+            "observed": 26.9,
+            "seconds": 9.0,
+            "seed": 1000046,
+            "service": "catalog",
+            "signal": "latency_p95_ms",
+            "verdict": "weak"
+          },
+          {
+            "baseline": 0.00348,
+            "evidence": 7.88,
+            "observed": 0.0774,
+            "seconds": 4.0,
+            "seed": 1000050,
+            "service": "payments",
+            "signal": "error_rate",
+            "verdict": "weak"
+          },
+          {
+            "baseline": 0.00241,
+            "evidence": 7.5,
+            "observed": 0.0625,
+            "seconds": 6.0,
+            "seed": 1000054,
+            "service": "cart",
+            "signal": "error_rate",
+            "verdict": "weak"
+          }
+        ],
+        "runs": 100,
+        "with_hypothesis": 4,
+        "with_hypothesis_ci95": [
+          0.016,
+          0.098
+        ]
+      },
+      "rankers": {
+        "onset": {
+          "absent": 0,
+          "incidents": 160,
+          "mrr": 0.935,
+          "top1": 140,
+          "top1_ci95": [
+            0.815,
+            0.918
+          ],
+          "top3": 160,
+          "top3_ci95": [
+            0.977,
+            1.0
+          ]
+        },
+        "reversed": {
+          "absent": 0,
+          "incidents": 160,
+          "mrr": 0.586,
+          "top1": 53,
+          "top1_ci95": [
+            0.263,
+            0.407
+          ],
+          "top3": 142,
+          "top3_ci95": [
+            0.829,
+            0.928
+          ]
+        },
+        "walk": {
+          "absent": 0,
+          "incidents": 160,
+          "mrr": 1.0,
+          "top1": 160,
+          "top1_ci95": [
+            0.977,
+            1.0
+          ],
+          "top3": 160,
+          "top3_ci95": [
+            0.977,
+            1.0
+          ]
+        }
+      },
+      "realism": "parallel",
+      "setup": {
+        "config": {
+          "baseline_fraction": 0.3333333333333333,
+          "clip": 4.0,
+          "min_baseline_points": 10,
+          "threshold": 7.0,
+          "trace_signals": true
+        },
+        "metric_interval_s": 1.0,
+        "rps": 50.0
+      },
+      "split": "test",
+      "verdict": {
+        "cause_ranked_but_not_incident": 0,
+        "healthy": {
+          "incident": 1,
+          "incident_ci95": [
+            0.002,
+            0.054
+          ],
+          "none": 96,
+          "weak": 3
+        },
+        "incidents": {
+          "incident": 160,
+          "incident_ci95": [
+            0.977,
+            1.0
+          ],
+          "none": 0,
+          "weak": 0
+        }
+      },
+      "walk_missed": {},
+      "walk_missed_runs": [],
+      "walk_top1_by": {
+        "ending": "60/60",
+        "error": "37/37",
+        "faulted": "100/100",
+        "latency": "34/34",
+        "regression": "46/46",
+        "saturation": "43/43"
+      }
+    },
+    "explain/queueing": {
+      "healthy": {
+        "alarms": [
+          {
+            "baseline": 8.03,
+            "evidence": 7.32,
+            "observed": 50.9,
+            "seconds": 0.8,
+            "seed": 1000004,
+            "service": "frontend",
+            "signal": "self_time_ms",
+            "verdict": "weak"
+          },
+          {
+            "baseline": 157.0,
+            "evidence": 7.1,
+            "observed": 214.0,
+            "seconds": 4.0,
+            "seed": 1000013,
+            "service": "checkout",
+            "signal": "latency_p99_ms",
+            "verdict": "weak"
+          },
+          {
+            "baseline": 0.00109,
+            "evidence": 7.95,
+            "observed": 0.02,
+            "seconds": 8.0,
+            "seed": 1000014,
+            "service": "catalog",
+            "signal": "error_rate",
+            "verdict": "weak"
+          },
+          {
+            "baseline": 175.0,
+            "evidence": 7.76,
+            "observed": 211.0,
+            "seconds": 4.0,
+            "seed": 1000037,
+            "service": "frontend",
+            "signal": "latency_p95_ms",
+            "verdict": "weak"
+          },
+          {
+            "baseline": 7.89,
+            "evidence": 7.07,
+            "observed": 41.5,
+            "seconds": 0.4,
+            "seed": 1000051,
+            "service": "frontend",
+            "signal": "self_time_ms",
+            "verdict": "weak"
+          },
+          {
+            "baseline": 0.00349,
+            "evidence": 7.88,
+            "observed": 0.0667,
+            "seconds": 4.0,
+            "seed": 1000077,
+            "service": "checkout",
+            "signal": "error_rate",
+            "verdict": "weak"
+          },
+          {
+            "baseline": 28.6,
+            "evidence": 7.18,
+            "observed": 31.7,
+            "seconds": 44.0,
+            "seed": 1000084,
+            "service": "catalog",
+            "signal": "latency_p99_ms",
+            "verdict": "incident"
+          }
+        ],
+        "runs": 100,
+        "with_hypothesis": 7,
+        "with_hypothesis_ci95": [
+          0.034,
+          0.137
+        ]
+      },
+      "rankers": {
+        "onset": {
+          "absent": 3,
+          "incidents": 160,
+          "mrr": 0.892,
+          "top1": 131,
+          "top1_ci95": [
+            0.752,
+            0.871
+          ],
+          "top3": 156,
+          "top3_ci95": [
+            0.937,
+            0.99
+          ]
+        },
+        "reversed": {
+          "absent": 3,
+          "incidents": 160,
+          "mrr": 0.552,
+          "top1": 44,
+          "top1_ci95": [
+            0.212,
+            0.349
+          ],
+          "top3": 141,
+          "top3_ci95": [
+            0.822,
+            0.923
+          ]
+        },
+        "walk": {
+          "absent": 3,
+          "incidents": 160,
+          "mrr": 0.981,
+          "top1": 157,
+          "top1_ci95": [
+            0.946,
+            0.994
+          ],
+          "top3": 157,
+          "top3_ci95": [
+            0.946,
+            0.994
+          ]
+        }
+      },
+      "realism": "queueing",
+      "setup": {
+        "config": {
+          "baseline_fraction": 0.3333333333333333,
+          "clip": 4.0,
+          "min_baseline_points": 10,
+          "threshold": 7.0,
+          "trace_signals": true
+        },
+        "metric_interval_s": 1.0,
+        "rps": 50.0
+      },
+      "split": "test",
+      "verdict": {
+        "cause_ranked_but_not_incident": 0,
+        "healthy": {
+          "incident": 1,
+          "incident_ci95": [
+            0.002,
+            0.054
+          ],
+          "none": 93,
+          "weak": 6
+        },
+        "incidents": {
+          "incident": 157,
+          "incident_ci95": [
+            0.946,
+            0.994
+          ],
+          "none": 3,
+          "weak": 0
+        }
+      },
+      "walk_missed": {
+        "regression cart -> nothing": 3
+      },
+      "walk_missed_runs": [
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100078,
+          "service": "cart",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200036,
+          "service": "cart",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200037,
+          "service": "cart",
+          "top": null
+        }
+      ],
+      "walk_top1_by": {
+        "ending": "58/60",
+        "error": "37/37",
+        "faulted": "99/100",
+        "latency": "34/34",
+        "regression": "43/46",
+        "saturation": "43/43"
+      }
+    },
+    "explain/skew": {
+      "healthy": {
+        "alarms": [
+          {
+            "baseline": 0.00109,
+            "evidence": 7.95,
+            "observed": 0.02,
+            "seconds": 8.0,
+            "seed": 1000014,
+            "service": "catalog",
+            "signal": "error_rate",
+            "verdict": "weak"
+          },
+          {
+            "baseline": 0.00349,
+            "evidence": 7.88,
+            "observed": 0.0667,
+            "seconds": 4.0,
+            "seed": 1000077,
+            "service": "checkout",
+            "signal": "error_rate",
+            "verdict": "weak"
+          }
+        ],
+        "runs": 100,
+        "with_hypothesis": 2,
+        "with_hypothesis_ci95": [
+          0.006,
+          0.07
+        ]
+      },
+      "rankers": {
+        "onset": {
+          "absent": 0,
+          "incidents": 160,
+          "mrr": 0.925,
+          "top1": 138,
+          "top1_ci95": [
+            0.801,
+            0.907
+          ],
+          "top3": 160,
+          "top3_ci95": [
+            0.977,
+            1.0
+          ]
+        },
+        "reversed": {
+          "absent": 0,
+          "incidents": 160,
+          "mrr": 0.571,
+          "top1": 47,
+          "top1_ci95": [
+            0.229,
+            0.368
+          ],
+          "top3": 145,
+          "top3_ci95": [
+            0.851,
+            0.942
+          ]
+        },
+        "walk": {
+          "absent": 0,
+          "incidents": 160,
+          "mrr": 1.0,
+          "top1": 160,
+          "top1_ci95": [
+            0.977,
+            1.0
+          ],
+          "top3": 160,
+          "top3_ci95": [
+            0.977,
+            1.0
+          ]
+        }
+      },
+      "realism": "skew",
+      "setup": {
+        "config": {
+          "baseline_fraction": 0.3333333333333333,
+          "clip": 4.0,
+          "min_baseline_points": 10,
+          "threshold": 7.0,
+          "trace_signals": true
+        },
+        "metric_interval_s": 1.0,
+        "rps": 50.0
+      },
+      "split": "test",
+      "verdict": {
+        "cause_ranked_but_not_incident": 0,
+        "healthy": {
+          "incident": 0,
+          "incident_ci95": [
+            0.0,
+            0.037
+          ],
+          "none": 98,
+          "weak": 2
+        },
+        "incidents": {
+          "incident": 160,
+          "incident_ci95": [
+            0.977,
+            1.0
+          ],
+          "none": 0,
+          "weak": 0
+        }
+      },
+      "walk_missed": {},
+      "walk_missed_runs": [],
+      "walk_top1_by": {
+        "ending": "60/60",
+        "error": "37/37",
+        "faulted": "100/100",
+        "latency": "34/34",
+        "regression": "46/46",
+        "saturation": "43/43"
+      }
+    },
+    "explain/unrelated": {
+      "healthy": {
+        "alarms": [
+          {
+            "baseline": 0.00109,
+            "evidence": 7.95,
+            "observed": 0.02,
+            "seconds": 8.0,
+            "seed": 1000014,
+            "service": "catalog",
+            "signal": "error_rate",
+            "verdict": "weak"
+          },
+          {
+            "baseline": 0.00349,
+            "evidence": 7.88,
+            "observed": 0.0667,
+            "seconds": 4.0,
+            "seed": 1000077,
+            "service": "checkout",
+            "signal": "error_rate",
+            "verdict": "weak"
+          }
+        ],
+        "runs": 100,
+        "with_hypothesis": 2,
+        "with_hypothesis_ci95": [
+          0.006,
+          0.07
+        ]
+      },
+      "rankers": {
+        "onset": {
+          "absent": 0,
+          "incidents": 160,
+          "mrr": 0.676,
+          "top1": 77,
+          "top1_ci95": [
+            0.405,
+            0.558
+          ],
+          "top3": 143,
+          "top3_ci95": [
+            0.836,
+            0.933
+          ]
+        },
+        "reversed": {
+          "absent": 0,
+          "incidents": 160,
+          "mrr": 0.567,
+          "top1": 47,
+          "top1_ci95": [
+            0.229,
+            0.368
+          ],
+          "top3": 143,
+          "top3_ci95": [
+            0.836,
+            0.933
+          ]
+        },
+        "walk": {
+          "absent": 0,
+          "incidents": 160,
+          "mrr": 0.997,
+          "top1": 159,
+          "top1_ci95": [
+            0.965,
+            0.999
+          ],
+          "top3": 160,
+          "top3_ci95": [
+            0.977,
+            1.0
+          ]
+        }
+      },
+      "realism": "unrelated",
+      "setup": {
+        "config": {
+          "baseline_fraction": 0.3333333333333333,
+          "clip": 4.0,
+          "min_baseline_points": 10,
+          "threshold": 7.0,
+          "trace_signals": true
+        },
+        "metric_interval_s": 1.0,
+        "rps": 50.0
+      },
+      "split": "test",
+      "verdict": {
+        "cause_ranked_but_not_incident": 0,
+        "healthy": {
+          "incident": 0,
+          "incident_ci95": [
+            0.0,
+            0.037
+          ],
+          "none": 98,
+          "weak": 2
+        },
+        "incidents": {
+          "incident": 160,
+          "incident_ci95": [
+            0.977,
+            1.0
+          ],
+          "none": 0,
+          "weak": 0
+        }
+      },
+      "walk_missed": {
+        "regression frontend -> catalog-db": 1
+      },
+      "walk_missed_runs": [
+        {
+          "kind": "regression",
+          "rank": 2,
+          "seed": 1200049,
+          "service": "frontend",
+          "top": "catalog-db"
+        }
+      ],
+      "walk_top1_by": {
+        "ending": "59/60",
+        "error": "37/37",
+        "faulted": "100/100",
+        "latency": "34/34",
+        "regression": "45/46",
+        "saturation": "43/43"
+      }
+    },
+    "explain/untraced": {
+      "healthy": {
+        "alarms": [
+          {
+            "baseline": 0.00109,
+            "evidence": 7.95,
+            "observed": 0.02,
+            "seconds": 8.0,
+            "seed": 1000014,
+            "service": "catalog",
+            "signal": "error_rate",
+            "verdict": "weak"
+          },
+          {
+            "baseline": 0.00349,
+            "evidence": 7.88,
+            "observed": 0.0667,
+            "seconds": 4.0,
+            "seed": 1000077,
+            "service": "checkout",
+            "signal": "error_rate",
+            "verdict": "weak"
+          }
+        ],
+        "runs": 100,
+        "with_hypothesis": 2,
+        "with_hypothesis_ci95": [
+          0.006,
+          0.07
+        ]
+      },
+      "rankers": {
+        "onset": {
+          "absent": 3,
+          "incidents": 160,
+          "mrr": 0.902,
+          "top1": 134,
+          "top1_ci95": [
+            0.773,
+            0.887
+          ],
+          "top3": 157,
+          "top3_ci95": [
+            0.946,
+            0.994
+          ]
+        },
+        "reversed": {
+          "absent": 3,
+          "incidents": 160,
+          "mrr": 0.552,
+          "top1": 44,
+          "top1_ci95": [
+            0.212,
+            0.349
+          ],
+          "top3": 140,
+          "top3_ci95": [
+            0.815,
+            0.918
+          ]
+        },
+        "walk": {
+          "absent": 3,
+          "incidents": 160,
+          "mrr": 0.981,
+          "top1": 157,
+          "top1_ci95": [
+            0.946,
+            0.994
+          ],
+          "top3": 157,
+          "top3_ci95": [
+            0.946,
+            0.994
+          ]
+        }
+      },
+      "realism": "untraced",
+      "setup": {
+        "config": {
+          "baseline_fraction": 0.3333333333333333,
+          "clip": 4.0,
+          "min_baseline_points": 10,
+          "threshold": 7.0,
+          "trace_signals": true
+        },
+        "metric_interval_s": 1.0,
+        "rps": 50.0
+      },
+      "split": "test",
+      "verdict": {
+        "cause_ranked_but_not_incident": 0,
+        "healthy": {
+          "incident": 0,
+          "incident_ci95": [
+            0.0,
+            0.037
+          ],
+          "none": 98,
+          "weak": 2
+        },
+        "incidents": {
+          "incident": 157,
+          "incident_ci95": [
+            0.946,
+            0.994
+          ],
+          "none": 3,
+          "weak": 0
+        }
+      },
+      "walk_missed": {
+        "regression cart -> nothing": 1,
+        "regression checkout -> nothing": 1,
+        "regression frontend -> nothing": 1
+      },
+      "walk_missed_runs": [
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100010,
+          "service": "checkout",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1100046,
+          "service": "frontend",
+          "top": null
+        },
+        {
+          "kind": "regression",
+          "rank": null,
+          "seed": 1200036,
+          "service": "cart",
+          "top": null
+        }
+      ],
+      "walk_top1_by": {
+        "cause traced": "142/144",
+        "cause untraced": "15/16",
+        "ending": "59/60",
+        "error": "37/37",
+        "faulted": "98/100",
+        "latency": "34/34",
+        "regression": "43/46",
+        "saturation": "43/43"
+      }
+    },
+    "guard/all": {
+      "baseline_runs": 3,
+      "duration_s": 600.0,
+      "false_positive_checks": [],
+      "false_positive_rate_ci95": [
+        0.0,
+        0.019
+      ],
+      "false_positives": 0,
+      "groups": 200,
+      "metric_interval_s": 1.0,
+      "named_first": 198,
+      "recall": 198,
+      "recall_by_service": {
+        "auth": "33/33",
+        "cart": "19/21",
+        "catalog": "25/25",
+        "catalog-db": "19/19",
+        "checkout": "18/18",
+        "frontend": "30/30",
+        "payments": "23/23",
+        "payments-db": "31/31"
+      },
+      "recall_ci95": [
+        0.964,
+        0.997
+      ],
+      "setting": "all",
+      "split": "test"
+    },
+    "guard/all-15s": {
+      "baseline_runs": 3,
+      "duration_s": 600.0,
+      "false_positive_checks": [],
+      "false_positive_rate_ci95": [
+        0.0,
+        0.019
+      ],
+      "false_positives": 0,
+      "groups": 200,
+      "metric_interval_s": 15.0,
+      "named_first": 197,
+      "recall": 198,
+      "recall_by_service": {
+        "auth": "33/33",
+        "cart": "19/21",
+        "catalog": "25/25",
+        "catalog-db": "19/19",
+        "checkout": "18/18",
+        "frontend": "30/30",
+        "payments": "23/23",
+        "payments-db": "31/31"
+      },
+      "recall_ci95": [
+        0.964,
+        0.997
+      ],
+      "setting": "all",
+      "split": "test"
+    },
+    "guard/all-5-runs": {
+      "baseline_runs": 5,
+      "duration_s": 600.0,
+      "false_positive_checks": [
+        "checkout self_time_ms"
+      ],
+      "false_positive_rate_ci95": [
+        0.001,
+        0.028
+      ],
+      "false_positives": 1,
+      "groups": 200,
+      "metric_interval_s": 1.0,
+      "named_first": 197,
+      "recall": 197,
+      "recall_by_service": {
+        "auth": "33/33",
+        "cart": "18/21",
+        "catalog": "25/25",
+        "catalog-db": "19/19",
+        "checkout": "18/18",
+        "frontend": "30/30",
+        "payments": "23/23",
+        "payments-db": "31/31"
+      },
+      "recall_ci95": [
+        0.957,
+        0.995
+      ],
+      "setting": "all",
+      "split": "test"
+    },
+    "guard/clean": {
+      "baseline_runs": 3,
+      "duration_s": 600.0,
+      "false_positive_checks": [],
+      "false_positive_rate_ci95": [
+        0.0,
+        0.019
+      ],
+      "false_positives": 0,
+      "groups": 200,
+      "metric_interval_s": 1.0,
+      "named_first": 200,
+      "recall": 200,
+      "recall_by_service": {
+        "auth": "33/33",
+        "cart": "21/21",
+        "catalog": "25/25",
+        "catalog-db": "19/19",
+        "checkout": "18/18",
+        "frontend": "30/30",
+        "payments": "23/23",
+        "payments-db": "31/31"
+      },
+      "recall_ci95": [
+        0.981,
+        1.0
+      ],
+      "setting": "clean",
+      "split": "test"
+    },
+    "guard/parallel": {
+      "baseline_runs": 3,
+      "duration_s": 600.0,
+      "false_positive_checks": [],
+      "false_positive_rate_ci95": [
+        0.0,
+        0.019
+      ],
+      "false_positives": 0,
+      "groups": 200,
+      "metric_interval_s": 1.0,
+      "named_first": 200,
+      "recall": 200,
+      "recall_by_service": {
+        "auth": "33/33",
+        "cart": "21/21",
+        "catalog": "25/25",
+        "catalog-db": "19/19",
+        "checkout": "18/18",
+        "frontend": "30/30",
+        "payments": "23/23",
+        "payments-db": "31/31"
+      },
+      "recall_ci95": [
+        0.981,
+        1.0
+      ],
+      "setting": "parallel",
+      "split": "test"
+    },
+    "guard/queueing": {
+      "baseline_runs": 3,
+      "duration_s": 600.0,
+      "false_positive_checks": [],
+      "false_positive_rate_ci95": [
+        0.0,
+        0.019
+      ],
+      "false_positives": 0,
+      "groups": 200,
+      "metric_interval_s": 1.0,
+      "named_first": 200,
+      "recall": 200,
+      "recall_by_service": {
+        "auth": "33/33",
+        "cart": "21/21",
+        "catalog": "25/25",
+        "catalog-db": "19/19",
+        "checkout": "18/18",
+        "frontend": "30/30",
+        "payments": "23/23",
+        "payments-db": "31/31"
+      },
+      "recall_ci95": [
+        0.981,
+        1.0
+      ],
+      "setting": "queueing",
+      "split": "test"
+    },
+    "guard/skew": {
+      "baseline_runs": 3,
+      "duration_s": 600.0,
+      "false_positive_checks": [],
+      "false_positive_rate_ci95": [
+        0.0,
+        0.019
+      ],
+      "false_positives": 0,
+      "groups": 200,
+      "metric_interval_s": 1.0,
+      "named_first": 200,
+      "recall": 200,
+      "recall_by_service": {
+        "auth": "33/33",
+        "cart": "21/21",
+        "catalog": "25/25",
+        "catalog-db": "19/19",
+        "checkout": "18/18",
+        "frontend": "30/30",
+        "payments": "23/23",
+        "payments-db": "31/31"
+      },
+      "recall_ci95": [
+        0.981,
+        1.0
+      ],
+      "setting": "skew",
+      "split": "test"
+    },
+    "guard/unrelated": {
+      "baseline_runs": 3,
+      "duration_s": 600.0,
+      "false_positive_checks": [],
+      "false_positive_rate_ci95": [
+        0.0,
+        0.019
+      ],
+      "false_positives": 0,
+      "groups": 200,
+      "metric_interval_s": 1.0,
+      "named_first": 200,
+      "recall": 200,
+      "recall_by_service": {
+        "auth": "33/33",
+        "cart": "21/21",
+        "catalog": "25/25",
+        "catalog-db": "19/19",
+        "checkout": "18/18",
+        "frontend": "30/30",
+        "payments": "23/23",
+        "payments-db": "31/31"
+      },
+      "recall_ci95": [
+        0.981,
+        1.0
+      ],
+      "setting": "unrelated",
+      "split": "test"
+    },
+    "guard/untraced": {
+      "baseline_runs": 3,
+      "duration_s": 600.0,
+      "false_positive_checks": [],
+      "false_positive_rate_ci95": [
+        0.0,
+        0.019
+      ],
+      "false_positives": 0,
+      "groups": 200,
+      "metric_interval_s": 1.0,
+      "named_first": 193,
+      "recall": 193,
+      "recall_by_service": {
+        "auth": "33/33",
+        "cart": "18/21",
+        "catalog": "25/25",
+        "catalog-db": "19/19",
+        "checkout": "14/18",
+        "frontend": "30/30",
+        "payments": "23/23",
+        "payments-db": "31/31"
+      },
+      "recall_ci95": [
+        0.93,
+        0.983
+      ],
+      "setting": "untraced",
+      "split": "test"
+    }
+  },
+  "scoreboard": [
+    {
+      "ci95": [
+        0.937,
+        0.99
+      ],
+      "count": 156,
+      "metric": "Top-1 accuracy",
+      "mode": "Explain",
+      "of": 160,
+      "run": "explain/all",
+      "status": "passed",
+      "target": ">= 0.75",
+      "value": 0.975
+    },
+    {
+      "ci95": [
+        0.946,
+        0.994
+      ],
+      "count": 157,
+      "metric": "Top-3 accuracy",
+      "mode": "Explain",
+      "of": 160,
+      "run": "explain/all",
+      "status": "passed",
+      "target": ">= 0.90",
+      "value": 0.981
+    },
+    {
+      "metric": "Mean reciprocal rank",
+      "mode": "Explain",
+      "run": "explain/all",
+      "status": "passed",
+      "target": ">= 0.80",
+      "value": 0.977
+    },
+    {
+      "ci95": [
+        0.964,
+        0.997
+      ],
+      "count": 198,
+      "metric": "Regression recall",
+      "mode": "Guard",
+      "of": 200,
+      "run": "guard/all",
+      "status": "passed",
+      "target": ">= 0.90",
+      "value": 0.99
+    },
+    {
+      "ci95": [
+        0.0,
+        0.019
+      ],
+      "count": 0,
+      "metric": "False-positive rate",
+      "mode": "Guard",
+      "of": 200,
+      "run": "guard/all",
+      "status": "passed",
+      "target": "<= 0.05",
+      "value": 0.0
+    },
+    {
+      "deterministic": true,
+      "metric": "Time to localize, per 10,000 spans",
+      "mode": "Engine",
+      "run": "engine/time",
+      "status": "report only",
+      "target": "report only",
+      "unit": "ms",
+      "value": 53.7
+    }
+  ]
+}
