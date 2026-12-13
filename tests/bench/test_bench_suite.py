@@ -8,10 +8,10 @@ from typing import Any
 
 import pytest
 
-from causerank.bench import localization, suite
-from causerank.bench.fingerprint import canonical, fingerprint, modules
-from causerank.bench.scoreboard import TARGETS, score, scoreboard
-from causerank.bench.suite import BY_NAME, RUNS, Run, assemble, merge
+from rhizalo.bench import localization, suite
+from rhizalo.bench.fingerprint import canonical, fingerprint, modules
+from rhizalo.bench.scoreboard import TARGETS, score, scoreboard
+from rhizalo.bench.suite import BY_NAME, RUNS, Run, assemble, merge
 
 SNIPPET = '''
 """A module."""
@@ -33,32 +33,32 @@ async def wait(*args: int, **kwargs: str) -> None:
 
 
 def test_the_fingerprint_ignores_comments_docstrings_layout_and_the_version(tmp_path: Path) -> None:
-    package = tmp_path / "causerank"
+    package = tmp_path / "rhizalo"
     package.mkdir()
     (package / "__init__.py").write_text('__version__ = "1"\n')
     (package / "a.py").write_text('"""Doc."""\n\ndef f(x):\n    return x + 1\n')
-    before = fingerprint(package, "causerank.a")
+    before = fingerprint(package, "rhizalo.a")
     (package / "__init__.py").write_text('"""The package."""\n__version__ = "2"\n')
     (package / "a.py").write_text(
         '"""Other doc."""\n\n\ndef f(x):  # note\n    """Adds one."""\n    return (x\n'
         "            + 1)\n"
     )
-    assert fingerprint(package, "causerank.a") == before
+    assert fingerprint(package, "rhizalo.a") == before
     (package / "a.py").write_text("def f(x):\n    return x + 2\n")
-    assert fingerprint(package, "causerank.a") != before
+    assert fingerprint(package, "rhizalo.a") != before
 
 
 def test_the_fingerprint_covers_what_the_suite_imports_wherever_the_import_is(
     tmp_path: Path,
 ) -> None:
-    package = tmp_path / "causerank"
+    package = tmp_path / "rhizalo"
     (package / "sub").mkdir(parents=True)
     (package / "__init__.py").write_text("")
     (package / "sub" / "__init__.py").write_text("")
     (package / "sub" / "b.py").write_text("class B: ...\n")
-    (package / "a.py").write_text("def f():\n    from causerank.sub import b, B\n    import os\n")
-    (package / "cli.py").write_text("import causerank.a\n")
-    found = sorted(p.relative_to(package).as_posix() for p in modules(package, "causerank.a"))
+    (package / "a.py").write_text("def f():\n    from rhizalo.sub import b, B\n    import os\n")
+    (package / "cli.py").write_text("import rhizalo.a\n")
+    found = sorted(p.relative_to(package).as_posix() for p in modules(package, "rhizalo.a"))
     assert found == ["__init__.py", "a.py", "sub/__init__.py", "sub/b.py"]
 
 
@@ -133,7 +133,7 @@ def test_the_scoreboard_reports_engine_time_without_a_target() -> None:
 
 
 def test_engine_timing_reports_every_stage_and_checks_determinism() -> None:
-    from causerank.bench.timing import timing
+    from rhizalo.bench.timing import timing
 
     found: dict[str, Any] = timing(incidents=1, repeats=1)
     stages = ("tree_ms", "detect_ms", "localize_ms", "detect_alone_ms", "detect_metrics_only_ms")

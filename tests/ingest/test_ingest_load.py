@@ -5,8 +5,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-import causerank
-from causerank.ingest import ROOT, Incident, PlantedFault, load
+import rhizalo
+from rhizalo.ingest import ROOT, Incident, PlantedFault, load
 from tests.ingest.conftest import MakeIncident
 from tests.ingest.sample import META, METRICS_HEADER, START_MS, START_NS, S
 
@@ -118,4 +118,4 @@ def test_repr_is_a_short_summary(incident: Incident) -> None:
 
 
 def test_load_is_exposed_at_the_top_level() -> None:
-    assert causerank.load is load
+    assert rhizalo.load is load

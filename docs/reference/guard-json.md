@@ -1,15 +1,15 @@
 # Guard result JSON
 
-`result.to_json()` (or `causerank guard ... --json FILE`) writes every check Guard made, not only
+`result.to_json()` (or `rhizalo guard ... --json FILE`) writes every check Guard made, not only
 the failed ones. Keys are sorted and numbers rounded, as for the
-[Explain report](report-json.md). The layout is versioned: `"format": "causerank.guard"`,
+[Explain report](report-json.md). The layout is versioned: `"format": "rhizalo.guard"`,
 `"version": 1`.
 
 ## Top level
 
 | Key | Type | What it holds |
 |---|---|---|
-| `format`, `version` | string, integer | `"causerank.guard"` and `1` |
+| `format`, `version` | string, integer | `"rhizalo.guard"` and `1` |
 | `ok` | boolean | `true` when no check regressed: the candidate may ship |
 | `candidate` | string | the candidate run's folder |
 | `baseline` | list | the baseline runs' folders |
@@ -55,7 +55,7 @@ A failed run, with one of its 56 checks (cart's median latency, 26% worse):
       "worse_when": "up"
     }
   ],
-  "format": "causerank.guard",
+  "format": "rhizalo.guard",
   "ok": false,
   "suspects": [
     {

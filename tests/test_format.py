@@ -2,7 +2,7 @@
 
 import pytest
 
-from causerank import _format as fmt
+from rhizalo import _format as fmt
 
 
 @pytest.mark.parametrize(

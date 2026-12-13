@@ -21,7 +21,7 @@ my_incident/
   "end_ns": 1767226200000000000,
   "metric_interval_s": 1.0,
   "trace_sample_rate": 0.1,
-  "source": "causerank.sim"
+  "source": "rhizalo.sim"
 }
 ```
 

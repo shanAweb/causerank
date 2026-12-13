@@ -10,9 +10,9 @@ references.
 Inside Python there is no need for the JSON: the `Report` holds the same facts.
 
 ```python
-import causerank as cr
+import rhizalo as rz
 
-report = cr.explain("incidents/payments_latency/")
+report = rz.explain("incidents/payments_latency/")
 print(report.verdict.status)
 for cause in report.causes[:3]:
     print(cause.rank, cause.service, cause.role, round(cause.hypothesis.score, 2))
@@ -29,7 +29,7 @@ incident
 
 ## Read the JSON file
 
-Write it once with `report.to_json(path)` or `causerank explain FOLDER --json FILE`, then read
+Write it once with `report.to_json(path)` or `rhizalo explain FOLDER --json FILE`, then read
 it anywhere:
 
 ```python
@@ -90,7 +90,7 @@ A short summary for an incident ticket, from the JSON:
 
 ```python
 def summary(data: dict) -> str:
-    lines = [f"CauseRank: {data['verdict']['summary']}"]
+    lines = [f"Rhizalo: {data['verdict']['summary']}"]
     for cause in data["causes"][:3]:
         lines.append(
             f"- {cause['service']}: {cause['role']}, score {cause['score']:.2f}, "
@@ -105,7 +105,7 @@ print(summary(data))
 ```{code-block} text
 :caption: Output
 
-CauseRank: payments-db is the most likely root cause (score 0.81)
+Rhizalo: payments-db is the most likely root cause (score 0.81)
 - payments-db: root cause, score 0.81, from 2026-01-01T00:03:59.185Z
 - cart: likely victim, score 0.06, from 2026-01-01T00:04:00.000Z
 - checkout: likely victim, score 0.06, from 2026-01-01T00:04:00.000Z
@@ -121,5 +121,5 @@ The layout carries `"format"` and `"version"`. A script that stores reports shou
 so a future layout change is noticed rather than misread:
 
 ```python
-assert data["format"] == "causerank.report" and data["version"] == 1
+assert data["format"] == "rhizalo.report" and data["version"] == 1
 ```

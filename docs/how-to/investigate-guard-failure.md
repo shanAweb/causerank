@@ -9,9 +9,9 @@ own work takes 1.3 times as long in the candidate.
 The text result names it first (`MOST LIKELY CAUSE`). In Python:
 
 ```python
-import causerank as cr
+import rhizalo as rz
 
-result = cr.guard("runs/pr_241/", "runs/main/")
+result = rz.guard("runs/pr_241/", "runs/main/")
 cause = result.suspects[0]
 print(cause.service, round(cause.share, 2), f"{len(result.suspects)} services worse")
 for check in cause.regressions:
@@ -67,11 +67,11 @@ candidate's spans with a baseline run's, by span name:
 ```python
 from statistics import median
 
-from causerank.graph import span_tree
+from rhizalo.graph import span_tree
 
 
 def own_time_by_operation(folder: str, service: str) -> dict[str, float]:
-    incident = cr.load(folder)
+    incident = rz.load(folder)
     spans, tree = incident.spans, span_tree(incident.spans)
     mine = spans.service == service
     return {

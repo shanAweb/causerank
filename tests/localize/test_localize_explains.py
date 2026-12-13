@@ -5,11 +5,11 @@ from dataclasses import replace
 
 import pytest
 
-from causerank import load
-from causerank.correlate import Episode
-from causerank.detect import Anomaly
-from causerank.graph import CallGraph, call_graph, span_tree
-from causerank.localize import (
+from rhizalo import load
+from rhizalo.correlate import Episode
+from rhizalo.detect import Anomaly
+from rhizalo.graph import CallGraph, call_graph, span_tree
+from rhizalo.localize import (
     active_periods,
     failures_by_origin,
     is_starvation,
@@ -17,7 +17,7 @@ from causerank.localize import (
     strengths,
     victims,
 )
-from causerank.sim import System
+from rhizalo.sim import System
 from tests.graph.spans import make_spans
 
 S = 1_000_000_000

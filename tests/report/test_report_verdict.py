@@ -5,11 +5,11 @@ from dataclasses import replace
 
 import pytest
 
-from causerank.correlate import Episode
-from causerank.detect import Anomaly, Detection, detect
-from causerank.ingest import Incident
-from causerank.localize import localize
-from causerank.report import CHANCE_EVIDENCE, CHANCE_SECONDS, Report, build_report, could_be_chance
+from rhizalo.correlate import Episode
+from rhizalo.detect import Anomaly, Detection, detect
+from rhizalo.ingest import Incident
+from rhizalo.localize import localize
+from rhizalo.report import CHANCE_EVIDENCE, CHANCE_SECONDS, Report, build_report, could_be_chance
 from tests.report.cases import quiet
 
 S = 1_000_000_000

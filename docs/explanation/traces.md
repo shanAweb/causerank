@@ -6,7 +6,7 @@ also bring problems metrics do not have: clocks that disagree, and services that
 ## Self time and where failures begin
 
 Spans are linked to their parents (same trace, matching span ID), which gives three facts per
-span, in `causerank.graph`:
+span, in `rhizalo.graph`:
 
 | Fact | Definition | Why it matters |
 |---|---|---|
@@ -94,7 +94,7 @@ it let blame circle back from them, and with every realism knob on, dev Top-1 fe
 135 of 160.
 
 
-> **Vocabulary.** CauseRank uses *caller*, *callee*, *victim* and *root cause*. It avoids
+> **Vocabulary.** Rhizalo uses *caller*, *callee*, *victim* and *root cause*. It avoids
 > "upstream" and "downstream", which mean opposite things in call order and in fault order:
 > payments-db is *downstream* of cart in call order (cart calls it) but *upstream* in fault
 > order (its failure flows to cart).

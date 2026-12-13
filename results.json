@@ -1,5 +1,5 @@
 {
-  "engine_fingerprint": "ff36e945542f040b47ec1603ef3def159be80ba783b9dfbe9269b7be3a7de31f",
+  "engine_fingerprint": "bf77df638f92d53e9d261034842fc8abc6a028a8694e926500fa51afdd6075a9",
   "environment": {
     "networkx": "3.7",
     "numpy": "2.5.5",
@@ -749,14 +749,14 @@
       "split": "test"
     },
     "engine/time": {
-      "detect_alone_ms": 78.8,
-      "detect_metrics_only_ms": 24.3,
-      "detect_ms": 37.1,
+      "detect_alone_ms": 75.6,
+      "detect_metrics_only_ms": 23.0,
+      "detect_ms": 34.9,
       "deterministic": true,
-      "engine_ms": 88.7,
-      "engine_ms_per_10k_spans": 54.7,
+      "engine_ms": 85.0,
+      "engine_ms_per_10k_spans": 52.0,
       "incidents": 30,
-      "localize_ms": 9.9,
+      "localize_ms": 9.8,
       "machine": {
         "machine": "x86_64",
         "processor": "AMD CPU at 3.1 GHz",
@@ -767,18 +767,18 @@
       "simulation": {
         "bytes": {
           "ground_truth.json": 32,
-          "meta.json": 179,
+          "meta.json": 177,
           "metrics.csv": 1218369,
           "traces.jsonl": 3785270
         },
         "requests": 29721,
-        "save_s": 0.17,
-        "simulate_s": 1.17,
+        "save_s": 0.16,
+        "simulate_s": 1.19,
         "spans": 15679,
         "traces": 2927
       },
       "spans_median": 16274,
-      "tree_ms": 41.8
+      "tree_ms": 40.3
     },
     "explain/all": {
       "healthy": {
@@ -3331,7 +3331,7 @@
       "status": "report only",
       "target": "report only",
       "unit": "ms",
-      "value": 54.7
+      "value": 52.0
     }
   ]
 }

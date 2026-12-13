@@ -1,13 +1,13 @@
 # The pipeline step by step
 
-`causerank.explain` and `causerank.guard` run everything for you. This page runs the stages
+`rhizalo.explain` and `rhizalo.guard` run everything for you. This page runs the stages
 one at a time on a simulated incident, to show what each one produces: the simulator, `load`,
 Detect, the call graph and Localize. Every output below is real, and checked in CI.
 
 ## Simulate a system, plant a fault, save the telemetry
 
 ```python
-from causerank.sim import Fault, System
+from rhizalo.sim import Fault, System
 
 system = System.example("shop")
 
@@ -34,9 +34,9 @@ and returns an `Incident`. Metrics and spans are held as read-only numpy arrays,
 folder always loads the same way whatever the order of its lines.
 
 ```python
-import causerank as cr
+import rhizalo as rz
 
-incident = cr.load("incidents/payments_latency/")
+incident = rz.load("incidents/payments_latency/")
 print(incident)
 ```
 
@@ -80,13 +80,13 @@ A folder that breaks the format fails with an `IncidentFormatError` naming the f
 the reason, for example:
 
 ```text
-causerank.IncidentFormatError: incidents/bad/metrics.csv:17: value must be a number, got 'fast'
+rhizalo.IncidentFormatError: incidents/bad/metrics.csv:17: value must be a number, got 'fast'
 ```
 
 ## Detect anomalies and when they began
 
 ```python
-from causerank.detect import detect
+from rhizalo.detect import detect
 
 detection = detect(incident)  # the incident loaded above
 print(len(detection.anomalies), detection.services)
@@ -134,7 +134,7 @@ fraction, threshold or 4-sigma cap; `DetectConfig(trace_signals=False)` checks m
 ## The call graph, and where each failure began
 
 ```python
-from causerank.graph import call_graph, span_tree
+from rhizalo.graph import call_graph, span_tree
 
 tree = span_tree(incident.spans)  # parent links, self time, why each span failed
 graph = call_graph(incident.spans, tree)
@@ -155,7 +155,7 @@ did the timeouts come from?
 ```python
 from collections import Counter
 
-from causerank.graph import Failure
+from rhizalo.graph import Failure
 
 spans = incident.spans
 cart_failed = (spans.service == "cart") & spans.error
@@ -177,7 +177,7 @@ the failure began in the span itself.
 ## Rank the root cause
 
 ```python
-from causerank.localize import localize
+from rhizalo.localize import localize
 
 found = localize(incident, detection)  # the incident and detection from above
 print(len(found.episodes), found.episodes[0].services)
@@ -216,7 +216,7 @@ four anomalous services that call it, and 479 of the 486 failed requests in the 
 began there. Every hypothesis also carries its own `anomalies`, the services it `starved` of
 traffic, and its `episode`. `localize(incident, detection, tree=tree)` reuses a span tree you
 already built (`detect` takes `tree=` too), which saves building it again: on the benchmark,
-that takes <!--= engine.tree -->42 ms<!--/=--> for an incident of about <!--= engine.spans -->16,000<!--/=--> spans.
+that takes <!--= engine.tree -->40 ms<!--/=--> for an incident of about <!--= engine.spans -->16,000<!--/=--> spans.
 
 ## The same incident in messier telemetry
 
@@ -224,10 +224,10 @@ Clocks 10 ms apart, parallel calls, auth untraced, and worker pools that queue
 ([realism knobs](simulator.md#realism-knobs)):
 
 ```python
-import causerank as cr
-from causerank.detect import detect
-from causerank.localize import localize
-from causerank.sim import Fault, Realism, System
+import rhizalo as rz
+from rhizalo.detect import detect
+from rhizalo.localize import localize
+from rhizalo.sim import Fault, Realism, System
 
 messy = Realism(
     clock_skew_ms=10,
@@ -243,7 +243,7 @@ run = System.example("shop").run(
     faults=[latency],
     realism=messy,
 )
-incident = cr.load(run.save("incidents/payments_latency_messy/"))
+incident = rz.load(run.save("incidents/payments_latency_messy/"))
 found = localize(incident, detect(incident))
 for rank, h in enumerate(found.hypotheses[:3], 1):
     print(

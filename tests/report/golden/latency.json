@@ -669,7 +669,7 @@
       ]
     }
   ],
-  "format": "causerank.report",
+  "format": "rhizalo.report",
   "graph": {
     "edges": [
       [

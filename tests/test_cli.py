@@ -1,4 +1,4 @@
-"""The ``causerank`` command: ``explain`` an incident folder, and the one-command ``demo``."""
+"""The ``rhizalo`` command: ``explain`` an incident folder, and the one-command ``demo``."""
 
 import json
 import subprocess
@@ -8,11 +8,11 @@ from pathlib import Path
 
 import pytest
 
-from causerank import cli, explain
-from causerank.cli import main
-from causerank.ingest import Incident
-from causerank.report import Report
-from causerank.sim import Fault, System
+from rhizalo import cli, explain
+from rhizalo.cli import main
+from rhizalo.ingest import Incident
+from rhizalo.report import Report
+from rhizalo.sim import Fault, System
 from tests.report.cases import two_episodes
 
 
@@ -31,8 +31,8 @@ def test_explain_prints_the_top_causes_and_writes_the_full_json(
 def test_the_demo_plants_a_cause_and_finds_it(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["demo"]) == 0
     printed = capsys.readouterr().out
-    assert "INCIDENT  causerank-demo" in printed and "#1 payments-db" in printed
-    assert printed.rstrip().endswith("Planted cause: latency in payments-db. CauseRank: ranked #1.")
+    assert "INCIDENT  rhizalo-demo" in printed and "#1 payments-db" in printed
+    assert printed.rstrip().endswith("Planted cause: latency in payments-db. Rhizalo: ranked #1.")
 
 
 def test_the_demo_can_keep_its_folder_and_rejects_unknown_services(
@@ -46,9 +46,9 @@ def test_the_demo_can_keep_its_folder_and_rejects_unknown_services(
 
 
 def test_python_dash_m_runs_the_same_command() -> None:
-    done = subprocess.run([sys.executable, "-m", "causerank", "--version"],
+    done = subprocess.run([sys.executable, "-m", "rhizalo", "--version"],
                           capture_output=True, text=True, check=True)  # fmt: skip
-    assert done.stdout.startswith("causerank ")
+    assert done.stdout.startswith("rhizalo ")
 
 
 def test_the_demo_fails_when_the_planted_cause_is_not_ranked_first(
@@ -59,7 +59,7 @@ def test_the_demo_fails_when_the_planted_cause_is_not_ranked_first(
 
     monkeypatch.setattr(cli, "explain", blind)
     assert main(["demo"]) == 1
-    assert capsys.readouterr().out.rstrip().endswith("CauseRank: not found.")
+    assert capsys.readouterr().out.rstrip().endswith("Rhizalo: not found.")
 
 
 def test_guard_exits_1_on_a_regression_0_without_and_2_without_enough_baseline_runs(

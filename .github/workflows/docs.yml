@@ -3,7 +3,7 @@ name: Docs
 # Checks that every benchmark number in the README and the documentation matches results.json,
 # runs every example in the documentation and checks its output, builds the documentation (any
 # warning fails the build) on every push and pull request, and publishes it to GitHub Pages from
-# main: https://shanaweb.github.io/causerank/
+# main: https://shanaweb.github.io/rhizalo/
 
 on:
   push:

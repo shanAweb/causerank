@@ -6,7 +6,7 @@ import statistics
 
 import pytest
 
-from causerank.regression import MIN_CHANGE, Check, RunSummary, compare
+from rhizalo.regression import MIN_CHANGE, Check, RunSummary, compare
 
 SERVICES = ("frontend", "auth", "cart", "checkout", "payments", "payments-db")
 

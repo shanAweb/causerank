@@ -2,7 +2,7 @@
 
 import pytest
 
-from causerank.bench.render import Count, RenderError, fill, number, table
+from rhizalo.bench.render import Count, RenderError, fill, number, table
 
 PAGE = """# Accuracy
 

@@ -3,8 +3,8 @@
 import numpy as np
 import pytest
 
-from causerank.graph import NO_SPAN, Failure, SpanTree, failure_roots, link_parents, span_tree
-from causerank.ingest import Spans
+from rhizalo.graph import NO_SPAN, Failure, SpanTree, failure_roots, link_parents, span_tree
+from rhizalo.ingest import Spans
 from tests.graph.spans import Row, make_spans, row_of
 
 ROWS: list[Row] = [

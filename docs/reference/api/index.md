@@ -1,7 +1,7 @@
 # Python API
 
-Everything a user needs is at the top level: `causerank.load`, `causerank.explain` and
-`causerank.guard`. Each pipeline stage is public too, for running the pipeline one stage
+Everything a user needs is at the top level: `rhizalo.load`, `rhizalo.explain` and
+`rhizalo.guard`. Each pipeline stage is public too, for running the pipeline one stage
 at a time ([walkthrough](../../user-guide/pipeline-in-python.md)).
 
 | Page | Contents |

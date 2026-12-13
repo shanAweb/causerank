@@ -4,9 +4,9 @@ from dataclasses import replace
 
 import pytest
 
-from causerank.bench import guard as bench
-from causerank.bench.guard import GuardOutcome, cases, run_case, summarize
-from causerank.regression import GuardResult, Suspect
+from rhizalo.bench import guard as bench
+from rhizalo.bench.guard import GuardOutcome, cases, run_case, summarize
+from rhizalo.regression import GuardResult, Suspect
 
 
 def test_cases_are_deterministic_and_pick_a_service_at_random() -> None:

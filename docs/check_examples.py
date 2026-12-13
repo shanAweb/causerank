@@ -80,7 +80,7 @@ def make_fixtures(folder: Path) -> None:
     baseline runs."""
     from sample_exports import write_exports
 
-    from causerank.sim import Fault, System
+    from rhizalo.sim import Fault, System
 
     shop = System.example("shop")
     latency = [Fault("latency", service="payments-db", at="+4m")]

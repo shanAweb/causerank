@@ -7,11 +7,11 @@ from pathlib import Path
 
 import pytest
 
-from causerank import explain
+from rhizalo import explain
 from tests.report.cases import two_episodes
 
 PROBE = (
-    "import sys, causerank as cr; r = cr.explain(sys.argv[1]); "
+    "import sys, rhizalo as rz; r = rz.explain(sys.argv[1]); "
     "sys.stdout.write(r.to_text() + r.to_json())"
 )
 

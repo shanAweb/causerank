@@ -3,10 +3,10 @@
 import numpy as np
 import pytest
 
-from causerank import load
-from causerank.graph import NO_SPAN, Failure, SpanTree, span_tree
-from causerank.ingest import Incident
-from causerank.sim import Fault, System
+from rhizalo import load
+from rhizalo.graph import NO_SPAN, Failure, SpanTree, span_tree
+from rhizalo.ingest import Incident
+from rhizalo.sim import Fault, System
 
 FAULT_AT_S = 60.0
 

@@ -1,10 +1,10 @@
 # Reproduce the benchmarks
 
-Every accuracy number in these docs comes from the benchmarks in `causerank.bench`, which ship
-with the package. They simulate incidents whose cause is known, run CauseRank on them, and
+Every accuracy number in these docs comes from the benchmarks in `rhizalo.bench`, which ship
+with the package. They simulate incidents whose cause is known, run Rhizalo on them, and
 print the results as JSON. The *suite* runs all of them on the held-out test seeds and writes
 one `results.json`, from which every benchmark number in the README and these docs is filled in
-([the published file](https://github.com/shanAweb/causerank/blob/main/results.json)).
+([the published file](https://github.com/shanAweb/rhizalo/blob/main/results.json)).
 
 ## Before you start: they are heavy
 
@@ -12,7 +12,7 @@ A full run simulates thousands of 10-minute load tests and keeps several CPU cor
 hours. Run at low priority, with at most 4 worker processes, one benchmark at a time:
 
 ```bash
-nice -n 19 python -m causerank.bench.localization --split test --workers 4 > explain.json
+nice -n 19 python -m rhizalo.bench.localization --split test --workers 4 > explain.json
 ```
 
 ## Try a small run first
@@ -20,18 +20,18 @@ nice -n 19 python -m causerank.bench.localization --split test --workers 4 > exp
 A handful of dev incidents, in about 15 seconds on 2 cores:
 
 ```bash
-nice -n 19 python -m causerank.bench.localization --split dev --healthy 4 --faulted 6 --ending 2 --workers 2
+nice -n 19 python -m rhizalo.bench.localization --split dev --healthy 4 --faulted 6 --ending 2 --workers 2
 ```
 
 ## The benchmarks
 
 | What it measures | Command (add `nice -n 19` and `--workers 4`) | Time on 4 cores |
 |---|---|---|
-| Detect: causes flagged, false alarms, onset error | `python -m causerank.bench.detection --split test` | about 5 min |
-| Explain: Top-1, Top-3, MRR, verdicts | `python -m causerank.bench.localization --split test` | about 5 min per setting |
-| Guard: regressions caught, false positives | `python -m causerank.bench.guard --split test` | about 10 min per setting |
-| Engine time, stage by stage, in one process | `python -m causerank.bench.timing` (no `--workers`; run it on an idle machine) | about 2 min |
-| All of the above, as published | `python -m causerank.bench.suite` (writes `results.json`) | hours |
+| Detect: causes flagged, false alarms, onset error | `python -m rhizalo.bench.detection --split test` | about 5 min |
+| Explain: Top-1, Top-3, MRR, verdicts | `python -m rhizalo.bench.localization --split test` | about 5 min per setting |
+| Guard: regressions caught, false positives | `python -m rhizalo.bench.guard --split test` | about 10 min per setting |
+| Engine time, stage by stage, in one process | `python -m rhizalo.bench.timing` (no `--workers`; run it on an idle machine) | about 2 min |
+| All of the above, as published | `python -m rhizalo.bench.suite` (writes `results.json`) | hours |
 
 Options shared by Detect, Explain and Guard:
 
@@ -76,7 +76,7 @@ jq '.scoreboard[] | {metric, value, status}' results.json
 
 Intervals (`_ci95`) are 95% Wilson intervals. The seeds are fixed, so a run gives the same
 results every time, on any machine, apart from the timings (`*_ms*` and `engine/time`), which
-depend on the machine. `python -m causerank.bench.suite --check results.json` says whether a
+depend on the machine. `python -m rhizalo.bench.suite --check results.json` says whether a
 `results.json` was written by the code you have.
 
 ## How to read them fairly
@@ -84,4 +84,4 @@ depend on the machine. `python -m causerank.bench.suite --check results.json` sa
 The same author wrote the simulator and the engine, and chose every method on dev seeds of this
 simulator, so the numbers show robustness to the effects it models, not accuracy on your system
 ([how quality is measured](../explanation/accuracy.md)). To check your own architecture, see
-[test CauseRank on a model of your system](simulate-your-system.md).
+[test Rhizalo on a model of your system](simulate-your-system.md).

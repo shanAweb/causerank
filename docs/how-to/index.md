@@ -23,7 +23,7 @@ Step-by-step answers to practical questions. Each guide assumes you know the bas
 
 ## Test and measure
 
-- [Test CauseRank on a model of your system](simulate-your-system.md): describe your services, plant faults, see what it finds.
+- [Test Rhizalo on a model of your system](simulate-your-system.md): describe your services, plant faults, see what it finds.
 - [Reproduce the benchmarks](reproduce-benchmarks.md): the commands behind every accuracy number.
 
 Stuck? See [troubleshooting and FAQ](faq.md).

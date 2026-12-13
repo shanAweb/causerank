@@ -4,9 +4,9 @@ from pathlib import Path
 
 import pytest
 
-from causerank import load
-from causerank.graph import CallGraph, call_graph, span_tree
-from causerank.sim import System
+from rhizalo import load
+from rhizalo.graph import CallGraph, call_graph, span_tree
+from rhizalo.sim import System
 from tests.graph.spans import make_spans
 
 
