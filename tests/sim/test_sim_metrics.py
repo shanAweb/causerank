@@ -3,9 +3,9 @@
 import numpy as np
 import pytest
 
-from tracehound import _format as fmt
-from tracehound.sim.metrics import MetricRow, aggregate
-from tracehound.sim.request import SpanRecord
+from causerank import _format as fmt
+from causerank.sim.metrics import MetricRow, aggregate
+from causerank.sim.request import SpanRecord
 
 S = 1_000_000_000  # one second in ns
 MS = 1_000_000

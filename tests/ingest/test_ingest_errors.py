@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from causerank.ingest import IncidentFormatError, load
 from tests.ingest.conftest import MakeIncident
 from tests.ingest.sample import (
     GROUND_TRUTH,
@@ -16,7 +17,6 @@ from tests.ingest.sample import (
     START_NS,
     S,
 )
-from tracehound.ingest import IncidentFormatError, load
 
 
 def fails(folder: Path, file_and_line: str, reason: str) -> None:
@@ -54,7 +54,7 @@ def test_missing_folder_and_missing_file(make_incident: MakeIncident, tmp_path: 
         (meta_with(start_ns="12"), "meta.json", "start_ns must be an integer, got '12'"),
         (meta_with(start_ns=True), "meta.json", "start_ns must be an integer, got True"),
         (meta_with(end_ns=START_NS), "meta.json", "end_ns .* must be after start_ns"),
-        (meta_with(format_version=2), "meta.json", r"format_version 2 .*upgrade tracehound"),
+        (meta_with(format_version=2), "meta.json", r"format_version 2 .*upgrade causerank"),
         (meta_with(metric_interval_s=0), "meta.json", "metric_interval_s must be > 0"),
         (meta_with(trace_sample_rate=1.5), "meta.json", r"trace_sample_rate must be in \(0, 1\]"),
         (meta_with(source=""), "meta.json", "source must be a non-empty string"),
@@ -155,7 +155,7 @@ def test_error_carries_its_parts(make_incident: MakeIncident) -> None:
     assert error.problem == "value must be a number, got 'x'"
     assert isinstance(error, ValueError)
     assert error.__context__ is None  # no unrelated exception chained in the traceback
-    assert type(error).__module__ == "tracehound"  # tracebacks show the public name
+    assert type(error).__module__ == "causerank"  # tracebacks show the public name
 
 
 def test_non_finite_json_error_is_not_chained(make_incident: MakeIncident) -> None:

@@ -5,12 +5,12 @@ from pathlib import Path
 
 import pytest
 
-from tracehound import load
-from tracehound.detect import Anomaly, DetectConfig, detect
-from tracehound.graph import span_tree
-from tracehound.ingest import Incident
-from tracehound.localize import Localization, localize
-from tracehound.sim import Fault, System
+from causerank import load
+from causerank.detect import Anomaly, DetectConfig, detect
+from causerank.graph import span_tree
+from causerank.ingest import Incident
+from causerank.localize import Localization, localize
+from causerank.sim import Fault, System
 
 S = 1_000_000_000
 

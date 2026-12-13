@@ -6,14 +6,14 @@ from pathlib import Path
 
 import pytest
 
-from tracehound import load
-from tracehound.bench.baselines import Ranker, by_reversed_walk
-from tracehound.bench.localization import Outcome, Setup, main, ranking_quality, run_all, summarize
-from tracehound.bench.scenarios import make_scenarios
-from tracehound.bench.summary import verdicts
-from tracehound.detect import Anomaly, detect
-from tracehound.graph import span_tree
-from tracehound.sim import Fault, System
+from causerank import load
+from causerank.bench.baselines import Ranker, by_reversed_walk
+from causerank.bench.localization import Outcome, Setup, main, ranking_quality, run_all, summarize
+from causerank.bench.scenarios import make_scenarios
+from causerank.bench.summary import verdicts
+from causerank.detect import Anomaly, detect
+from causerank.graph import span_tree
+from causerank.sim import Fault, System
 
 S = 1_000_000_000
 

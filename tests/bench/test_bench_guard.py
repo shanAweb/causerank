@@ -4,9 +4,9 @@ from dataclasses import replace
 
 import pytest
 
-from tracehound.bench import guard as bench
-from tracehound.bench.guard import GuardOutcome, cases, run_case, summarize
-from tracehound.regression import GuardResult, Suspect
+from causerank.bench import guard as bench
+from causerank.bench.guard import GuardOutcome, cases, run_case, summarize
+from causerank.regression import GuardResult, Suspect
 
 
 def test_cases_are_deterministic_and_pick_a_service_at_random() -> None:

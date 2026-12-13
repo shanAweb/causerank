@@ -4,9 +4,9 @@ import random
 
 import numpy as np
 
+from causerank.graph import clock_shifts, link_parents, span_tree
+from causerank.graph.siblings import MIN_CALLS, sibling_constraints
 from tests.graph.spans import Row, make_spans
-from tracehound.graph import clock_shifts, link_parents, span_tree
-from tracehound.graph.siblings import MIN_CALLS, sibling_constraints
 
 N = MIN_CALLS + 2
 

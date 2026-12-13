@@ -3,7 +3,7 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "tracehound"
+name = "causerank"
 dynamic = ["version"]
 description = "Offline, dependency-graph root-cause engine for distributed systems."
 readme = "README.md"
@@ -30,13 +30,13 @@ classifiers = [
 ]
 
 [project.scripts]
-tracehound = "tracehound.cli:main"
+causerank = "causerank.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/shanAweb/tracehound"
-Documentation = "https://shanaweb.github.io/tracehound/"
-Changelog = "https://shanaweb.github.io/tracehound/release-notes/index.html"
-Issues = "https://github.com/shanAweb/tracehound/issues"
+Homepage = "https://github.com/shanAweb/causerank"
+Documentation = "https://shanaweb.github.io/causerank/"
+Changelog = "https://shanaweb.github.io/causerank/release-notes/index.html"
+Issues = "https://github.com/shanAweb/causerank/issues"
 
 [dependency-groups]
 dev = [
@@ -56,15 +56,15 @@ docs = [
 ]
 
 [tool.hatch.version]
-path = "src/tracehound/__init__.py"
+path = "src/causerank/__init__.py"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/tracehound"]
+packages = ["src/causerank"]
 
 # The source archive lists what it may contain. Hatchling only honours .gitignore, so without
 # this list it would also ship local-only files kept out of git by .git/info/exclude.
 [tool.hatch.build.targets.sdist]
-only-include = ["src/tracehound", "tests", "README.md", "LICENSE", "pyproject.toml"]
+only-include = ["src/causerank", "tests", "README.md", "LICENSE", "pyproject.toml"]
 
 [tool.ruff]
 line-length = 100

@@ -4,10 +4,10 @@ import random
 
 import pytest
 
-from tracehound.sim import Call, Realism, Service, SimRun, System, Topology
-from tracehound.sim.pools import WorkerPools
-from tracehound.sim.realism import clock_offsets, recorded
-from tracehound.sim.request import RequestSimulator, SpanRecord, ms_to_ns
+from causerank.sim import Call, Realism, Service, SimRun, System, Topology
+from causerank.sim.pools import WorkerPools
+from causerank.sim.realism import clock_offsets, recorded
+from causerank.sim.request import RequestSimulator, SpanRecord, ms_to_ns
 
 SHOP = System.example("shop")
 

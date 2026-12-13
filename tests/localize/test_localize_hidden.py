@@ -4,13 +4,13 @@ from pathlib import Path
 
 import pytest
 
+from causerank import load
+from causerank.detect import detect
+from causerank.graph import call_graph, span_tree
+from causerank.ingest import Incident
+from causerank.localize import MIN_ORPHANS, localize, orphaned, untraced, untraced_edges
+from causerank.sim import Fault, Realism, System
 from tests.graph.spans import make_spans
-from tracehound import load
-from tracehound.detect import detect
-from tracehound.graph import call_graph, span_tree
-from tracehound.ingest import Incident
-from tracehound.localize import MIN_ORPHANS, localize, orphaned, untraced, untraced_edges
-from tracehound.sim import Fault, Realism, System
 
 
 def run(folder: Path, hidden: str, *faults: Fault) -> Incident:

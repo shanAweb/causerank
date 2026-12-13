@@ -1,12 +1,12 @@
-"""Sphinx configuration for the Tracehound documentation. Pages are Markdown, read through MyST;
+"""Sphinx configuration for the CauseRank documentation. Pages are Markdown, read through MyST;
 the API reference is generated from the NumPy-style docstrings."""
 
-import tracehound
+import causerank
 
-project = "Tracehound"
+project = "CauseRank"
 author = "Shan Asif"
 copyright = "2026, Shan Asif"
-release = version = tracehound.__version__
+release = version = causerank.__version__
 
 extensions = [
     "myst_parser",
@@ -30,17 +30,17 @@ napoleon_use_ivar = True  # a class's attributes as one compact list
 default_role = "py:obj"  # `name` in a docstring links to that object
 
 html_theme = "pydata_sphinx_theme"
-html_title = "Tracehound"
-html_baseurl = "https://shanaweb.github.io/tracehound/"
+html_title = "CauseRank"
+html_baseurl = "https://shanaweb.github.io/causerank/"
 html_show_sourcelink = False
 html_context = {"default_mode": "light"}
 html_theme_options = {
-    "logo": {"text": "Tracehound"},
-    "github_url": "https://github.com/shanAweb/tracehound",
+    "logo": {"text": "CauseRank"},
+    "github_url": "https://github.com/shanAweb/causerank",
     "icon_links": [
         {
             "name": "PyPI",
-            "url": "https://pypi.org/project/tracehound/",
+            "url": "https://pypi.org/project/causerank/",
             "icon": "fa-brands fa-python",
         }
     ],

@@ -1,6 +1,6 @@
 # The built-in simulator
 
-Real multi-service incident data with a *known* cause is hard to get, so Tracehound ships its own
+Real multi-service incident data with a *known* cause is hard to get, so CauseRank ships its own
 source. The simulator runs synthetic traffic through a small microservice system and plants
 faults in it. Because we planted them, the true cause is known. That makes accuracy
 measurable, makes the benchmark reproducible, and gives every reader a demo that needs none of
@@ -40,7 +40,7 @@ frontend ─┬─> auth
 |---|---|
 | Requests simulated | 29,721 (Poisson mean 30,000) |
 | Traces kept | 2,927 (9.85%) with 15,679 spans, 5.36 spans per trace |
-| Simulation time | 1.17 s (best of 3), plus 0.15 s to write the files |
+| Simulation time | 1.17 s (best of 3), plus 0.17 s to write the files |
 | Folder size | 5.0 MB (3.8 MB traces, 1.2 MB metrics) |
 
 <!-- /results -->
@@ -54,7 +54,7 @@ knob is off by default, and a run with all knobs off is byte-identical to one ma
 existed (checked on 8 reference runs).
 
 ```python
-from tracehound.sim import Realism, System
+from causerank.sim import Realism, System
 
 messy = Realism(
     clock_skew_ms=10,
@@ -80,7 +80,7 @@ elsewhere in the run. The benchmark adds one per incident (see
 ## Planting faults
 
 ```python
-from tracehound.sim import Fault
+from causerank.sim import Fault
 
 # payments-db is slower from 4 minutes after the start to the end
 Fault("latency", service="payments-db", at="+4m")

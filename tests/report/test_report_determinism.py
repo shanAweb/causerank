@@ -7,11 +7,11 @@ from pathlib import Path
 
 import pytest
 
+from causerank import explain
 from tests.report.cases import two_episodes
-from tracehound import explain
 
 PROBE = (
-    "import sys, tracehound as th; r = th.explain(sys.argv[1]); "
+    "import sys, causerank as cr; r = cr.explain(sys.argv[1]); "
     "sys.stdout.write(r.to_text() + r.to_json())"
 )
 

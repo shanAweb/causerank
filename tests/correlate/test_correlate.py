@@ -2,8 +2,8 @@
 
 import itertools
 
-from tracehound.correlate import Episode, correlate
-from tracehound.detect import Anomaly
+from causerank.correlate import Episode, correlate
+from causerank.detect import Anomaly
 
 S = 1_000_000_000
 

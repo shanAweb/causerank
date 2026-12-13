@@ -1,9 +1,9 @@
 # Convert OpenTelemetry traces and Prometheus metrics
 
-Tracehound reads one input format, the [incident folder](../reference/incident-format.md). This
+CauseRank reads one input format, the [incident folder](../reference/incident-format.md). This
 guide turns the two most common sources into one: traces exported by an OpenTelemetry Collector,
 and metrics queried from Prometheus. It uses one script,
-{download}`otel_to_incident.py <otel_to_incident.py>`, which needs only Python and Tracehound.
+{download}`otel_to_incident.py <otel_to_incident.py>`, which needs only Python and CauseRank.
 
 :::{dropdown} The script: otel_to_incident.py
 ```{literalinclude} otel_to_incident.py
@@ -41,7 +41,7 @@ failed; `OK` and `UNSET` count as succeeded.
 
 ## 2. Query the metrics from Prometheus
 
-Save one range query per Tracehound metric, each named after the metric
+Save one range query per CauseRank metric, each named after the metric
 (`latency_p95_ms.json`, ...) and aggregated by the label that names the service. The queries
 below assume the OpenTelemetry HTTP server metric `http.server.request.duration`, which
 Prometheus stores as `http_server_request_duration_seconds`, with the service in the `job`
@@ -130,7 +130,7 @@ print(incident)
 Incident(path='incidents/from_otel', services=8, duration_s=600, series=48, spans=14764, planted_faults=none)
 ```
 
-The script ends by loading the folder with `tracehound.load`, which checks every rule of the
+The script ends by loading the folder with `causerank.load`, which checks every rule of the
 format; a problem stops it with the file, line and reason
 ([fix format errors](check-a-folder.md)). Options:
 
@@ -142,9 +142,9 @@ format; a problem stops it with the file, line and reason
 ## 4. Explain it
 
 ```python
-import tracehound as th
+import causerank as cr
 
-report = th.explain("incidents/from_otel/")
+report = cr.explain("incidents/from_otel/")
 print(report.top(1))
 ```
 
@@ -165,10 +165,10 @@ values, and the script writes them back byte for byte.
 ## Good to know
 
 - **Traces drive the ranking.** The call graph comes from spans whose parent is in another
-  service. Without traces, Tracehound cannot tell a cause from its victims: on the incident above
+  service. Without traces, CauseRank cannot tell a cause from its victims: on the incident above
   with its spans removed, it ranks cart first instead of payments-db.
 - **Client and server spans.** A call from cart to payments-db usually makes a client span in
-  cart and a server span in payments-db; Tracehound sees the call as cart -> payments-db. A
+  cart and a server span in payments-db; CauseRank sees the call as cart -> payments-db. A
   database without its own instrumentation has only cart's client span, so it does not appear
   as a service in the traces, only as part of cart's time.
 - **Service names must match** between traces (`service.name`) and metrics (the `--label`

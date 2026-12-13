@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from tracehound.ingest import ROOT, Spans
+from causerank.ingest import ROOT, Spans
 
 # (trace_id, span_id, parent_span_id, service, start_ns, end_ns, error)
 Row = tuple[str, str, str, str, int, int, bool]

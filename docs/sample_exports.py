@@ -1,4 +1,4 @@
-"""Export a Tracehound incident as OpenTelemetry and Prometheus would, for the docs' examples.
+"""Export a CauseRank incident as OpenTelemetry and Prometheus would, for the docs' examples.
 
 Traces become OTLP JSON lines (one export request per service and batch), metrics become one
 Prometheus range-query response per metric, with each value stamped at the end of its interval.
@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-import tracehound as th
+import causerank as cr
 
 BATCH = 2000
 
@@ -29,7 +29,7 @@ def _span(spans: Any, i: int) -> dict[str, Any]:
     return span
 
 
-def write_traces(incident: th.Incident, path: Path) -> None:
+def write_traces(incident: cr.Incident, path: Path) -> None:
     with path.open("w", encoding="utf-8", newline="\n") as f:
         for service in incident.spans.services:
             spans = incident.spans.of_service(service)
@@ -48,7 +48,7 @@ def write_traces(incident: th.Incident, path: Path) -> None:
                 f.write(json.dumps(request) + "\n")
 
 
-def write_metrics(incident: th.Incident, folder: Path) -> None:
+def write_metrics(incident: cr.Incident, folder: Path) -> None:
     step_s = incident.meta.metric_interval_s
     by_metric: dict[str, list[dict[str, Any]]] = {}
     for (service, metric), series in incident.metrics.items():
@@ -65,7 +65,7 @@ def write_metrics(incident: th.Incident, folder: Path) -> None:
 
 def write_exports(incident_folder: Path, out: Path) -> None:
     """``out/traces.jsonl`` and ``out/prometheus/*.json`` for the incident in the folder."""
-    incident = th.load(incident_folder)
+    incident = cr.load(incident_folder)
     out.mkdir(parents=True, exist_ok=True)
     write_traces(incident, out / "traces.jsonl")
     write_metrics(incident, out / "prometheus")

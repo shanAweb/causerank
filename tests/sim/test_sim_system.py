@@ -2,8 +2,8 @@
 
 import pytest
 
-from tracehound import _format as fmt
-from tracehound.sim import SimRun, System
+from causerank import _format as fmt
+from causerank.sim import SimRun, System
 
 # 60 s at 50 rps: Poisson mean 3000, so 3 sigma = 3 * sqrt(3000) ~= 164 requests.
 DURATION_S, RPS = 60, 50
@@ -58,7 +58,7 @@ def test_meta_and_ground_truth(run: SimRun) -> None:
         "end_ns": 1_767_225_600_000_000_000 + DURATION_S * 1_000_000_000,
         "metric_interval_s": 1.0,
         "trace_sample_rate": 0.1,
-        "source": "tracehound.sim",
+        "source": "causerank.sim",
     }
     assert run.ground_truth == {"seed": 11, "faults": []}
 

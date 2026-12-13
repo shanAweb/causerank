@@ -51,7 +51,7 @@ faults that end.
 Each set has 100 healthy runs, 100 runs with a fault that lasts to the end, and 60 runs with a
 fault that ends. Every run is a 10 min `shop` run at 50 rps. Each fault is a random kind in a
 random service, starting at a random time. Every number comes from the `detect/` runs in
-`results.json` (`python -m tracehound.bench.detection` runs one) and from `engine/time`; brackets
+`results.json` (`python -m causerank.bench.detection` runs one) and from `engine/time`; brackets
 are 95% Wilson intervals.
 
 <!-- results: detection -->
@@ -97,8 +97,8 @@ What these numbers say, and their limits:
 - **Saturation shows up only once the leak stands out from noise,** so its onset lags. The
   service's callers show it later still, so the order of events is preserved.
 - **Time:** checking one incident (56 signals, about <!--= engine.spans -->16,000<!--/=--> spans,
-  1 s metrics) takes <!--= engine.detect_alone -->77 ms<!--/=--> in one process
-  (<!--= engine.detect_metrics_only -->23 ms<!--/=--> with metrics only), of which building the
-  span tree takes <!--= engine.tree -->41 ms<!--/=--> (median
+  1 s metrics) takes <!--= engine.detect_alone -->79 ms<!--/=--> in one process
+  (<!--= engine.detect_metrics_only -->24 ms<!--/=--> with metrics only), of which building the
+  span tree takes <!--= engine.tree -->42 ms<!--/=--> (median
   of <!--= engine.incidents -->30<!--/=--> test incidents on a cloud container).
 - The metric numbers are unchanged from the metrics-only detector; only trace signals were added.

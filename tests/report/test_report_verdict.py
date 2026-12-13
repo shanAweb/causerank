@@ -5,12 +5,12 @@ from dataclasses import replace
 
 import pytest
 
+from causerank.correlate import Episode
+from causerank.detect import Anomaly, Detection, detect
+from causerank.ingest import Incident
+from causerank.localize import localize
+from causerank.report import CHANCE_EVIDENCE, CHANCE_SECONDS, Report, build_report, could_be_chance
 from tests.report.cases import quiet
-from tracehound.correlate import Episode
-from tracehound.detect import Anomaly, Detection, detect
-from tracehound.ingest import Incident
-from tracehound.localize import localize
-from tracehound.report import CHANCE_EVIDENCE, CHANCE_SECONDS, Report, build_report, could_be_chance
 
 S = 1_000_000_000
 

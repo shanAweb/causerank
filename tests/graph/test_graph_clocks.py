@@ -3,9 +3,9 @@
 import numpy as np
 import pytest
 
+from causerank.graph import Failure, clock_shifts, link_parents, span_tree
+from causerank.sim import Realism, SimRun, System
 from tests.graph.spans import Row, make_spans
-from tracehound.graph import Failure, clock_shifts, link_parents, span_tree
-from tracehound.sim import Realism, SimRun, System
 
 
 def shifts(rows: list[Row]) -> dict[str, int]:

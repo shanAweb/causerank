@@ -6,11 +6,11 @@ import numpy as np
 import numpy.typing as npt
 import pytest
 
-from tracehound import load
-from tracehound.detect import Anomaly, DetectConfig, detect
-from tracehound.detect.baseline import normal_scores
-from tracehound.detect.traces import detect_events
-from tracehound.sim import Fault, System
+from causerank import load
+from causerank.detect import Anomaly, DetectConfig, detect
+from causerank.detect.baseline import normal_scores
+from causerank.detect.traces import detect_events
+from causerank.sim import Fault, System
 
 S = 1_000_000_000
 CONFIG = DetectConfig()

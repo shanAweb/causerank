@@ -5,9 +5,9 @@ from pathlib import Path
 
 import pytest
 
+from causerank import explain
+from causerank.report import FORMAT, VERSION, Report
 from tests.report.cases import latency, messy
-from tracehound import explain
-from tracehound.report import FORMAT, VERSION, Report
 
 
 @pytest.fixture(scope="module")
@@ -42,7 +42,7 @@ def test_text_shows_the_first_causes_and_counts_the_rest(cascade: Report) -> Non
 
 def test_json_holds_every_cause_with_its_evidence(cascade: Report) -> None:
     data = json.loads(cascade.to_json())
-    assert (data["format"], data["version"]) == (FORMAT, VERSION) == ("tracehound.report", 1)
+    assert (data["format"], data["version"]) == (FORMAT, VERSION) == ("causerank.report", 1)
     assert set(data) == {"format", "version", "incident", "verdict", "episodes", "causes",
                          "graph", "detection"}  # fmt: skip
     assert data["verdict"]["status"] == "incident" and len(data["causes"]) == 5

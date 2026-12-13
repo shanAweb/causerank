@@ -19,8 +19,8 @@ from pathlib import Path
 from scoreboard_tables import blocks
 from scoreboard_views import namespace
 
-from tracehound.bench.fingerprint import fingerprint
-from tracehound.bench.render import BLOCK, RenderError, fill
+from causerank.bench.fingerprint import fingerprint
+from causerank.bench.render import BLOCK, RenderError, fill
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results.json"

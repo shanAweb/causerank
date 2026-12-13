@@ -20,7 +20,7 @@ Measured with every realism effect on, on held-out test seeds. One run either wa
 at <!--= gd.all.fp.n -->200<!--/=--> groups, so on this benchmark five runs did no better than
 three<!--= claim(abs(gd.all_5_runs.fp.k - gd.all.fp.k) <= 1 and abs(gd.all_5_runs.recall.k - gd.all.recall.k) <= 1) --><!--/=-->.
 Before calls were aligned with their sibling calls, five had looked better on dev seeds (0 false
-positives against 2, a record). Three is the minimum (fewer and `tracehound guard` exits with
+positives against 2, a record). Three is the minimum (fewer and `causerank guard` exits with
 status 2). More runs give the test more degrees of freedom, which may help a system whose runs
 vary more than the simulator's.
 
@@ -50,8 +50,8 @@ runs/
 ```
 
 ```bash
-tracehound guard runs/candidate runs/baseline
-tracehound guard runs/candidate runs/baseline/run1 runs/baseline/run2 runs/baseline/run3
+causerank guard runs/candidate runs/baseline
+causerank guard runs/candidate runs/baseline/run1 runs/baseline/run2 runs/baseline/run3
 ```
 
 ## When to record them again
@@ -66,15 +66,15 @@ The runs should agree with each other. With four or more, compare each run with 
 if it were a candidate; in a good baseline every comparison passes. Four simulated runs here:
 
 ```python
-import tracehound as th
-from tracehound.sim import System
+import causerank as cr
+from causerank.sim import System
 
 System.example("shop").run(duration="10m", rps=50, seed=4).save("runs/main/run4")
 
 runs = [f"runs/main/run{i}" for i in (1, 2, 3, 4)]
 for run in runs:
     others = [r for r in runs if r != run]
-    print(run, th.guard(run, others).ok)
+    print(run, cr.guard(run, others).ok)
 ```
 
 ```{code-block} text

@@ -1,6 +1,6 @@
-# Test Tracehound on a model of your system
+# Test CauseRank on a model of your system
 
-The accuracy numbers in these docs come from one simulated shop. Before relying on Tracehound,
+The accuracy numbers in these docs come from one simulated shop. Before relying on CauseRank,
 check it on a system shaped like yours: describe your services and calls, plant a fault in each
 service, and see whether Explain names it.
 
@@ -11,7 +11,7 @@ works on at once); a `Call` says who calls whom, for which share of requests, an
 gives up. Calls run one after another, in the order given.
 
 ```python
-from tracehound.sim import Call, Service, System, Topology
+from causerank.sim import Call, Service, System, Topology
 
 services = [
     Service("gateway", "GET /orders", base_ms=5, capacity=10),
@@ -38,12 +38,12 @@ failure rate, default 0.001).
 Size capacities so that healthy utilization stays well under 1, as in a real system:
 
 ```python
-import tracehound as th
+import causerank as cr
 
-healthy = th.load(system.run(duration="5m", rps=30, seed=1).save("sim/healthy/"))
+healthy = cr.load(system.run(duration="5m", rps=30, seed=1).save("sim/healthy/"))
 for service in healthy.services:
     print(service, round(float(healthy.metrics[service, "utilization"].values.mean()), 2))
-print(th.explain(healthy).verdict.status)
+print(cr.explain(healthy).verdict.status)
 ```
 
 ```{code-block} text
@@ -60,14 +60,14 @@ none
 ## 3. Plant a fault in every service
 
 ```python
-from tracehound.sim import Fault
+from causerank.sim import Fault
 
 for kind in ("latency", "error", "regression"):
     first = 0
     for service in system.topology.service_names:
         fault = Fault(kind, service=service, at="+2m")
         run = system.run(duration="5m", rps=30, seed=1, faults=[fault])
-        report = th.explain(run.save(f"sim/{kind}-{service}/"))
+        report = cr.explain(run.save(f"sim/{kind}-{service}/"))
         first += report.localization.rank_of(service) == 1
     print(f"{kind}: planted cause ranked first in {first} of {len(services)} services")
 ```
@@ -89,13 +89,13 @@ Try each `at` time and several seeds: one run per case is a smoke test, not a me
 the database has no spans of its own and every service queues when busy:
 
 ```python
-from tracehound.sim import Realism
+from causerank.sim import Realism
 
 messy = Realism(untraced=("ledger-db",), queueing=True)
 for service in system.topology.service_names:
     fault = Fault("latency", service=service, at="+2m")
     run = system.run(duration="5m", rps=30, seed=1, faults=[fault], realism=messy)
-    report = th.explain(run.save(f"sim/messy-{service}/"))
+    report = cr.explain(run.save(f"sim/messy-{service}/"))
     print(service, report.localization.rank_of(service))
 ```
 
@@ -115,5 +115,5 @@ those of the service ranked above it ([investigate an incident](investigate-inci
 ## 5. Try Guard the same way
 
 Record three healthy runs with different seeds as the baseline, and a candidate with a
-`Fault("regression", service=...)` from the start (`at=0`), then run `th.guard` as in
+`Fault("regression", service=...)` from the start (`at=0`), then run `cr.guard` as in
 [Guard a release](../user-guide/guard.md).

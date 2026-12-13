@@ -3,8 +3,8 @@
 import random
 from collections.abc import Callable
 
-from tracehound.sim import Topology, example
-from tracehound.sim.request import RequestSimulator, SpanRecord, ms_to_ns
+from causerank.sim import Topology, example
+from causerank.sim.request import RequestSimulator, SpanRecord, ms_to_ns
 
 TopologyFactory = Callable[..., Topology]
 

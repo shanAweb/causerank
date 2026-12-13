@@ -1,21 +1,21 @@
-# 10 minutes to Tracehound
+# 10 minutes to CauseRank
 
 A guided tour for new users: make an incident, explain it, question the result, try harder
 cases, and check a release. Everything runs on your laptop with the built-in simulator, so no
 production system is needed. Run the blocks in order in one Python session (or a notebook).
 
 ```bash
-pip install tracehound
+pip install causerank
 ```
 
 ## 1. Make an incident
 
 The simulator runs an 8-service web shop and records its metrics and traces. Plant a fault,
 payments-db slowing down 4 minutes in, and save the recording as an
-[incident folder](../reference/incident-format.md), the format Tracehound reads:
+[incident folder](../reference/incident-format.md), the format CauseRank reads:
 
 ```python
-from tracehound.sim import Fault, System
+from causerank.sim import Fault, System
 
 shop = System.example("shop")
 slow_db = Fault("latency", service="payments-db", at="+4m")
@@ -33,9 +33,9 @@ print(run.n_requests, "requests,", len(run.spans), "spans recorded")
 ## 2. Explain it
 
 ```python
-import tracehound as th
+import causerank as cr
 
-report = th.explain(folder)
+report = cr.explain(folder)
 print(report.top(2))
 ```
 
@@ -94,7 +94,7 @@ victims: ('cart', 'checkout', 'frontend', 'payments')
 The simulator wrote down what it planted, so you can check the answer:
 
 ```python
-incident = th.load(folder)
+incident = cr.load(folder)
 planted = incident.ground_truth.faults[0]
 print(planted.kind, planted.service, "| ranked", report.localization.rank_of(planted.service))
 ```
@@ -111,7 +111,7 @@ Real telemetry is messier: clocks disagree, calls run in parallel, some services
 busy services queue. Turn all of that on, and plant a different fault, errors in catalog:
 
 ```python
-from tracehound.sim import Realism
+from causerank.sim import Realism
 
 messy = Realism(
     clock_skew_ms=10,
@@ -121,7 +121,7 @@ messy = Realism(
 )
 errors = Fault("error", service="catalog", at="+5m")
 run = shop.run(duration="10m", rps=50, seed=11, faults=[errors], realism=messy)
-report = th.explain(run.save("incidents/catalog_errors/"))
+report = cr.explain(run.save("incidents/catalog_errors/"))
 print(report.top(1))
 ```
 
@@ -151,7 +151,7 @@ A good root-cause tool also says when there is nothing to find:
 
 ```python
 quiet = shop.run(duration="10m", rps=50, seed=1)
-report = th.explain(quiet.save("incidents/quiet/"))
+report = cr.explain(quiet.save("incidents/quiet/"))
 print(report.verdict.status, "|", report.verdict.summary)
 ```
 
@@ -176,7 +176,7 @@ for seed in (1, 2, 3):
 slower = Fault("regression", service="payments-db")
 shop.run(duration="10m", rps=50, seed=9, faults=[slower]).save("runs/candidate")
 
-result = th.guard("runs/candidate", "runs/main")
+result = cr.guard("runs/candidate", "runs/main")
 print(result.ok, "| most likely cause:", result.suspects[0].service)
 print(len(result.regressions), "checks regressed, for example:", result.regressions[0].signal)
 ```
@@ -188,13 +188,13 @@ False | most likely cause: payments-db
 16 checks regressed, for example: self_time_ms
 ```
 
-In CI, `tracehound guard runs/candidate runs/main` exits with status 1 on a regression
+In CI, `causerank guard runs/candidate runs/main` exits with status 1 on a regression
 ([run Guard in GitHub Actions](../how-to/guard-github-actions.md)).
 
 ## 7. Keep the results
 
 ```python
-th.explain(folder).to_json("slow_db_report.json")
+cr.explain(folder).to_json("slow_db_report.json")
 ```
 
 The JSON has every cause and every anomaly, with sorted keys, so the same incident always gives
@@ -202,13 +202,13 @@ the same file ([use the report in scripts](../how-to/use-report-json.md)). The s
 shell:
 
 ```bash
-tracehound explain incidents/slow_db/ --top 3 --json slow_db_report.json
+causerank explain incidents/slow_db/ --top 3 --json slow_db_report.json
 ```
 
 ## Where next
 
 - **Your own data**: [convert OpenTelemetry traces and Prometheus metrics](../how-to/convert-otel-prometheus.md),
   after [choosing the recording window](../how-to/choose-window.md).
-- **Your own architecture**: [test Tracehound on a model of your system](../how-to/simulate-your-system.md).
+- **Your own architecture**: [test CauseRank on a model of your system](../how-to/simulate-your-system.md).
 - **How it decides**: [how it works](../explanation/index.md), and its
   [known limitations](../explanation/limitations.md).

@@ -5,10 +5,10 @@ from pathlib import Path
 
 import pytest
 
-import tracehound
-from tracehound import load
-from tracehound.regression import GuardResult, guard, summarize
-from tracehound.sim import Fault, Realism, System
+import causerank
+from causerank import load
+from causerank.regression import GuardResult, guard, summarize
+from causerank.sim import Fault, Realism, System
 
 SHOP = System.example("shop")
 
@@ -69,13 +69,13 @@ def test_text_and_json_say_the_same_thing(slower: GuardResult, tmp_path: Path) -
     assert text.startswith("GUARD     FAILED: ") and "MOST LIKELY CAUSE  payments-db" in text
     assert text.isascii() and str(slower) == text
     data = json.loads(slower.to_json(tmp_path / "guard.json"))
-    assert (data["format"], data["version"], data["ok"]) == ("tracehound.guard", 1, False)
+    assert (data["format"], data["version"], data["ok"]) == ("causerank.guard", 1, False)
     assert data["suspects"][0]["service"] == "payments-db" and len(data["checks"]) == 56
     assert (tmp_path / "guard.json").read_text() == slower.to_json()
 
 
 def test_the_top_level_guard_is_the_same(runs: Path) -> None:
-    result = tracehound.guard(runs / "slower", runs / "main")
+    result = causerank.guard(runs / "slower", runs / "main")
     assert result.to_json() == guard(runs / "slower", runs / "main").to_json()
 
 
