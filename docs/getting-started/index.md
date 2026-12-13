@@ -11,11 +11,10 @@ Tracehound needs Python **3.12 or newer**. Its only dependencies are `numpy`, `s
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
-pip install --pre tracehound
+pip install tracehound
 ```
 
-`--pre` asks pip for the pre-release explicitly. Optional extras: `pip install --pre
-"tracehound[pandas]"` (DataFrame helpers) and `"tracehound[ml]"` (scikit-learn detectors).
+It installs numpy, scipy and networkx, and nothing else.
 
 ## See it work: the demo
 

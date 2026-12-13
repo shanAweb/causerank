@@ -21,8 +21,8 @@ STAGE_PACKAGES = [
     "bench",
 ]
 
-# Optional extras (`tracehound[ml]`, `tracehound[pandas]`): the core package must
-# never import them, so a plain install stays lean.
+# Heavy libraries the package must never import: a plain install needs only numpy, scipy
+# and networkx.
 OPTIONAL_HEAVY_MODULES = ["sklearn", "pandas"]
 
 
