@@ -18,7 +18,7 @@ dependencies = [
 ]
 keywords = ["root-cause-analysis", "observability", "tracing", "sre", "anomaly-detection"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
@@ -31,10 +31,6 @@ classifiers = [
 
 [project.scripts]
 tracehound = "tracehound.cli:main"
-
-[project.optional-dependencies]
-ml = ["scikit-learn>=1.5"]
-pandas = ["pandas>=2.2"]
 
 [project.urls]
 Homepage = "https://github.com/shanAweb/tracehound"

@@ -25,8 +25,9 @@ regressions before they ship.** Pure Python, offline, no model download, no API 
 **[API reference](https://shanaweb.github.io/tracehound/reference/api/index.html)** ·
 **[Release notes](https://shanaweb.github.io/tracehound/release-notes/index.html)**
 
-> **Pre-release (0.1.0 alpha).** Explain and Guard work and are measured; a few known
-> limitations are listed under [known limitations](https://shanaweb.github.io/tracehound/explanation/limitations.html).
+> **Status.** Explain and Guard pass every v0
+> target<!--= claim(all(r["status"] in ("passed", "report only") for r in board.values())) --><!--/=--> on held-out simulated incidents, but have not yet been measured on telemetry
+> from real systems. Known limits are listed under [known limitations](https://shanaweb.github.io/tracehound/explanation/limitations.html).
 
 ## Why
 
@@ -46,7 +47,7 @@ in a folder: no agents, no infrastructure, deterministic output.
 ## Install and try it
 
 ```bash
-pip install --pre tracehound
+pip install tracehound
 tracehound demo
 ```
 

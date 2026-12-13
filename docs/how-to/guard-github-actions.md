@@ -55,7 +55,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install --pre tracehound
+      - run: pip install tracehound
 
       - name: Record 3 baseline runs of the target branch
         run: |

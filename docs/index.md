@@ -4,12 +4,13 @@
 regressions before they ship.** Pure Python, offline, no model download, no API key.
 
 ```bash
-pip install --pre tracehound
+pip install tracehound
 tracehound demo
 ```
 
 :::{note}
-Tracehound is a **pre-release** (0.1.0 alpha). Explain and Guard work and are measured; see the
+Explain and Guard pass every v0 target<!--= claim(all(r["status"] in ("passed", "report only") for r in board.values())) --><!--/=--> on held-out simulated incidents, but have not
+yet been measured on telemetry from real systems; see the
 [known limitations](explanation/limitations.md) and the [roadmap](release-notes/roadmap.md).
 :::
 

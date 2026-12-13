@@ -2,8 +2,18 @@
 
 What changed in each release. What comes next is on the [roadmap](roadmap.md).
 
-## Unreleased
+## 0.1.0
 
+The first stable release. On held-out simulated incidents with every realism effect on,
+Explain ranks the cause first in 156 of 160 and in the top 3 in 157, and Guard catches 198 of
+200 regressions with no false positive in 200 clean runs: every v0 target is passed with its
+whole 95% interval ([accuracy](../explanation/accuracy.md)). These are measurements on the
+built-in simulator, not yet on telemetry from real systems.
+
+- **Install with `pip install tracehound`:** `--pre` is no longer needed.
+- **Removed the `ml` and `pandas` extras.** They installed scikit-learn and pandas, which no
+  Tracehound code uses: the DataFrame helpers and scikit-learn detectors that the getting
+  started page mentioned were never built.
 - **Clock skew: calls are now aligned with their sibling calls.** A service that calls several
   others gets its exact self time back: calls made one after another no longer overlap on its
   clock, and calls made together start together. On dev runs with clocks 10 to 100 ms apart,

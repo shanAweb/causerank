@@ -2,9 +2,9 @@
 
 ## Installing and running
 
-**pip cannot find Tracehound, or installs nothing new.** Tracehound is a pre-release, so ask for
-it explicitly: `pip install --pre tracehound`. It needs Python 3.12 or newer; on an older Python,
-pip finds no version it can install.
+**pip cannot find Tracehound.** It needs Python 3.12 or newer; on an older Python, pip finds no
+version it can install. Check with `python --version`, or create the environment with
+`python3.12 -m venv .venv`.
 
 **`tracehound: command not found`.** The command is installed into the environment's `bin`
 folder. Activate the virtual environment, or run `python -m tracehound`, which is the same
@@ -75,9 +75,10 @@ chance of failing a run that is no worse than its baseline. The minimum changes 
 
 ## The project
 
-**Is it ready for production use?** It is a pre-release (0.1.0 alpha). Both modes are measured,
-on a simulator; read the [known limitations](../explanation/limitations.md) before relying on
-it.
+**Is it ready for production use?** Both modes pass their targets on simulated incidents but
+have not yet been measured on telemetry from real systems, so check what a report points to
+before acting on it. Tracehound only reads recorded files and changes nothing, so trying it on
+your own incidents is safe; read the [known limitations](../explanation/limitations.md) first.
 
 **Can it alert on live data?** Not yet. A watch mode for live telemetry is planned for a later
 version ([roadmap](../release-notes/roadmap.md)).

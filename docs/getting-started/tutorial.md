@@ -5,7 +5,7 @@ cases, and check a release. Everything runs on your laptop with the built-in sim
 production system is needed. Run the blocks in order in one Python session (or a notebook).
 
 ```bash
-pip install --pre tracehound
+pip install tracehound
 ```
 
 ## 1. Make an incident
