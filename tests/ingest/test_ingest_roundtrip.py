@@ -5,9 +5,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from causerank import _format as fmt
-from causerank.ingest import ROOT, Incident, load
-from causerank.sim import Fault, SimRun, System
+from rhizalo import _format as fmt
+from rhizalo.ingest import ROOT, Incident, load
+from rhizalo.sim import Fault, SimRun, System
 
 
 @pytest.fixture(scope="module")

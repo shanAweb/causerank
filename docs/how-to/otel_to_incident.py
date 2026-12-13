@@ -1,14 +1,14 @@
-"""Convert OpenTelemetry traces and Prometheus metrics into a CauseRank incident folder.
+"""Convert OpenTelemetry traces and Prometheus metrics into a Rhizalo incident folder.
 
 Traces: OTLP JSON, as the OpenTelemetry Collector's file exporter writes it (one export request
 per line). Metrics: Prometheus range-query responses (``/api/v1/query_range``), one JSON file per
-CauseRank metric, named after it: ``latency_p95_ms.json``, ``error_rate.json``, ...
+Rhizalo metric, named after it: ``latency_p95_ms.json``, ``error_rate.json``, ...
 
     python otel_to_incident.py --traces traces.jsonl --metrics prometheus/ \\
         --start 2026-01-01T00:00:00Z --end 2026-01-01T00:30:00Z --step 15 \\
         --out incidents/checkout_outage/
 
-Needs only Python 3.12+ and CauseRank, which checks the folder at the end.
+Needs only Python 3.12+ and Rhizalo, which checks the folder at the end.
 """
 
 import argparse
@@ -19,7 +19,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-import causerank as cr
+import rhizalo as rz
 
 EPOCH = datetime(1970, 1, 1, tzinfo=UTC)
 
@@ -51,7 +51,7 @@ def failed(span: dict[str, Any]) -> bool:
 
 
 def read_spans(path: Path, start_ns: int, end_ns: int) -> list[dict[str, Any]]:
-    """Every span that starts inside [start_ns, end_ns), in CauseRank's span format."""
+    """Every span that starts inside [start_ns, end_ns), in Rhizalo's span format."""
     spans = []
     for line in path.read_text(encoding="utf-8").splitlines():
         if not line.strip():
@@ -111,8 +111,8 @@ def convert(
     step: float,
     label: str = "job",
     sample_rate: float | None = None,
-) -> cr.Incident:
-    """Write the incident folder ``out`` and return it, loaded and checked by CauseRank."""
+) -> rz.Incident:
+    """Write the incident folder ``out`` and return it, loaded and checked by Rhizalo."""
     start_ns, end_ns, folder = to_ns(start), to_ns(end), Path(out)
     folder.mkdir(parents=True, exist_ok=True)
     meta: dict[str, Any] = {
@@ -135,7 +135,7 @@ def convert(
     with (folder / "traces.jsonl").open("w", encoding="utf-8", newline="\n") as f:
         for span in read_spans(Path(traces), start_ns, end_ns):
             f.write(json.dumps(span) + "\n")
-    return cr.load(folder)
+    return rz.load(folder)
 
 
 def main() -> None:

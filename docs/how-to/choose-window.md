@@ -18,13 +18,13 @@ If the trouble had already begun when the recording starts, the baseline *is* th
 nothing looks unusual:
 
 ```python
-import causerank as cr
-from causerank.sim import Fault, System
+import rhizalo as rz
+from rhizalo.sim import Fault, System
 
 shop = System.example("shop")
 slow_db = Fault("latency", service="payments-db", at=0)  # slow from the first second
 shop.run(duration="10m", rps=50, seed=7, faults=[slow_db]).save("incidents/too_late/")
-print(cr.explain("incidents/too_late/").verdict.summary)
+print(rz.explain("incidents/too_late/").verdict.summary)
 ```
 
 ```{code-block} text
@@ -36,7 +36,7 @@ no anomaly, so nothing to blame
 The same fault starting 4 minutes into the recording is found:
 
 ```python
-print(cr.explain("incidents/payments_latency/").verdict.summary)
+print(rz.explain("incidents/payments_latency/").verdict.summary)
 ```
 
 ```{code-block} text

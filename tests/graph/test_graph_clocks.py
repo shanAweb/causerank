@@ -3,8 +3,8 @@
 import numpy as np
 import pytest
 
-from causerank.graph import Failure, clock_shifts, link_parents, span_tree
-from causerank.sim import Realism, SimRun, System
+from rhizalo.graph import Failure, clock_shifts, link_parents, span_tree
+from rhizalo.sim import Realism, SimRun, System
 from tests.graph.spans import Row, make_spans
 
 

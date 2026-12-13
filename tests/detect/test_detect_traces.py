@@ -6,11 +6,11 @@ import numpy as np
 import numpy.typing as npt
 import pytest
 
-from causerank import load
-from causerank.detect import Anomaly, DetectConfig, detect
-from causerank.detect.baseline import normal_scores
-from causerank.detect.traces import detect_events
-from causerank.sim import Fault, System
+from rhizalo import load
+from rhizalo.detect import Anomaly, DetectConfig, detect
+from rhizalo.detect.baseline import normal_scores
+from rhizalo.detect.traces import detect_events
+from rhizalo.sim import Fault, System
 
 S = 1_000_000_000
 CONFIG = DetectConfig()

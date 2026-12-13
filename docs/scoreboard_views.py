@@ -9,7 +9,7 @@ Rates are ``Count`` objects (``.of``, ``.words``, ``.rate``, ``.ci``, ``.kci``, 
 from collections.abc import Iterable, Mapping
 from typing import Any
 
-from causerank.bench.render import Count
+from rhizalo.bench.render import Count
 
 
 def listing(items: Iterable[object]) -> str:

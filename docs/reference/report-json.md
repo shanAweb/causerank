@@ -1,15 +1,15 @@
 # Explain report JSON
 
-`report.to_json()` (or `causerank explain FOLDER --json FILE`) writes everything the text report
+`report.to_json()` (or `rhizalo explain FOLDER --json FILE`) writes everything the text report
 summarizes. Keys are sorted, numbers are rounded (4 decimals; evidence and shift 2), and the file
 ends with a newline, so the same input always gives the same bytes. The layout is versioned:
-`"format": "causerank.report"`, `"version": 1`.
+`"format": "rhizalo.report"`, `"version": 1`.
 
 ## Top level
 
 | Key | Type | What it holds |
 |---|---|---|
-| `format`, `version` | string, integer | `"causerank.report"` and `1` |
+| `format`, `version` | string, integer | `"rhizalo.report"` and `1` |
 | `incident` | object | what was recorded ([below](#incident)) |
 | `verdict` | object | whether there is an incident at all ([below](#verdict)) |
 | `episodes` | list | groups of overlapping anomalies, in time order ([below](#episodes)) |

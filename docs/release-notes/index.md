@@ -2,6 +2,21 @@
 
 What changed in each release. What comes next is on the [roadmap](roadmap.md).
 
+## 0.3.0
+
+**CauseRank is now Rhizalo:** `pip install rhizalo`, `import rhizalo as rz`, and the `rhizalo`
+command. CauseRank is also the name of a published root-cause method for database systems (Lu
+et al., CCGrid 2022) that this library does not implement, so the name suggested a connection
+that does not exist. Rhizalo, from Greek *rhiza*, root, names nothing else. Nothing else
+changed: the engine, Explain, Guard and the simulator are the same code, and every benchmark
+number is the same on a fresh run of the held-out seeds.
+
+- The report and Guard JSON say `"format": "rhizalo.report"` and `"rhizalo.guard"`, and
+  incident folders written by the simulator say `"source": "rhizalo.sim"` in `meta.json`.
+  Files with the old names still load.
+- The docs moved to <https://shanaweb.github.io/rhizalo/> and the code to
+  <https://github.com/shanAweb/rhizalo>.
+
 ## 0.2.0
 
 **Tracehound is now CauseRank:** `pip install causerank`, `import causerank as cr`, and the

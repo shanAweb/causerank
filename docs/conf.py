@@ -1,12 +1,12 @@
-"""Sphinx configuration for the CauseRank documentation. Pages are Markdown, read through MyST;
+"""Sphinx configuration for the Rhizalo documentation. Pages are Markdown, read through MyST;
 the API reference is generated from the NumPy-style docstrings."""
 
-import causerank
+import rhizalo
 
-project = "CauseRank"
+project = "Rhizalo"
 author = "Shan Asif"
 copyright = "2026, Shan Asif"
-release = version = causerank.__version__
+release = version = rhizalo.__version__
 
 extensions = [
     "myst_parser",
@@ -30,17 +30,17 @@ napoleon_use_ivar = True  # a class's attributes as one compact list
 default_role = "py:obj"  # `name` in a docstring links to that object
 
 html_theme = "pydata_sphinx_theme"
-html_title = "CauseRank"
-html_baseurl = "https://shanaweb.github.io/causerank/"
+html_title = "Rhizalo"
+html_baseurl = "https://shanaweb.github.io/rhizalo/"
 html_show_sourcelink = False
 html_context = {"default_mode": "light"}
 html_theme_options = {
-    "logo": {"text": "CauseRank"},
-    "github_url": "https://github.com/shanAweb/causerank",
+    "logo": {"text": "Rhizalo"},
+    "github_url": "https://github.com/shanAweb/rhizalo",
     "icon_links": [
         {
             "name": "PyPI",
-            "url": "https://pypi.org/project/causerank/",
+            "url": "https://pypi.org/project/rhizalo/",
             "icon": "fa-brands fa-python",
         }
     ],

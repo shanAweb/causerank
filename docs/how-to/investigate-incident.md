@@ -7,12 +7,12 @@ From "something broke" to "start looking here", with what to do for each verdict
 1. [Choose the window](choose-window.md): at least as long before the incident as after it.
 2. [Convert your telemetry](convert-otel-prometheus.md) into an incident folder, or write the
    [format](../reference/incident-format.md) directly.
-3. [Check the folder](check-a-folder.md): `causerank explain` stops at the first format error.
+3. [Check the folder](check-a-folder.md): `rhizalo explain` stops at the first format error.
 
 ## 2. Run Explain and read the verdict first
 
 ```bash
-causerank explain incidents/checkout_outage/ --json report.json
+rhizalo explain incidents/checkout_outage/ --json report.json
 ```
 
 The first line to read is `VERDICT`. It says whether there is anything to investigate at all,
@@ -57,12 +57,12 @@ suspects.
 A brief, borderline change, such as this 4-second error burst in catalog:
 
 ```python
-import causerank as cr
-from causerank.sim import Fault, System
+import rhizalo as rz
+from rhizalo.sim import Fault, System
 
 burst = Fault("error", service="catalog", at="+5m", duration="4s", strength=0.3)
 run = System.example("shop").run(duration="10m", rps=50, seed=3, faults=[burst])
-report = cr.explain(run.save("incidents/catalog_burst/"))
+report = rz.explain(run.save("incidents/catalog_burst/"))
 print(report.top(1))
 ```
 
@@ -107,7 +107,7 @@ reasons:
   metrics nor spans cannot be blamed; its callers' latency should still move.
 - **The change is too small**: under +10% latency, +1 point of error rate, +5 points of
   utilization, or -20% throughput.
-- **The problem is in a signal that is not recorded**: CauseRank sees only what is in the
+- **The problem is in a signal that is not recorded**: Rhizalo sees only what is in the
   folder.
 
 ## The top cause looks wrong

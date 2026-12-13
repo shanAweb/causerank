@@ -5,8 +5,8 @@ load test of the new version (the candidate) and at least 3 load tests of the cu
 baseline), each as an incident folder, then:
 
 ```python
-import causerank as cr
-from causerank.sim import Fault, System
+import rhizalo as rz
+from rhizalo.sim import Fault, System
 
 shop = System.example("shop")
 for seed in (1, 2, 3):  # three load tests of the current version
@@ -16,7 +16,7 @@ slower = [Fault("regression", "payments-db")]
 shop.run(duration="10m", rps=50, seed=9, faults=slower).save("runs/pr_241")
 
 # the baseline: a folder of 3 or more runs, or a list of runs
-result = cr.guard("runs/pr_241", "runs/main")
+result = rz.guard("runs/pr_241", "runs/main")
 print(result.ok, result.suspects[0].service, len(result.regressions))
 print(result.to_text())  # in CI: assert result.ok, result.regressions
 ```
@@ -65,14 +65,14 @@ The same check as a CI step exits with status 1 on a regression, 0 without, and 
 baseline has fewer than 3 runs:
 
 ```bash
-causerank guard runs/pr_241/ runs/main/ --json guard.json
+rhizalo guard runs/pr_241/ runs/main/ --json guard.json
 ```
 
 ## Learn more
 
 - [How Guard decides](../explanation/guard-statistics.md): the statistics, and how well it works.
 - [Guard result JSON](../reference/guard-json.md): every field of `result.to_json()`.
-- [Command line](../reference/cli.md): `causerank guard` and its exit codes.
+- [Command line](../reference/cli.md): `rhizalo guard` and its exit codes.
 - How-to: [run Guard in GitHub Actions](../how-to/guard-github-actions.md),
   [record good baseline runs](../how-to/baseline-runs.md),
   [investigate a Guard failure](../how-to/investigate-guard-failure.md).

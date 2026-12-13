@@ -1,12 +1,12 @@
 # Guard
 
-What `causerank.guard` returns, and the pieces it is built from. See [Guard a release](../../user-guide/guard.md).
+What `rhizalo.guard` returns, and the pieces it is built from. See [Guard a release](../../user-guide/guard.md).
 
 ```{eval-rst}
-.. autoclass:: causerank.regression.GuardResult
+.. autoclass:: rhizalo.regression.GuardResult
    :members: ok, regressions, to_text, to_json
-.. autoclass:: causerank.regression.Suspect
-.. autoclass:: causerank.regression.Check
-.. autofunction:: causerank.regression.summarize
-.. autofunction:: causerank.regression.compare
+.. autoclass:: rhizalo.regression.Suspect
+.. autoclass:: rhizalo.regression.Check
+.. autofunction:: rhizalo.regression.summarize
+.. autofunction:: rhizalo.regression.compare
 ```

@@ -3,7 +3,7 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "causerank"
+name = "rhizalo"
 dynamic = ["version"]
 description = "Offline, dependency-graph root-cause engine for distributed systems."
 readme = "README.md"
@@ -30,13 +30,13 @@ classifiers = [
 ]
 
 [project.scripts]
-causerank = "causerank.cli:main"
+rhizalo = "rhizalo.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/shanAweb/causerank"
-Documentation = "https://shanaweb.github.io/causerank/"
-Changelog = "https://shanaweb.github.io/causerank/release-notes/index.html"
-Issues = "https://github.com/shanAweb/causerank/issues"
+Homepage = "https://github.com/shanAweb/rhizalo"
+Documentation = "https://shanaweb.github.io/rhizalo/"
+Changelog = "https://shanaweb.github.io/rhizalo/release-notes/index.html"
+Issues = "https://github.com/shanAweb/rhizalo/issues"
 
 [dependency-groups]
 dev = [
@@ -56,15 +56,15 @@ docs = [
 ]
 
 [tool.hatch.version]
-path = "src/causerank/__init__.py"
+path = "src/rhizalo/__init__.py"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/causerank"]
+packages = ["src/rhizalo"]
 
 # The source archive lists what it may contain. Hatchling only honours .gitignore, so without
 # this list it would also ship local-only files kept out of git by .git/info/exclude.
 [tool.hatch.build.targets.sdist]
-only-include = ["src/causerank", "tests", "README.md", "LICENSE", "pyproject.toml"]
+only-include = ["src/rhizalo", "tests", "README.md", "LICENSE", "pyproject.toml"]
 
 [tool.ruff]
 line-length = 100

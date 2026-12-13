@@ -1,7 +1,7 @@
-# Contributing to CauseRank
+# Contributing to Rhizalo
 
-Thanks for your interest. This page is for working on CauseRank itself; to *use* it, see the
-[documentation](https://shanaweb.github.io/causerank/).
+Thanks for your interest. This page is for working on Rhizalo itself; to *use* it, see the
+[documentation](https://shanaweb.github.io/rhizalo/).
 
 ## Set up
 
@@ -31,7 +31,7 @@ After an intended change to the Explain report's output, regenerate its golden f
 the diff before committing:
 
 ```bash
-CAUSERANK_UPDATE_GOLDEN=1 pytest tests/report/test_report_golden.py
+RHIZALO_UPDATE_GOLDEN=1 pytest tests/report/test_report_golden.py
 ```
 
 **Code rules**, enforced by CI rather than by convention:
@@ -46,16 +46,16 @@ CAUSERANK_UPDATE_GOLDEN=1 pytest tests/report/test_report_golden.py
 
 Every benchmark number in the README and the docs is filled in from `results.json`, which the
 benchmark suite writes; none is typed by hand. The suite is 26 runs on held-out test seeds
-(`python -m causerank.bench.suite --list`). It is heavy: it simulates thousands of 10-minute
+(`python -m rhizalo.bench.suite --list`). It is heavy: it simulates thousands of 10-minute
 load tests, which takes hours on 4 cores, so run it at low priority, or one run at a time with
 `--only`, or on a machine with many cores.
 
 | What | Command |
 |---|---|
-| Every run, then write `results.json` | `nice -n 19 python -m causerank.bench.suite --workers 4` |
+| Every run, then write `results.json` | `nice -n 19 python -m rhizalo.bench.suite --workers 4` |
 | Some runs | `... --only explain/all guard/all --out part.json` |
-| Join the files of separate runs | `python -m causerank.bench.suite --merge part1.json part2.json` |
-| Is `results.json` from this code? | `python -m causerank.bench.suite --check results.json` |
+| Join the files of separate runs | `python -m rhizalo.bench.suite --merge part1.json part2.json` |
+| Is `results.json` from this code? | `python -m rhizalo.bench.suite --check results.json` |
 | Fill the README and the docs from it | `python docs/scoreboard.py` |
 | Check they agree with it (CI does this) | `python docs/scoreboard.py --check` |
 
@@ -75,17 +75,17 @@ The single benchmarks still run on their own, with options the suite does not us
 
 | What | Command |
 |---|---|
-| Detect | `nice -n 19 python -m causerank.bench.detection --split test --workers 4` |
-| Explain ranking and verdict | `nice -n 19 python -m causerank.bench.localization --split test --workers 4` |
-| Guard | `nice -n 19 python -m causerank.bench.guard --split test --workers 4 --realism all` |
-| Engine time (on an idle machine) | `python -m causerank.bench.timing` |
+| Detect | `nice -n 19 python -m rhizalo.bench.detection --split test --workers 4` |
+| Explain ranking and verdict | `nice -n 19 python -m rhizalo.bench.localization --split test --workers 4` |
+| Guard | `nice -n 19 python -m rhizalo.bench.guard --split test --workers 4 --realism all` |
+| Engine time (on an idle machine) | `python -m rhizalo.bench.timing` |
 
 ## Releases
 
 Creating a GitHub release runs `.github/workflows/publish.yml`. It checks that the release tag
 matches the package version, builds the source archive and the wheel, checks that no local-only
 file is inside, runs `twine check`, installs the wheel in a clean environment and runs
-`causerank demo`, checks that `results.json` was written by the code being released and that
+`rhizalo demo`, checks that `results.json` was written by the code being released and that
 the docs agree with it, and only then uploads to PyPI through Trusted Publishing (no API token
 is stored anywhere).
 
@@ -111,10 +111,10 @@ pages, so run `ruff format .` after editing them.
 ## Project layout
 
 ```text
-causerank/
-├── src/causerank/
+rhizalo/
+├── src/rhizalo/
 │   ├── __init__.py      public API: load(), explain(), guard()
-│   ├── cli.py           the causerank command: explain, guard, demo (also python -m causerank)
+│   ├── cli.py           the rhizalo command: explain, guard, demo (also python -m rhizalo)
 │   ├── _format.py       incident-folder constants shared by every writer and reader
 │   ├── ingest/          stage 1: incident folder -> typed data
 │   │   ├── incident.py    Incident and load(): validates the folder, reads each file

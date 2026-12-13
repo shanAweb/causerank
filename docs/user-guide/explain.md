@@ -1,13 +1,13 @@
 # Explain an incident
 
 Explain answers *"across everything that looks broken, what is the most likely root cause?"*
-`cr.explain` runs every stage on an [incident folder](../reference/incident-format.md) (or an
-`Incident` from `cr.load`) and returns a `Report`:
+`rz.explain` runs every stage on an [incident folder](../reference/incident-format.md) (or an
+`Incident` from `rz.load`) and returns a `Report`:
 
 ```python
-import causerank as cr
+import rhizalo as rz
 
-report = cr.explain("incidents/payments_latency/")
+report = rz.explain("incidents/payments_latency/")
 print(report.top(3))  # the first 3 causes; report.to_text() shows them all
 report.to_json("report.json")  # every cause and every anomaly, as JSON
 ```
@@ -62,14 +62,14 @@ How to read it:
 The same report, with the JSON written next to it:
 
 ```bash
-causerank explain incidents/payments_latency/ --top 3 --json report.json
+rhizalo explain incidents/payments_latency/ --top 3 --json report.json
 ```
 
-`causerank demo` simulates an incident, explains it and checks the answer against the planted
-cause; `python -m causerank` is the same command as `causerank`. All options are in the
+`rhizalo demo` simulates an incident, explains it and checks the answer against the planted
+cause; `python -m rhizalo` is the same command as `rhizalo`. All options are in the
 [command-line reference](../reference/cli.md).
 
-`causerank demo` takes about 3 seconds. It runs the 8-service shop for 10 simulated minutes
+`rhizalo demo` takes about 3 seconds. It runs the 8-service shop for 10 simulated minutes
 with a latency fault planted in payments-db (`--kind` and `--service` pick another fault,
 `--save DIR` keeps the folder), prints the report, then the planted cause and its rank. It
 exits with status 1 if the planted cause is not ranked first.

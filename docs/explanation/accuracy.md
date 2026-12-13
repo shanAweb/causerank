@@ -1,7 +1,7 @@
 # How quality is measured
 
 Every metric is computed on simulated incidents where the true cause is known. The numbers come
-from the benchmark suite in `causerank.bench`, which anyone can rerun and which writes one
+from the benchmark suite in `rhizalo.bench`, which anyone can rerun and which writes one
 `results.json` ([reproduce the benchmarks](../how-to/reproduce-benchmarks.md)). Every number
 about today's engine in these pages is filled in from that file, and CI fails if a page and the
 file disagree. Numbers about earlier versions and about experiments on dev seeds are records of
@@ -16,7 +16,7 @@ code that no longer runs, and are marked as such.
 | Explain | Mean reciprocal rank | >= 0.80 | 0.977 | passed |
 | Guard | Regression recall | >= 0.90 | 0.990 [0.964, 0.997] | passed |
 | Guard | False-positive rate | <= 0.05 | 0.000 [0, 0.019] | passed |
-| Engine | Time to localize, per 10,000 spans | report only | 55 ms (89 ms per incident of about 16,000 spans) | - |
+| Engine | Time to localize, per 10,000 spans | report only | 52 ms (85 ms per incident of about 16,000 spans) | - |
 | Engine | Same input, byte-identical report | always | yes | passed |
 
 <!-- /results -->

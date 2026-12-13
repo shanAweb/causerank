@@ -6,14 +6,14 @@ from pathlib import Path
 
 import pytest
 
-from causerank import load
-from causerank.bench.baselines import Ranker, by_reversed_walk
-from causerank.bench.localization import Outcome, Setup, main, ranking_quality, run_all, summarize
-from causerank.bench.scenarios import make_scenarios
-from causerank.bench.summary import verdicts
-from causerank.detect import Anomaly, detect
-from causerank.graph import span_tree
-from causerank.sim import Fault, System
+from rhizalo import load
+from rhizalo.bench.baselines import Ranker, by_reversed_walk
+from rhizalo.bench.localization import Outcome, Setup, main, ranking_quality, run_all, summarize
+from rhizalo.bench.scenarios import make_scenarios
+from rhizalo.bench.summary import verdicts
+from rhizalo.detect import Anomaly, detect
+from rhizalo.graph import span_tree
+from rhizalo.sim import Fault, System
 
 S = 1_000_000_000
 

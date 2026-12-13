@@ -1,9 +1,9 @@
 # Command line
 
-Installing CauseRank adds a `causerank` command; `python -m causerank` is the same command.
+Installing Rhizalo adds a `rhizalo` command; `python -m rhizalo` is the same command.
 
 ```text
-usage: causerank [-h] [--version] {explain,guard,demo} ...
+usage: rhizalo [-h] [--version] {explain,guard,demo} ...
 
 Find the root cause of an incident in recorded telemetry.
 
@@ -14,10 +14,10 @@ positional arguments:
     demo                simulate an incident and explain it
 ```
 
-## `causerank explain`
+## `rhizalo explain`
 
 ```text
-usage: causerank explain [-h] [--top TOP] [--json FILE] folder
+usage: rhizalo explain [-h] [--top TOP] [--json FILE] folder
 
   --top TOP    causes to show (default 3)
   --json FILE  also write the full report
@@ -26,10 +26,10 @@ usage: causerank explain [-h] [--top TOP] [--json FILE] folder
 Prints the [Explain report](../user-guide/explain.md) for an [incident folder](incident-format.md). The text
 shows the first `--top` causes; `--json` writes every cause and every anomaly. Exit status 0.
 
-## `causerank guard`
+## `rhizalo guard`
 
 ```text
-usage: causerank guard [-h] [--json FILE] candidate baseline [baseline ...]
+usage: rhizalo guard [-h] [--json FILE] candidate baseline [baseline ...]
 
   baseline     a folder of runs, or the runs
   --json FILE  also write the full result
@@ -44,10 +44,10 @@ folder whose subfolders are the runs, or the run folders themselves.
 | 1 | failed: at least one regression (the text lists them, cause first) |
 | 2 | fewer than 3 baseline runs |
 
-## `causerank demo`
+## `rhizalo demo`
 
 ```text
-usage: causerank demo [-h] [--kind {latency,error,saturation,regression}]
+usage: rhizalo demo [-h] [--kind {latency,error,saturation,regression}]
                        [--service SERVICE] [--seed SEED] [--save DIR]
 
   --service SERVICE     where to plant the fault

@@ -3,8 +3,8 @@
 Generate incidents with known causes. See [the built-in simulator](../../user-guide/simulator.md).
 
 ```{eval-rst}
-.. autoclass:: causerank.sim.System
+.. autoclass:: rhizalo.sim.System
    :members: example, run
-.. autoclass:: causerank.sim.Fault
-.. autoclass:: causerank.sim.Realism
+.. autoclass:: rhizalo.sim.Fault
+.. autoclass:: rhizalo.sim.Realism
 ```

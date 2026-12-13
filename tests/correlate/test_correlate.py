@@ -2,8 +2,8 @@
 
 import itertools
 
-from causerank.correlate import Episode, correlate
-from causerank.detect import Anomaly
+from rhizalo.correlate import Episode, correlate
+from rhizalo.detect import Anomaly
 
 S = 1_000_000_000
 

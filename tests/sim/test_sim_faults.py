@@ -5,9 +5,9 @@ from collections.abc import Callable
 
 import pytest
 
-from causerank.sim import Fault, Topology, example
-from causerank.sim.faults import NO_EFFECT, Effect, FaultPlan
-from causerank.sim.request import RequestSimulator, SpanRecord, ms_to_ns
+from rhizalo.sim import Fault, Topology, example
+from rhizalo.sim.faults import NO_EFFECT, Effect, FaultPlan
+from rhizalo.sim.request import RequestSimulator, SpanRecord, ms_to_ns
 
 S = 1_000_000_000
 TopologyFactory = Callable[..., Topology]

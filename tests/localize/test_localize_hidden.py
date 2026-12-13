@@ -4,12 +4,12 @@ from pathlib import Path
 
 import pytest
 
-from causerank import load
-from causerank.detect import detect
-from causerank.graph import call_graph, span_tree
-from causerank.ingest import Incident
-from causerank.localize import MIN_ORPHANS, localize, orphaned, untraced, untraced_edges
-from causerank.sim import Fault, Realism, System
+from rhizalo import load
+from rhizalo.detect import detect
+from rhizalo.graph import call_graph, span_tree
+from rhizalo.ingest import Incident
+from rhizalo.localize import MIN_ORPHANS, localize, orphaned, untraced, untraced_edges
+from rhizalo.sim import Fault, Realism, System
 from tests.graph.spans import make_spans
 
 

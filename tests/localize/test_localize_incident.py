@@ -5,12 +5,12 @@ from pathlib import Path
 
 import pytest
 
-from causerank import load
-from causerank.detect import Anomaly, DetectConfig, detect
-from causerank.graph import span_tree
-from causerank.ingest import Incident
-from causerank.localize import Localization, localize
-from causerank.sim import Fault, System
+from rhizalo import load
+from rhizalo.detect import Anomaly, DetectConfig, detect
+from rhizalo.graph import span_tree
+from rhizalo.ingest import Incident
+from rhizalo.localize import Localization, localize
+from rhizalo.sim import Fault, System
 
 S = 1_000_000_000
 

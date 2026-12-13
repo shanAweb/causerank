@@ -23,7 +23,7 @@ jobs:
 
       - name: The release tag matches the package version
         run: |
-          version=$(sed -n 's/^__version__ = "\(.*\)"$/\1/p' src/causerank/__init__.py)
+          version=$(sed -n 's/^__version__ = "\(.*\)"$/\1/p' src/rhizalo/__init__.py)
           if [ "v$version" != "$GITHUB_REF_NAME" ]; then
             echo "release tag $GITHUB_REF_NAME does not match the package version v$version"
             exit 1
@@ -46,7 +46,7 @@ jobs:
         run: |
           python -m venv /tmp/clean
           /tmp/clean/bin/pip install dist/*.whl
-          cd /tmp && /tmp/clean/bin/causerank demo
+          cd /tmp && /tmp/clean/bin/rhizalo demo
 
       - name: Every benchmark number in the docs comes from results.json, written by this code
         run: /tmp/clean/bin/python docs/scoreboard.py --check --fresh
@@ -62,7 +62,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/project/causerank/
+      url: https://pypi.org/project/rhizalo/
     permissions:
       id-token: write  # lets PyPI verify that this workflow is the one it trusts
     steps:

@@ -2,7 +2,7 @@
 
 Fail a pull request when it makes the service measurably slower or less reliable, and name the
 service to look at. This guide sets up one job that records baseline runs of the target branch
-and a candidate run of the pull request on the same machine, then runs `causerank guard`.
+and a candidate run of the pull request on the same machine, then runs `rhizalo guard`.
 
 ## What you provide: a script that records one run
 
@@ -55,7 +55,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install causerank
+      - run: pip install rhizalo
 
       - name: Record 3 baseline runs of the target branch
         run: |
@@ -70,7 +70,7 @@ jobs:
       - name: Guard
         run: |
           set +e
-          causerank guard runs/candidate runs/baseline --json guard.json > guard.txt
+          rhizalo guard runs/candidate runs/baseline --json guard.json > guard.txt
           status=$?
           cat guard.txt
           { echo '```text'; cat guard.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
@@ -87,7 +87,7 @@ jobs:
 ```
 
 How it behaves:
-- **Exit status** of `causerank guard`: 0 when no service is measurably worse, 1 on a
+- **Exit status** of `rhizalo guard`: 0 when no service is measurably worse, 1 on a
   regression, 2 when there are fewer than 3 baseline runs. Anything but 0 fails the job.
 - **The job summary** shows the text result on the run's page, so nobody needs to open the
   logs; `guard.json` and the run folders are kept as an artifact for a closer look

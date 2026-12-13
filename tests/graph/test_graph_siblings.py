@@ -4,8 +4,8 @@ import random
 
 import numpy as np
 
-from causerank.graph import clock_shifts, link_parents, span_tree
-from causerank.graph.siblings import MIN_CALLS, sibling_constraints
+from rhizalo.graph import clock_shifts, link_parents, span_tree
+from rhizalo.graph.siblings import MIN_CALLS, sibling_constraints
 from tests.graph.spans import Row, make_spans
 
 N = MIN_CALLS + 2

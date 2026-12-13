@@ -2,7 +2,7 @@
 
 import pytest
 
-from causerank.localize import blame_walk
+from rhizalo.localize import blame_walk
 
 CHAIN = [("checkout", "cart"), ("cart", "payments-db")]  # caller -> callee
 ALL_ANOMALOUS = {"checkout": 1.0, "cart": 1.0, "payments-db": 1.0}

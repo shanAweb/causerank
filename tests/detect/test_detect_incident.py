@@ -4,10 +4,10 @@ from pathlib import Path
 
 import pytest
 
-from causerank import load
-from causerank.detect import DetectConfig, Detection, detect
-from causerank.ingest import Incident
-from causerank.sim import Fault, System
+from rhizalo import load
+from rhizalo.detect import DetectConfig, Detection, detect
+from rhizalo.ingest import Incident
+from rhizalo.sim import Fault, System
 
 S = 1_000_000_000
 FAULT_AT_S = 100.3  # not on a metric-interval boundary

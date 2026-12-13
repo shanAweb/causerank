@@ -1,6 +1,6 @@
 # User guide
 
-How to use each part of CauseRank. Each guide shows a complete, working example with its real
+How to use each part of Rhizalo. Each guide shows a complete, working example with its real
 output.
 
 | Guide | What it covers |

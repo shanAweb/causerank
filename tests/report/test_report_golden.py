@@ -1,7 +1,7 @@
 """The report, byte for byte, against golden files (and across processes, in their own test).
 
 To accept an intended change, regenerate the files and review the diff:
-``CAUSERANK_UPDATE_GOLDEN=1 pytest tests/report/test_report_golden.py``.
+``RHIZALO_UPDATE_GOLDEN=1 pytest tests/report/test_report_golden.py``.
 """
 
 import os
@@ -9,11 +9,11 @@ from pathlib import Path
 
 import pytest
 
-from causerank import explain
+from rhizalo import explain
 from tests.report.cases import CASES
 
 GOLDEN = Path(__file__).parent / "golden"
-UPDATE = os.environ.get("CAUSERANK_UPDATE_GOLDEN") == "1"
+UPDATE = os.environ.get("RHIZALO_UPDATE_GOLDEN") == "1"
 
 
 @pytest.mark.parametrize("name", sorted(CASES))

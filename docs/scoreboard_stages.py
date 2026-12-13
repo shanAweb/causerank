@@ -5,7 +5,7 @@ from typing import Any
 
 from scoreboard_views import JUDGED, Detect, Engine, Explain, Runs
 
-from causerank.bench.render import table
+from rhizalo.bench.render import table
 
 
 def ranking(ex: Runs) -> str:

@@ -5,8 +5,8 @@ import math
 import numpy as np
 import pytest
 
-from causerank.detect import baseline
-from causerank.detect.scan import evidence, strongest_segment
+from rhizalo.detect import baseline
+from rhizalo.detect.scan import evidence, strongest_segment
 
 
 def test_evidence_accounts_for_the_noise_of_the_baseline() -> None:

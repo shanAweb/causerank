@@ -10,7 +10,7 @@ from urllib.parse import quote
 from scoreboard_stages import detection, false_incidents, ranking, simulation, verdict
 from scoreboard_views import Engine, Explain, Guard, Runs, namespace
 
-from causerank.bench.render import Count, table
+from rhizalo.bench.render import Count, table
 
 KNOBS = {
     "clean": "nothing",
@@ -59,7 +59,7 @@ def badges(board: Mapping[str, dict[str, Any]]) -> str:
         colour = "brightgreen" if row["status"] == "passed" else "red"
         name = quote(label.replace("-", "--").replace(" ", "_"))
         url = f"https://img.shields.io/badge/{name}-{row['value']:.3f}-{colour}"
-        link = "https://shanaweb.github.io/causerank/explanation/accuracy.html"
+        link = "https://shanaweb.github.io/rhizalo/explanation/accuracy.html"
         found.append(f"[![{label}: {row['value']:.3f}]({url})]({link})")
     return "\n".join(found)
 

@@ -1,17 +1,17 @@
 # Check an incident folder and fix format errors
 
-Both `causerank.load` and `causerank explain` check every rule of the
+Both `rhizalo.load` and `rhizalo explain` check every rule of the
 [incident folder format](../reference/incident-format.md) before doing anything else. The first
 problem stops them with the file, the line and the reason.
 
 ## Check a folder
 
-From a shell, `causerank explain FOLDER` prints the problem and stops. In Python:
+From a shell, `rhizalo explain FOLDER` prints the problem and stops. In Python:
 
 ```python
 import shutil
 
-import causerank as cr
+import rhizalo as rz
 
 shutil.copytree("incidents/payments_latency/", "incidents/broken/")
 with open("incidents/broken/traces.jsonl", encoding="utf-8") as f:
@@ -20,8 +20,8 @@ with open("incidents/broken/traces.jsonl", "w", encoding="utf-8") as f:
     f.write(text.replace('"status": "ok"', '"status": "OK"', 1))
 
 try:
-    cr.load("incidents/broken/")
-except cr.IncidentFormatError as problem:
+    rz.load("incidents/broken/")
+except rz.IncidentFormatError as problem:
     print(problem)
 ```
 
@@ -59,5 +59,5 @@ Each message below is real output for the mistake on its left, after the folder 
 - **An empty `traces.jsonl`** loads, and Explain still flags anomalies, but without spans it has
   no call graph and cannot tell a cause from its victims. Record traces.
 - **Services named differently** in metrics and traces (`payments-db` and `payments_db`) are two
-  services to CauseRank. Use the same names.
+  services to Rhizalo. Use the same names.
 - **Missing latency points** for intervals without requests are expected and fine.

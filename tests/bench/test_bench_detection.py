@@ -4,10 +4,10 @@ import json
 
 import pytest
 
-from causerank.bench.detection import Outcome, Setup, main, run_all, summarize
-from causerank.bench.scenarios import make_scenarios
-from causerank.bench.stats import summary, wilson
-from causerank.sim import Fault
+from rhizalo.bench.detection import Outcome, Setup, main, run_all, summarize
+from rhizalo.bench.scenarios import make_scenarios
+from rhizalo.bench.stats import summary, wilson
+from rhizalo.sim import Fault
 
 
 def test_scenarios_are_deterministic_and_splits_do_not_overlap() -> None:

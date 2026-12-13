@@ -11,8 +11,8 @@ from statistics import mean
 
 import pytest
 
-from causerank import _format as fmt
-from causerank.sim import Fault, SimRun, System
+from rhizalo import _format as fmt
+from rhizalo.sim import Fault, SimRun, System
 
 BEFORE, AFTER = (5, 55), (65, 115)  # seconds; skips the transition around a +60 s onset
 SERVICES = ["frontend", "auth", "catalog", "catalog-db", "checkout", "cart", "payments"]

@@ -2,7 +2,7 @@
 
 import pytest
 
-from causerank.sim import Call, Service, Topology, example
+from rhizalo.sim import Call, Service, Topology, example
 
 
 def svc(name: str) -> Service:

@@ -4,7 +4,7 @@ from collections.abc import Callable
 
 import pytest
 
-from causerank.sim import Call, Service, Topology
+from rhizalo.sim import Call, Service, Topology
 
 TopologyFactory = Callable[..., Topology]
 

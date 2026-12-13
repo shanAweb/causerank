@@ -2,12 +2,12 @@
 
 import pytest
 
-from causerank.bench.baselines import timely_rank
-from causerank.bench.realism import QUEUE_LIMIT_MS, SETTINGS, SKEW_MS, realism_for
-from causerank.bench.scenarios import make_scenarios, planted_cause, simulate
-from causerank.detect import Anomaly, Direction
-from causerank.ingest import GroundTruth, PlantedFault
-from causerank.sim import Realism, example
+from rhizalo.bench.baselines import timely_rank
+from rhizalo.bench.realism import QUEUE_LIMIT_MS, SETTINGS, SKEW_MS, realism_for
+from rhizalo.bench.scenarios import make_scenarios, planted_cause, simulate
+from rhizalo.detect import Anomaly, Direction
+from rhizalo.ingest import GroundTruth, PlantedFault
+from rhizalo.sim import Realism, example
 
 SHOP = example("shop")
 
