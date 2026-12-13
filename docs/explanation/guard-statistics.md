@@ -26,42 +26,57 @@
 
 Each benchmark *group* is one system: 3 baseline load tests, a clean candidate (another load
 test of the same version: failing it is a false positive) and a regressed candidate (one random
-service's own work takes 1.3x as long from the start: passing it is a miss). 200 groups per
-setting, 10 min runs at 50 rps, saved and loaded like a user's data. The system's realism
-settings are the same for all its runs; clock offsets and unrelated glitches are drawn per run,
-as they would differ between load tests. Brackets are 95% Wilson intervals; 200 clean
-comparisons let 0 to 2 false positives still show a rate under 0.05 with confidence.
+service's own work takes 1.3x as long from the start: passing it is a
+miss). <!--= gd.all.fp.n -->200<!--/=--> groups per setting, 10 min runs at 50 rps, saved and loaded like
+a user's data. The system's realism settings are the same for all its runs; clock offsets and
+unrelated glitches are drawn per run, as they would differ between load tests. Brackets are 95%
+Wilson intervals; <!--= gd.all.fp.n -->200<!--/=--> clean comparisons let 0 to 3 false positives
+still show a rate under 0.05 with
+confidence<!--= claim(Count(3, gd.all.fp.n).high <= 0.05 < Count(4, gd.all.fp.n).high) --><!--/=-->.
+Every row is from held-out test seeds.
+
+<!-- results: guard -->
 
 | Setting | False positives | Regressions caught | Right service named first |
 |---|---|---|---|
-| clean (test seeds) | **0 / 200** [0, 0.019] | **200 / 200** [0.981, 1.00] | 200 |
-| parallel calls (test) | 0 / 200 | 200 / 200 | 200 |
-| queueing (test) | 0 / 200 | 200 / 200 | 200 |
-| unrelated glitches (test) | 0 / 200 | 200 / 200 | 200 |
-| one untraced service (test) | 0 / 200 | 193 / 200 [0.93, 0.98] | 193 |
-| clock skew, sd 10 ms (test) | 0 / 200 | 200 / 200 [0.981, 1.00] | 200 |
-| **every knob (test)** | **0 / 200** [0, 0.019] | **198 / 200** [0.964, 0.997] | 198 |
-| every knob, 15 s metrics (test) | 0 / 200 | 198 / 200 [0.964, 0.997] | 197 |
-| every knob, 5 baseline runs (test) | 1 / 200 [0.001, 0.028] | 197 / 200 [0.957, 0.995] | 197 |
+| clean | 0 / 200 [0, 0.019] | 200 / 200 [0.981, 1] | 200 |
+| parallel calls | 0 / 200 [0, 0.019] | 200 / 200 [0.981, 1] | 200 |
+| queueing | 0 / 200 [0, 0.019] | 200 / 200 [0.981, 1] | 200 |
+| unrelated glitches | 0 / 200 [0, 0.019] | 200 / 200 [0.981, 1] | 200 |
+| one untraced service | 0 / 200 [0, 0.019] | 193 / 200 [0.930, 0.983] | 193 |
+| clock skew, sd 10 ms | 0 / 200 [0, 0.019] | 200 / 200 [0.981, 1] | 200 |
+| **every effect** | **0 / 200 [0, 0.019]** | **198 / 200 [0.964, 0.997]** | 198 |
+| every effect, 15 s metrics | 0 / 200 [0, 0.019] | 198 / 200 [0.964, 0.997] | 197 |
+| every effect, 5 baseline runs | 1 / 200 [0.001, 0.028] | 197 / 200 [0.957, 0.995] | 197 |
 
-Every row is from held-out test seeds, run once on the final code.
+<!-- /results -->
 
 What the numbers say:
-- **Clean, parallel, queueing and glitches: no false positive and no miss.** Medians ignore
-  glitches of a few seconds, and self time catches a slower service that calls others.
-- **An untraced service costs 7 of 200.** A callee without spans hides inside its caller's self
-  time, which dilutes a +30% regression of the caller's own work to +7% to +10%; an untraced
-  service's own regression shows only in its latency (+3% to +10% for a service that calls
-  others), which can fall under the 5% minimum.
+- **Clean, parallel, queueing and glitches: no false positive and no
+  miss.**<!--= claim(all(r.fp.k == 0 and r.recall.missed == 0 for r in (gd.clean, gd.parallel, gd.queueing, gd.unrelated))) --><!--/=-->
+  Medians ignore glitches of a few seconds, and self time catches a slower service that calls
+  others.
+- **An untraced service
+  costs <!--= Count(gd.untraced.recall.missed, gd.untraced.recall.n).words -->7 of 200<!--/=-->.** A
+  callee without spans hides inside its caller's self time, which dilutes a +30% regression of
+  the caller's own work to +7% to +10%; an untraced service's own regression shows only in its
+  latency (+3% to +10% for a service that calls others), which can fall under the 5% minimum
+  (dev runs). The misses are
+  in <!--= listing(gd.untraced.missed_in) -->cart and checkout<!--/=-->.
 - **Clock skew: no false positive and no miss, since calls are aligned with their sibling
-  calls.** Each run has its own clock offsets. In 0.1.0a3, a service that calls several others
-  one after another (checkout calls cart, then payments) kept an overlap between its calls that
+  calls.**<!--= claim(gd.skew.fp.k == 0 and gd.skew.recall.missed == 0) --><!--/=--> Each run
+  has its own clock offsets. In 0.1.0a3 (a record), a service that calls several others one
+  after another (checkout calls cart, then payments) kept an overlap between its calls that
   changed from run to run: its self time varied by about 33% between runs, recall was 0.91
   [0.86, 0.94] (checkout 0 of 18) and 3 of 200 clean runs failed. Placing each call against its
   sibling calls gives back its exact self time ([clock skew](traces.md#clock-skew)).
-- **Every knob together: 2 misses, both in cart, and no false positive.** Five baseline runs did
-  no better than three: 1 false positive (checkout's self time) and 197 caught, within noise of
-  0 and 198.
+- **Every knob together: <!--= gd.all.recall.missed -->2<!--/=--> misses,
+  in <!--= listing(gd.all.missed_in) -->cart<!--/=-->,
+  and <!--= gd.all.fp -->0<!--/=--> false positives.** Five baseline runs did no better than
+  three: <!--= gd.all_5_runs.fp -->1<!--/=--> false positive
+  (<!--= listing(gd.all_5_runs.fp_checks) -->checkout self_time_ms<!--/=-->)
+  and <!--= gd.all_5_runs.recall -->197<!--/=--> caught, within noise
+  of <!--= gd.all.fp -->0<!--/=--> and <!--= gd.all.recall -->198<!--/=-->.
 
 **Chosen on dev seeds**, on 80 separate exploration groups per setting:
 

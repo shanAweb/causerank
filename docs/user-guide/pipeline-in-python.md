@@ -215,7 +215,8 @@ All 25 anomalies form one episode. payments-db takes 0.81 of the blame. Its anom
 four anomalous services that call it, and 479 of the 486 failed requests in the recorded traces
 began there. Every hypothesis also carries its own `anomalies`, the services it `starved` of
 traffic, and its `episode`. `localize(incident, detection, tree=tree)` reuses a span tree you
-already built (`detect` takes `tree=` too), which saves about 30 ms per incident.
+already built (`detect` takes `tree=` too), which saves building it again: on the benchmark,
+that takes <!--= engine.tree -->41 ms<!--/=--> for an incident of about <!--= engine.spans -->16,000<!--/=--> spans.
 
 ## The same incident in messier telemetry
 

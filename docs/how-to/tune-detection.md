@@ -53,9 +53,12 @@ the threshold.
 ## Metrics only: turn off trace signals
 
 `DetectConfig(trace_signals=False)` checks metrics only, without each service's self time from
-traces. Spans are still used for the call graph. It is faster (23 ms against 63 ms per incident)
-but misses slowdowns in a service's own work: on the benchmark, regressions of x1.3 were found
-in 25 of 46 runs instead of 44 ([detection](../explanation/detection.md)).
+traces. Spans are still used for the call graph. It is faster
+(<!--= engine.detect_metrics_only -->23 ms<!--/=-->
+against <!--= engine.detect_alone -->77 ms<!--/=--> per incident) but misses slowdowns in a service's own
+work: on the benchmark, regressions of x1.3 were found
+in <!--= dt.clean_metrics_only.kind("regression").words -->25 of 46<!--/=--> runs instead
+of <!--= dt.clean.kind("regression") -->44<!--/=--> ([detection](../explanation/detection.md)).
 
 ## A longer or shorter baseline
 

@@ -35,6 +35,7 @@ from tracehound.bench.scenarios import (
     simulate,
 )
 from tracehound.bench.stats import summary, wilson
+from tracehound.bench.summary import describe
 from tracehound.detect import DetectConfig, detect
 
 EARLY_SLACK_S = 5.0
@@ -61,6 +62,8 @@ class Outcome:
     early: int
     detect_s: float
     found_by: tuple[str, ...] = ()  # sources ("metrics", "traces") that found the cause
+    alarms: tuple[dict[str, object], ...] = ()  # healthy runs: every anomaly, described
+    too_early_s: float | None = None  # missed causes: the latest onset before the window
 
 
 def run_scenario(scenario: Scenario, setup: Setup) -> Outcome:
@@ -72,19 +75,20 @@ def run_scenario(scenario: Scenario, setup: Setup) -> Outcome:
     planted = planted_cause(scenario, incident.ground_truth)
     if fault is None or planted is None:
         found = tuple(f"{a.service} {a.signal}" for a in anomalies)
-        return Outcome(scenario.seed, scenario.group, None, None, found, False, None, 0, detect_s)
+        alarms = tuple(describe(a) for a in anomalies)
+        return Outcome(scenario.seed, scenario.group, None, None, found, False, None, 0, detect_s,
+                       alarms=alarms)  # fmt: skip
     earliest_ok = planted.start_ns - round((setup.metric_interval_s + EARLY_SLACK_S) * NS_PER_S)
-    hits = [
-        a
-        for a in anomalies
-        if a.service == planted.service and earliest_ok <= a.onset_ns <= planted.end_ns
-    ]
+    mine = [a for a in anomalies if a.service == planted.service]
+    hits = [a for a in mine if earliest_ok <= a.onset_ns <= planted.end_ns]
     error_s = (min(a.onset_ns for a in hits) - planted.start_ns) / NS_PER_S if hits else None
     early = sum(a.onset_ns < earliest_ok for a in anomalies)
     found_by = tuple(sorted({a.source for a in hits}))
+    before = [a.onset_ns - planted.start_ns for a in mine if a.onset_ns < earliest_ok]
+    too_early = None if hits or not before else round(max(before) / NS_PER_S, 1)
     return Outcome(
         scenario.seed, scenario.group, fault.kind, fault.service, (), bool(hits), error_s, early,
-        detect_s, found_by,
+        detect_s, found_by, too_early_s=too_early,
     )  # fmt: skip
 
 
@@ -113,6 +117,7 @@ def summarize(outcomes: Sequence[Outcome]) -> dict[str, object]:
             "flagged": flagged,
             "flagged_ci95": [round(v, 3) for v in wilson(flagged, len(healthy))],
             "false_signals": dict(sorted(signals.items())),
+            "alarms": [{"seed": o.seed, **a} for o in healthy for a in o.alarms],
         }
     for group in ("faulted", "ending"):
         rows = [o for o in outcomes if o.group == group]
@@ -142,9 +147,30 @@ def _summarize_faulted(rows: Sequence[Outcome]) -> dict[str, object]:
         },
         "by_kind": by_kind,
         "missed": dict(sorted(missed.items())),
+        "missed_runs": [{"seed": o.seed, "kind": o.kind, "service": o.service,
+                         "too_early_s": o.too_early_s} for o in rows if not o.cause_found],
         "onset_error_s": {"step": summary(step), "ramp": summary(ramp)},
         "early_anomalies": sum(o.early for o in rows),
-    }
+    }  # fmt: skip
+
+
+def benchmark(
+    split: Split,
+    realism: Setting = "clean",
+    *,
+    counts: dict[Group, int] | None = None,
+    duration_s: float = 600.0,
+    interval_s: float = 1.0,
+    metrics_only: bool = False,
+    workers: int = 1,
+) -> dict[str, object]:
+    """Score one setting: 100 healthy runs, 100 lasting and 60 ending faults by default."""
+    scenarios: list[Scenario] = []
+    for group, count in (counts or {"healthy": 100, "faulted": 100, "ending": 60}).items():
+        scenarios += make_scenarios(split, group, count, duration_s=duration_s, realism=realism)
+    setup = Setup(metric_interval_s=interval_s, config=DetectConfig(trace_signals=not metrics_only))
+    outcomes = run_all(scenarios, setup, workers)
+    return {"split": split, "realism": realism, "setup": asdict(setup), **summarize(outcomes)}
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -159,20 +185,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--metrics-only", action="store_true", help="no signals from traces")
     parser.add_argument("--realism", choices=SETTINGS, default="clean")
     args = parser.parse_args(argv)
-    split: Split = args.split
-    realism: Setting = args.realism
-    counts: dict[Group, int] = {
-        "healthy": args.healthy,
-        "faulted": args.faulted,
-        "ending": args.ending,
-    }
-    scenarios: list[Scenario] = []
-    for group, count in counts.items():
-        scenarios += make_scenarios(split, group, count, duration_s=args.duration, realism=realism)
-    config = DetectConfig(trace_signals=not args.metrics_only)
-    setup = Setup(metric_interval_s=args.interval, config=config)
-    outcomes = run_all(scenarios, setup, args.workers)
-    report = {"split": split, "realism": realism, "setup": asdict(setup), **summarize(outcomes)}
+    counts: dict[Group, int] = {"healthy": args.healthy, "faulted": args.faulted}
+    counts["ending"] = args.ending
+    report = benchmark(
+        args.split, args.realism, counts=counts, duration_s=args.duration,
+        interval_s=args.interval, metrics_only=args.metrics_only, workers=args.workers,
+    )  # fmt: skip
     print(json.dumps(report, indent=2, sort_keys=True))
     return 0
 

@@ -38,7 +38,7 @@ def test_scoring_a_small_mixed_set() -> None:
         assert o.engine_s > 0 and o.spans > 0
     report = summarize(outcomes)
     assert report["healthy"] == {
-        "runs": 2, "with_hypothesis": 0, "with_hypothesis_ci95": [0.0, 0.658],
+        "runs": 2, "with_hypothesis": 0, "with_hypothesis_ci95": [0.0, 0.658], "alarms": [],
     }  # fmt: skip
     rankers = report["rankers"]
     assert isinstance(rankers, dict) and set(rankers) == {"walk", "onset", "reversed"}

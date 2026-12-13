@@ -8,6 +8,7 @@ from typing import get_args
 from tracehound.bench.baselines import RANKERS, Ranker
 from tracehound.bench.scenarios import Group
 from tracehound.bench.stats import wilson
+from tracehound.detect import Anomaly
 from tracehound.report import Status
 
 
@@ -25,6 +26,25 @@ class Outcome:
     spans: int
     cause_traced: bool = True  # False if the realism setting hid the cause's spans
     verdict: Status = "none"  # the Explain report's verdict on the recording
+    alarm: dict[str, object] | None = None  # healthy runs: the first hypothesis's top anomaly
+
+
+def describe(anomaly: Anomaly) -> dict[str, object]:
+    """An anomaly in a few rounded numbers, to explain a false alarm or an early onset.
+
+    >>> a = Anomaly("cart", "error_rate", "up", 0, 4_200_000_000, 10**9, 0.00123, 0.0211, 5.1,
+    ...             7.912)
+    >>> describe(a)["seconds"], describe(a)["evidence"], describe(a)["observed"]
+    (4.2, 7.91, 0.0211)
+    """
+    return {
+        "service": anomaly.service,
+        "signal": anomaly.signal,
+        "seconds": round(anomaly.duration_s, 1),
+        "evidence": round(anomaly.evidence, 2),
+        "baseline": float(f"{anomaly.baseline:.3g}"),
+        "observed": float(f"{anomaly.observed:.3g}"),
+    }
 
 
 def ranking_quality(ranks: Sequence[int | None]) -> dict[str, object]:
@@ -71,6 +91,12 @@ def summarize(outcomes: Sequence[Outcome]) -> dict[str, object]:
             if o.ranks["walk"] != 1
         )
         result["walk_missed"] = dict(sorted(missed.items()))
+        result["walk_missed_runs"] = [
+            {"seed": o.seed, "kind": o.kind, "service": o.service, "rank": o.ranks["walk"],
+             "top": o.top}
+            for o in incidents
+            if o.ranks["walk"] != 1
+        ]  # fmt: skip
     healthy = [o for o in outcomes if o.group == "healthy"]
     if healthy:
         flagged = sum(o.top is not None for o in healthy)
@@ -78,7 +104,9 @@ def summarize(outcomes: Sequence[Outcome]) -> dict[str, object]:
             "runs": len(healthy),
             "with_hypothesis": flagged,
             "with_hypothesis_ci95": [round(v, 3) for v in wilson(flagged, len(healthy))],
-        }
+            "alarms": [{"seed": o.seed, "verdict": o.verdict, **(o.alarm or {})}
+                       for o in healthy if o.top is not None],
+        }  # fmt: skip
     result["verdict"] = verdicts(outcomes)
     times = sorted(o.engine_s for o in outcomes)
     per_10k = sorted(o.engine_s * 10_000 / max(o.spans, 1) for o in outcomes)

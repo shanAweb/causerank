@@ -50,40 +50,55 @@ faults that end.
 **Measured on held-out test seeds.** These seeds were never used to choose or tune anything.
 Each set has 100 healthy runs, 100 runs with a fault that lasts to the end, and 60 runs with a
 fault that ends. Every run is a 10 min `shop` run at 50 rps. Each fault is a random kind in a
-random service, starting at a random time. Every number comes from
-`python -m tracehound.bench.detection`; brackets are 95% Wilson intervals.
+random service, starting at a random time. Every number comes from the `detect/` runs in
+`results.json` (`python -m tracehound.bench.detection` runs one) and from `engine/time`; brackets
+are 95% Wilson intervals.
 
-| | 1 s metrics | 15 s metrics |
+<!-- results: detection -->
+
+|  | 1 s metrics | 15 s metrics |
 |---|---|---|
-| Healthy runs with any anomaly (48 metric + 8 trace signals each) | 2 / 100 [0.6%, 7.0%] | 0 / 100 [0%, 3.7%] |
-| Planted cause flagged, fault lasts to the end | 99 / 100 [0.95, 1.00] | 99 / 100 [0.95, 1.00] |
-| ... with metrics only (`--metrics-only`) | 88 / 100 [0.80, 0.93] | 88 / 100 [0.80, 0.93] |
-| Planted cause flagged, fault ends | 59 / 60 [0.91, 1.00] | 60 / 60 [0.94, 1.00] |
-| ... with metrics only | 51 / 60 [0.74, 0.92] | 50 / 60 [0.72, 0.91] |
+| Healthy runs with any anomaly (48 metric + 8 trace signals each) | 2 / 100 [0.006, 0.070] | 0 / 100 [0, 0.037] |
+| Planted cause flagged, fault lasts to the end | 99 / 100 [0.946, 0.998] | 99 / 100 [0.946, 0.998] |
+| ... with metrics only (`--metrics-only`) | 88 / 100 [0.802, 0.930] | 88 / 100 [0.802, 0.930] |
+| Planted cause flagged, fault ends | 59 / 60 [0.911, 0.997] | 60 / 60 [0.940, 1] |
+| ... with metrics only | 51 / 60 [0.739, 0.919] | 50 / 60 [0.720, 0.907] |
 | ... flagged only through traces (lasting + ending) | 11 + 8 | 11 + 10 |
-| ... latency / error / saturation faults | 34/34 · 37/37 · 43/43 | 34/34 · 36/37 · 43/43 |
+| ... latency / error / saturation faults | 34 / 34 · 37 / 37 · 43 / 43 | 34 / 34 · 36 / 37 · 43 / 43 |
 | ... regression faults (x1.3) | 44 / 46 (metrics only: 25 / 46) | 46 / 46 (metrics only: 25 / 46) |
-| Onset error, step faults (median, 90th pct of abs) | -0.4 s, 1.2 s | -5.4 s, 12.7 s |
-| Onset lag, saturation ramps (median) | +34 s | +9 s |
+| Onset error, step faults that last (median, 90th pct of abs) | -0.3 s, 1.2 s | -5.4 s, 12.7 s |
+| Onset lag, saturation ramps that last (median) | +34 s | +9 s |
+
+<!-- /results -->
 
 What these numbers say, and their limits:
 - **Self time finds the regressions that metrics cannot.** For a service that calls others
   (cart, checkout, frontend, payments), +30% of its *own* time is only +4% to +10% of its total
-  latency, below the 10% minimum, so metrics missed 21 of 46. Self time does not include the
-  callees, so it sees the full +30%.
-- **The 2 misses at 1 s were found, but dated too early.** Both are regressions whose self-time
-  episode was dated 7.0 s and 7.3 s before the fault, just outside the 6 s allowed at 1 s. A
-  ~1 sigma shift per span leaves the exact start uncertain by a few spans.
-- **The 2 false alarms** were short error-rate bursts in metrics (4 s and 8 s), just above the
-  threshold (evidence 7.9). Trace signals added none, in 100 healthy test runs and 100 dev runs.
+  latency, below the 10% minimum, so metrics
+  missed <!--= dt.clean_metrics_only.kind("regression").missed -->21<!--/=-->
+  of <!--= dt.clean_metrics_only.kind("regression").n -->46<!--/=-->. Self time does not include
+  the callees, so it sees the full +30%.
+- **The <!--= len(dt.clean.lasting.misses + dt.clean.ending.misses) -->2<!--/=--> misses at 1 s
+  were found, but dated too early.** Both are regressions whose self-time episode was
+  dated <!--= listing(f"{-m['too_early_s']:.1f} s" for m in dt.clean.lasting.misses + dt.clean.ending.misses) -->7.0 s and 7.3 s<!--/=-->
+  before the fault, just outside the 6 s allowed at
+  1 s<!--= claim(all(m["kind"] == "regression" and m["too_early_s"] is not None for m in dt.clean.lasting.misses + dt.clean.ending.misses)) --><!--/=-->.
+  A ~1 sigma shift per span leaves the exact start uncertain by a few spans.
+- **The <!--= len(dt.clean.alarms) -->2<!--/=--> false alarms** were short error-rate bursts in
+  metrics (<!--= listing(f"{a['seconds']:g} s" for a in sorted(dt.clean.alarms, key=lambda a: a["seconds"])) -->4 s and 8 s<!--/=-->),
+  just above the threshold
+  (evidence <!--= listing(sorted({f"{a['evidence']:.1f}" for a in dt.clean.alarms})) -->7.9 and 8.0<!--/=-->)<!--= claim(all(a["signal"] == "error_rate" for a in dt.clean.alarms)) --><!--/=-->.
+  Trace signals added none, in 100 healthy test runs and 100 dev runs.
 - **Onset precision is the metric interval for metrics**: 1 s with 1 s metrics, and up to one
   interval early with 15 s metrics, where one error fault was flagged a single interval too early
-  and so counts as a miss. A trace signal's onset is the gap between two spans of the service
+  and so counts as a
+  miss<!--= claim([m["kind"] for m in dt.clean_15s.lasting.misses + dt.clean_15s.ending.misses] == ["error"]) --><!--/=-->. A trace signal's onset is the gap between two spans of the service
   (0.2 s to 0.7 s on average here, at 10% trace sampling).
 - **Saturation shows up only once the leak stands out from noise,** so its onset lags. The
   service's callers show it later still, so the order of events is preserved.
-- **Time:** checking one incident (56 signals, about 16,000 spans, 1 s metrics) takes 63 ms in
-  one process (median of 30 dev incidents; 23 ms with metrics only). Building the span tree takes
-  29 ms of that. The benchmark's own `detect_ms_median` runs 14 incidents in parallel, so it
-  depends on machine load: 124 ms and 314 ms in two otherwise identical runs.
+- **Time:** checking one incident (56 signals, about <!--= engine.spans -->16,000<!--/=--> spans,
+  1 s metrics) takes <!--= engine.detect_alone -->77 ms<!--/=--> in one process
+  (<!--= engine.detect_metrics_only -->23 ms<!--/=--> with metrics only), of which building the
+  span tree takes <!--= engine.tree -->41 ms<!--/=--> (median
+  of <!--= engine.incidents -->30<!--/=--> test incidents on a cloud container).
 - The metric numbers are unchanged from the metrics-only detector; only trace signals were added.

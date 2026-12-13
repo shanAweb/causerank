@@ -45,44 +45,57 @@ reversed graph gives checkout 0.86, which blames the victim.
 These seeds were never used to choose or tune anything. Each
 run is a 10 min `shop` run at 50 rps with one random fault: 100 faults that last to the end and
 60 that end. A cause counts as ranked at the position of the first hypothesis naming it; if
-Detect never flagged it, it is a miss (reciprocal rank 0). Every number comes from
-`python -m tracehound.bench.localization`, which scores the blame walk and two baselines on the
-same anomalies. Brackets are 95% Wilson intervals.
+Detect never flagged it, it is a miss (reciprocal rank 0). Every number comes from the
+`explain/` runs in `results.json` (`python -m tracehound.bench.localization` runs one), which
+score the blame walk and two baselines on the same anomalies, and from `engine/time`. Brackets
+are 95% Wilson intervals.
+
+<!-- results: ranking -->
 
 | Ranker | Top-1, 1 s metrics | Top-3 | MRR | Top-1, 15 s metrics | MRR |
 |---|---|---|---|---|---|
-| **Blame walk** (shipped) | **160 / 160** [0.977, 1.00] | 160 / 160 | 1.000 | **160 / 160** [0.977, 1.00] | 1.000 |
-| Earliest onset first (baseline) | 138 / 160 [0.80, 0.91] | 160 / 160 | 0.925 | 139 / 160 [0.81, 0.91] | 0.921 |
-| Same walk, reversed graph (baseline) | 47 / 160 [0.23, 0.37] | 145 / 160 | 0.571 | 51 / 160 [0.25, 0.39] | 0.601 |
-| Blame walk, metrics only (`--metrics-only`) | 139 / 160 [0.81, 0.91] | 139 / 160 | 0.869 | 139 / 160 [0.81, 0.91] | 0.869 |
+| **Blame walk** (shipped) | 160 / 160 [0.977, 1] | 160 / 160 | 1.000 | 160 / 160 [0.977, 1] | 1.000 |
+| Earliest onset first (baseline) | 138 / 160 [0.801, 0.907] | 160 / 160 | 0.925 | 139 / 160 [0.808, 0.913] | 0.921 |
+| Same walk, reversed graph (baseline) | 47 / 160 [0.229, 0.368] | 145 / 160 | 0.571 | 51 / 160 [0.252, 0.394] | 0.601 |
+| Blame walk, metrics only (`--metrics-only`) | 139 / 160 [0.808, 0.913] | 139 / 160 | 0.869 | 139 / 160 [0.808, 0.913] | 0.869 |
+
+<!-- /results -->
 
 What these numbers say, and their limits:
 - **Direction is what matters.** The same walk on the reversed graph puts another service first
-  in 113 of 160 incidents. Timing alone (earliest onset first) gets 138: on dev seeds the cause
-  and its earliest anomalous caller began within 1 s of each other in 62 of 107 incidents, and a
-  slow build-up can be dated after its victims.
+  in <!--= ex.clean.reversed.top1.missed -->113<!--/=-->
+  of <!--= ex.clean.top1.n -->160<!--/=--> incidents. Timing alone (earliest onset first)
+  gets <!--= ex.clean.onset.top1 -->138<!--/=-->: on dev seeds the cause and its earliest anomalous
+  caller began within 1 s of each other in 62 of 107 incidents, and a slow build-up can be dated
+  after its victims.
 - **The one miss of the first version is gone.** A saturation fault in frontend (the service every
   request enters) overlapped a 4 s error burst in auth (0.00 -> 0.02, evidence 7.9: the same kind
-  of chance burst that flags 2 of 100 healthy runs). auth is a callee of frontend, and the walk
-  then handed all of a caller's blame to any anomalous callee, so auth took 0.87 of the blame.
-  It was not tuned away on test seeds: the same mechanism showed up on dev seeds once queueing
-  and transient faults were switched on, and the fix (a callee explains only the time it was
-  anomalous too, step 4 above) was chosen there. A unit test rebuilds the case: frontend now
-  keeps 0.96 of the blame.
-- **With metrics only, the 21 misses are all regressions** that no metric shows (see Detect).
-  Every cause that Detect flagged was ranked first.
-- **Healthy runs:** 2 of 100 get a hypothesis at 1 s (the two error bursts Detect flags), 0 of 100
-  at 15 s. The Explain report calls such a lone, brief, borderline burst *weak evidence*, not an
-  incident ([verdict](verdict.md)).
+  of chance burst that flags healthy runs). auth is a callee of frontend, and the walk then handed
+  all of a caller's blame to any anomalous callee, so auth took 0.87 of the blame (a record of
+  that version). It was not tuned away on test seeds: the same mechanism showed up on dev seeds
+  once queueing and transient faults were switched on, and the fix (a callee explains only the
+  time it was anomalous too, step 4 above) was chosen there. A unit test rebuilds the case:
+  frontend now keeps 0.96 of the blame.
+- **With metrics only, the <!--= ex.clean_metrics_only.top1.missed -->21<!--/=--> misses are all
+  regressions**<!--= claim(all(m["kind"] == "regression" for m in ex.clean_metrics_only.misses)) --><!--/=-->
+  that no metric shows (see Detect). Every cause that Detect flagged was ranked
+  first<!--= claim(ex.clean_metrics_only.ranked_lower == 0) --><!--/=-->.
+- **Healthy runs:** <!--= ex.clean.healthy.words -->2 of 100<!--/=--> get a hypothesis at 1 s
+  (the error bursts Detect flags), <!--= ex.clean_15s.healthy.words -->0 of 100<!--/=--> at 15 s.
+  The Explain report calls such a lone, brief, borderline burst *weak evidence*, not an incident
+  ([verdict](verdict.md)).
 - **The score checks when, as well as who.** A hypothesis counts only if it blames the cause for
   an anomaly of its own fault: one active between one metric interval plus 5 s before the fault
   began and its end. Naming the right service for an unrelated burst at another time is a miss.
   On these clean runs the rule changes nothing (it matters once unrelated faults are added).
-- **Time:** the whole engine (span tree, detect and localize) takes 68 ms per incident of about
-  16,000 spans, or 42 ms per 10,000 spans, in one process (median of 30 dev incidents, best of 3
-  each, on a quiet machine). Localize itself takes 7 ms of that. Clock alignment
-  ([clock skew](traces.md#clock-skew)) made the span tree about 8 ms slower: the engine before it timed at 59 ms
-  in the same session.
+- **Time:** the whole engine (span tree, detect and localize)
+  takes <!--= engine.total -->87 ms<!--/=--> per incident of
+  about <!--= engine.spans -->16,000<!--/=--> spans, or <!--= engine.per_10k -->54 ms<!--/=--> per
+  10,000 spans, in one process (median of <!--= engine.incidents -->30<!--/=--> test incidents,
+  fastest of <!--= engine.repeats -->3<!--/=--> each, on a cloud
+  container: <!--= engine.machine -->Linux x86_64, AMD CPU at 3.1 GHz<!--/=-->). Localize itself
+  takes <!--= engine.localize -->10 ms<!--/=--> of that, and building the span
+  tree <!--= engine.tree -->41 ms<!--/=-->.
 
 ## Chosen by measurement on dev seeds
 
