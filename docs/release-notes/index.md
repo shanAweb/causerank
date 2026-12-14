@@ -28,8 +28,8 @@ number is the same on a fresh run of the held-out seeds.
 - The report and Guard JSON say `"format": "causerank.report"` and `"causerank.guard"`, and
   incident folders written by the simulator say `"source": "causerank.sim"` in `meta.json`.
   Files with the old names still load.
-- The docs moved to <https://shanaweb.github.io/causerank/> and the code to
-  <https://github.com/shanAweb/causerank>.
+- The docs moved to `shanaweb.github.io/causerank` and the code to
+  `github.com/shanAweb/causerank`; since 0.3.0 both are under `rhizalo`.
 - Earlier entries below use the old name, as released.
 
 ## 0.1.0
@@ -99,7 +99,7 @@ built-in simulator, not yet on telemetry from real systems.
 
 ## 0.1.0a2 (pre-release)
 
-- **Documentation site** at <https://shanaweb.github.io/tracehound/>: getting started, user
+- **Documentation site** (now <https://shanaweb.github.io/rhizalo/>): getting started, user
   guides, how it works, accuracy, and an API reference generated from the docstrings.
 - **A shorter README**, which is also the PyPI page: what Tracehound does, how to install and try
   it, and links to these docs. Development notes moved to `CONTRIBUTING.md` on GitHub.
